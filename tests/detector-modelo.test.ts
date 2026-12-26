@@ -1,0 +1,32 @@
+/** Modelo en primera persona: ninguna pieza entra en la cámara, atraviesa el suelo ni se corta, en ninguna orientación. */
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import * as THREE from 'three';
+import type { DetectorView as DV } from '../src/render/detectorView';
+const D = Math.PI / 180, ctx = new Proxy({}, { get: (_, k) => k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}, set: () => true });
+let V: DV, MIN_EYE = 0; const ASPECTS: [string, number][] = [['vertical 20:9', .45], ['vertical 16:9', .5625], ['tableta', .75], ['apaisado', 2.1]];
+beforeAll(async () => { vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) }); const m = await import('../src/render/detectorView'); MIN_EYE = m.MIN_EYE; V = new m.DetectorView({} as THREE.WebGLRenderer); V.quality(2); });
+const quat = (pit: number, roll: number, yaw = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(pit * D, yaw * D, roll * D, 'YXZ'));
+const set = (q: THREE.Quaternion, y = 1.25, dt = .016, fresh = true) => { if (fresh) V.enterPose(); V.setPose(0, y, 0, q); V.solve(dt); V.cam.updateMatrixWorld(true); V.scene.updateMatrixWorld(true); };
+const parts = () => [...V.rig.children, ...V.head.children] as THREE.Mesh[], v = new THREE.Vector3(), w = new THREE.Vector3();
+/** Recorre todos los vértices (los tubos largos se muestrean también entre extremos). */
+const each = (f: (p: THREE.Vector3, m: THREE.Mesh) => void) => { for (const m of parts()) { const P = m.geometry.attributes.position!; for (let i = 0; i < P.count; i++) f(v.fromBufferAttribute(P as THREE.BufferAttribute, i).applyMatrix4(m.matrixWorld), m); } for (let k = 0; k <= 40; k++) f(v.lerpVectors(V.grip, V.hinge, k / 40), V.rig.children[0] as THREE.Mesh); };
+function check(tag: string) {
+  const inv = V.cam.matrixWorldInverse; let eye = 9, low = 9, bad = ''; each(p => { if (p.y < low) low = p.y; w.copy(p).applyMatrix4(inv); const d = w.length(); if (d < eye) eye = d; const n = Math.max(1e-4, -w.z), tan = Math.tan(V.cam.fov * D / 2); if (w.z < 0 && -w.z < V.cam.near * 1.25 && Math.abs(w.y) < n * tan * 1.2 && Math.abs(w.x) < n * tan * V.cam.aspect * 1.2) bad = `pieza en el plano cercano ${w.toArray().map(x => x.toFixed(3))}`; });
+  expect(bad, tag).toBe(''); expect(eye, `${tag}: a ${eye.toFixed(3)} m del ojo`).toBeGreaterThan(.17); expect(low, `${tag}: bajo el suelo`).toBeGreaterThan(-.001);
+  // el extremo trasero (la mano) queda siempre fuera del encuadre: nunca se ve un tubo cortado
+  w.copy(V.grip).applyMatrix4(inv); { const tan = Math.tan(V.cam.fov * D / 2), y = w.y / -w.z / tan; expect(w.z > 0 || y < -1.06, `${tag}: se ve el extremo de la empuñadura (${y.toFixed(2)})`).toBe(true); }
+  // el vástago llega a la articulación por encima de la bobina, sin atravesarla
+  v.subVectors(V.grip, V.hinge).normalize(); w.set(0, 1, 0).applyQuaternion(V.head.quaternion); expect(v.dot(w), `${tag}: el vástago corta la bobina`).toBeGreaterThan(.2);
+  const L = V.rod; expect(L, tag).toBeGreaterThan(.48); expect(L, tag).toBeLessThan(1.7); expect(V.upper, tag).toBeLessThan(L - .1);
+}
+describe('modelo del detector', () => {
+  it('limpio en todas las orientaciones, alturas y formatos de pantalla', () => { let n = 0; for (const [a, r] of ASPECTS) { V.resize(400 * r, 400); for (let p = -90; p <= 90; p += 6) for (const roll of [-180, -120, -90, -60, -30, -10, 0, 10, 30, 60, 90, 120]) for (const y of a === 'vertical 20:9' ? [.4, .9, 1.25, 1.7] : [1.25]) { set(quat(p, roll), y); check(`${a} inclinación ${p}° giro ${roll}° altura ${y}`); n++; } } console.log('posturas comprobadas', n); });
+  it('limpio también en movimiento: giros bruscos y a pocos FPS', () => { V.resize(180, 400); let n = 0; for (const dt of [1 / 60, 1 / 20]) for (const [a, b] of [[[-85, 0, 0], [60, 0, 0]], [[60, 0, 0], [-89, 0, 0]], [[-45, 0, -80], [-45, 0, 80]], [[-45, -90, 0], [-45, 90, 0]], [[-30, 0, 0], [-60, 45, 120]], [[80, 0, 0], [-80, 180, 0]]] as [number[], number[]][]) { const A = quat(a[0]!, a[1]!, a[2]!), B = quat(b[0]!, b[1]!, b[2]!), N = Math.round(.35 / dt); set(A); for (let i = 1; i <= N + 12; i++) { set(new THREE.Quaternion().slerpQuaternions(A, B, Math.min(1, i / N)), 1.25, dt, false); check(`${a} → ${b} paso ${i} a ${Math.round(1 / dt)} FPS`); n++; } } console.log('posturas en movimiento', n); });
+  it('sin saltos: a cada grado de giro le corresponde un movimiento pequeño', () => {
+    V.resize(180, 400); const paths: [string, (k: number) => THREE.Quaternion][] = [['del suelo al cielo', k => quat(-90 + k * 180, 0)], ['girar en vertical sobre el suelo', k => quat(-89.9, 0, k * 180)], ['barrido', k => quat(-45, 0, -90 + k * 180)], ['volcar', k => quat(-45, -90 + k * 180)], ['de vertical a apaisado', k => quat(-60, k * 90)], ['pasar por la vertical', k => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), (-60 - k * 60) * D)]];
+    for (const [name, f] of paths) { const pc = new THREE.Vector3(), pq = new THREE.Quaternion(), ps = new THREE.Vector3(); let mp = 0, mq = 0, ms = 0; for (let i = 0; i <= 360; i++) { set(f(i / 360)); const s = new THREE.Vector3().subVectors(V.hinge, V.grip).normalize(); if (i) { mp = Math.max(mp, pc.distanceTo(V.tip)); mq = Math.max(mq, pq.angleTo(V.head.quaternion) / D); ms = Math.max(ms, ps.angleTo(s) / D); } pc.copy(V.tip); pq.copy(V.head.quaternion); ps.copy(s); } console.log(name, 'máx. por medio grado: bobina', (mp * 100).toFixed(1), 'cm', mq.toFixed(1), '° · vástago', ms.toFixed(1), '°'); expect(mp, name).toBeLessThan(.09); expect(mq, name).toBeLessThan(9); expect(ms, name).toBeLessThan(4); }
+  });
+  it('al bajar, la bobina se posa plana sobre el suelo; al subir, cuelga del vástago', () => { set(quat(-60, 0)); expect(V.coil.h).toBeLessThan(.06); expect(V.coil.tilt).toBeLessThan(.05); set(quat(40, 0)); expect(V.coil.h).toBeGreaterThan(1); });
+  it('ni muy bajo ni muy alto cambia la mano de sitio', () => { for (const y of [.3, MIN_EYE, 2]) { set(quat(-50, 0), y); w.copy(V.grip).applyMatrix4(V.cam.matrixWorldInverse); expect(w.x).toBeCloseTo(.05, 3); expect(w.y).toBeCloseTo(-.21, 3); expect(w.z).toBeCloseTo(-.2, 3); } });
+  it('geometría contenida por nivel', () => { const n: number[] = []; for (const t of [0, 1, 2] as const) { V.quality(t); n.push(parts().reduce((a, m) => a + m.geometry.index!.count / 3, 0)); } V.quality(2); console.log('triángulos del detector (baja, media, alta)', n.join(' · ')); expect(n[0]!).toBeLessThan(8000); expect(n[2]!).toBeLessThan(20000); });
+});

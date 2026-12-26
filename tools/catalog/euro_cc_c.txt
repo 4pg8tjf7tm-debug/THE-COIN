@@ -1,0 +1,147 @@
+LT21.1|Regiones: Dzūkija|swordman|EX GENTE BELLICOSA POPULUS LABORIOSUS/DZŪKIJA LIETUVA
+LT21.2|Reserva de la biosfera de Žuvintas|swan|ŽUVINTAS/LIETUVA
+PT21.1|Portugal en los Juegos Olímpicos de Tokio|running-ninja|PORTUGAL NOS JOGOS OLÍMPICOS DE TÓQUIO
+PT21.2|Presidencia portuguesa del Consejo de la UE|star-formation|PRESIDÊNCIA DO CONSELHO DA UNIÃO EUROPEIA/PORTUGAL
+GR21.1|Bicentenario de la Revolución griega|flying-flag|1821-2021 200 ΧΡΟΝΙΑ ΑΠΟ ΤΗΝ ΕΛΛΗΝΙΚΗ ΕΠΑΝΑΣΤΑΣΗ
+LV21.1|Centenario del reconocimiento de iure de Letonia||100 LATVIJA DE IURE 2021
+ES21.1|Patrimonio Mundial: la Puerta del Sol de Toledo|medieval-gate|TOLEDO/ESPAÑA 2021
+LU21.1|40 años de la boda del gran duque Enrique|p-man|14. FEBRUAR 1981/LËTZEBUERG
+LU21.2|Centenario del gran duque Juan|p-man|GROUSSHERZOG JEAN/LËTZEBUERG
+DE21.1|Länder: Sajonia-Anhalt, catedral de Magdeburgo|church|SACHSEN-ANHALT/D
+IT21.1|150 años de Roma, capital de Italia|crested-helmet|ROMA CAPITALE 1871-2021
+IT21.2|A los profesionales sanitarios|stethoscope|GRAZIE
+AD22.1|La leyenda de Carlomagno|p-crown|LA LLEGENDA DE CARLEMANY/ANDORRA
+AD22.2|10 años del Acuerdo Monetario con la UE|jigsaw-piece|10 ANYS DE L'ACORD MONETARI/ANDORRA
+LT22.1|Regiones: Suvalkija|bull-horns|VIENYBĖ TEŽYDI/SUVALKIJA LIETUVA
+LT22.2|100 años de baloncesto en Lituania|basketball-ball|LIETUVA 1922-2022
+EE22.1|Ucrania y la libertad|dove|SLAVA UKRAINI/EESTI
+EE22.2|150 años de la Sociedad de Literatos Estonios|quill-ink|EESTI KIRJAMEESTE SELTS 150
+FI22.1|La investigación del clima en Finlandia|curly-wing|CLIMATE RESEARCH
+FI22.2|Centenario del Ballet Nacional de Finlandia|person|BALETTI 1922-2022
+MT22.1|Resolución 1325: mujeres, paz y seguridad|p-woman|UNSCR 1325 WOMEN PEACE SECURITY/MALTA
+MT22.2|Hipogeo de Ħal Saflieni|dolmen|ĦAL-SAFLIENI HYPOGEUM 4000-2500 BC/MALTA
+SM22.1|530 años de la muerte de Piero della Francesca|p-man|PIERO DELLA FRANCESCA/SAN MARINO
+SM22.2|Bicentenario de la muerte de Antonio Canova: Hebe|p-woman|CANOVA 1822-2022/SAN MARINO
+SK22.1|300 años de la primera máquina atmosférica de vapor de la Europa continental|gears|ATMOSFÉRICKÝ PARNÝ STROJ 1722-2022/SLOVENSKO
+MC22.1|Centenario de la muerte del príncipe Alberto I|p-beard|ALBERT IER/MONACO
+FR22.1|Juegos Olímpicos de París 2024: el Genio|angel-wings|PARIS 2024
+FR22.2|90 años del nacimiento de Jacques Chirac|p-man|JACQUES CHIRAC
+VA22.1|25 años de la muerte de la Madre Teresa de Calcuta|p-veil|MADRE TERESA DI CALCUTTA/CITTÀ DEL VATICANO
+VA22.2|125 años del nacimiento de Pablo VI|p-man|PAPA PAOLO VI/CITTÀ DEL VATICANO
+GR22.1|Bicentenario de la primera Constitución griega|greek-temple|ΤΟ ΠΡΩΤΟ ΕΛΛΗΝΙΚΟ ΣΥΝΤΑΓΜΑ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+BE22.1|Agradecimiento al personal sanitario|stethoscope|MERCI — DANK U — DANKE
+LV22.1|Centenario del Banco de Letonia|oak|LATVIJA
+LU22.1|10 años de la boda de los grandes duques herederos|p-man|LËTZEBUERG
+LU22.2|50 años de la bandera luxemburguesa|flying-flag|LËTZEBUERG
+ES22.1|V centenario de la primera vuelta al mundo: Elcano|p-beard|JUAN SEBASTIÁN ELCANO/PRIMUS CIRCUMDEDISTI ME ESPAÑA
+ES22.2|Patrimonio Mundial: Parque Nacional de Garajonay|mountains|GARAJONAY/ESPAÑA
+PT22.1|Centenario de la travesía aérea del Atlántico Sur|biplane|TRAVESSIA DO ATLÂNTICO SUL 1922-2022/PORTUGAL
+IT22.1|30 años de la muerte de Falcone y Borsellino|p-man|FALCONE BORSELLINO 1992-2022
+IT22.2|170 años de la Policía de Estado|police-badge|POLIZIA DI STATO 1852-2022
+DE22.1|Länder: Turingia, castillo de Wartburg|castle|THÜRINGEN/D
+SI22.1|150 años del nacimiento de Jože Plečnik|ionic-column|JOŽE PLEČNIK 1872-1957/SLOVENIJA 2022
+AD23.1|Fiestas del fuego del solsticio de verano|primitive-torch|LES FESTES DEL FOC ALS PIRINEUS/ANDORRA
+AD23.2|30 años de Andorra en las Naciones Unidas|world|30È ANIVERSARI DE L'INGRÉS A L'ONU/ANDORRA
+SI23.1|150 años del nacimiento de Josip Plemelj||JOSIP PLEMELJ 1873-1967/SLOVENIJA 2023
+PT23.1|La paz||PAZ/PORTUGAL
+PT23.2|Jornada Mundial de la Juventud, Lisboa|gothic-cross|JORNADA MUNDIAL DA JUVENTUDE/LISBOA 2023 PORTUGAL
+CY23.1|60 años del Banco Central de Chipre|gears|ΚΕΝΤΡΙΚΗ ΤΡΑΠΕΖΑ ΤΗΣ ΚΥΠΡΟΥ/ΚΥΠΡΟΣ KIBRIS
+FI23.1|Servicios sociales y sanitarios|hearts|WELL-BEING
+FI23.2|Primera Ley de Conservación de la Naturaleza|butterfly|NATURE CONSERVATION
+SK23.1|Bicentenario de la diligencia postal Viena-Bratislava|horse-head|EXPRESNÝ DOSTAVNÍK VIEDEŇ BRATISLAVA/SLOVENSKO
+SK23.2|Centenario de la primera transfusión de sangre en Eslovaquia|hospital-cross|PRVÁ TRANSFÚZIA KRVI/SLOVENSKO
+BE23.1|75 años del sufragio femenino en Bélgica|vote|ALGEMEEN VROUWENKIESRECHT — SUFFRAGE FÉMININ
+BE23.2|Año del Art Nouveau|flower-twirl|ART NOUVEAU
+HR23.1|Introducción del euro en Croacia||HRVATSKA/€ 1. SIJEČNJA 2023
+SM23.1|V centenario de la muerte de Luca Signorelli|angel-wings|SIGNORELLI/SAN MARINO
+SM23.2|V centenario de la muerte del Perugino|p-veil|PERUGINO/SAN MARINO
+IE23.1|50 años de Irlanda en la Unión Europea|star-formation|1973-2023/ÉIRE
+GR23.1|Centenario del nacimiento de Maria Callas|p-woman|ΜΑΡΙΑ ΚΑΛΛΑΣ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+GR23.2|150 años del nacimiento de Constantin Carathéodory|p-man|ΚΩΝΣΤΑΝΤΙΝΟΣ ΚΑΡΑΘΕΟΔΩΡΗ 1873-1950
+EE23.1|La golondrina, ave nacional de Estonia|swallow|HIRUNDO RUSTICA/EESTI
+FR23.1|Copa del Mundo de Rugby 2023|rugby-conversion|FRANCE 2023
+FR23.2|Juegos Olímpicos de París 2024: la Sembradora|sun|PARIS 2024
+MT23.1|225 años de la llegada de los franceses a Malta|phrygian-cap|225TH ANNIVERSARY ARRIVAL OF THE FRENCH/MALTA
+MT23.2|550 años del nacimiento de Nicolás Copérnico|orbit|NICOLAUS COPERNICUS 1473-2023/MALTA
+MC23.1|Centenario del nacimiento de Rainiero III|p-man|RAINIER III 31 MAI 1923/MONACO
+ES23.1|Presidencia española del Consejo de la UE|star-formation|ESPAÑA 2023 PRESIDENCIA ESPAÑOLA/CONSEJO DE LA UNIÓN EUROPEA
+ES23.2|Patrimonio Mundial: la ciudad vieja de Cáceres|stone-tower|CÁCERES/ESPAÑA
+VA23.1|150 años de la muerte de Alessandro Manzoni|quill-ink|ALESSANDRO MANZONI/CITTÀ DEL VATICANO
+VA23.2|V centenario de la muerte del Perugino|p-man|PIETRO PERUGINO/CITTÀ DEL VATICANO
+LV23.1|Un girasol por Ucrania|sunflower|SLAVA UKRAINAI!/LATVIJA
+LT23.1|Juntos con Ucrania|sunflower|KARTU SU UKRAINA/LIETUVA
+DE23.1|1275 años del nacimiento de Carlomagno|crown|KARL DER GROSSE 748-814/D
+DE23.2|Länder: Hamburgo, la Filarmónica del Elba|capitol|HAMBURG/D
+LU23.1|175 años del Parlamento luxemburgués|p-man|175 JOER CHAMBER/LËTZEBUERG
+LU23.2|25 años del gran duque Enrique en el Comité Olímpico Internacional|p-man|LËTZEBUERG
+IT23.1|Centenario de la Fuerza Aérea italiana|curly-wing|AERONAUTICA MILITARE 1923-2023
+IT23.2|150 años de la muerte de Alessandro Manzoni|p-man|A. MANZONI 1873-2023
+LT24.1|Los sodai, jardines de paja|big-diamond-ring|SODAI/LIETUVA
+CY24.1|20 años de Chipre en la Unión Europea|galleon|ΚΥΠΡΟΣ KIBRIS 2004-2024
+AD24.1|100 años de esquí en Andorra|skis|100 ANYS D'ESQUÍ A ANDORRA
+AD24.2|Mundial de bicicleta de montaña UCI 2024|mountain-road|CAMPIONATS DEL MÓN UCI BTT/ANDORRA 2024
+FI24.1|La arquitectura finlandesa|capitol|GESELLIUS LINDGREN SAARINEN
+FI24.2|Elecciones y democracia|vote|DEMOKRATIA
+LV24.1|Himmeli, adornos de paja|big-diamond-ring|LATVIJA
+SI24.1|250 años de la Biblioteca Nacional y Universitaria|horse-head|NARODNA IN UNIVERZITETNA KNJIŽNICA 250 LET/SLOVENIJA 2024
+HR24.1|V centenario de la muerte de Marko Marulić|p-beard|MARKO MARULIĆ/HRVATSKA
+HR24.2|La ciudad vieja de Varaždin|castle|STARI GRAD VARAŽDIN/HRVATSKA
+SK24.1|Centenario del maratón de la paz de Košice|running-ninja|MEDZINÁRODNÝ MARATÓN MIERU KOŠICE/SLOVENSKO
+SM24.1|530 años de la muerte de Ghirlandaio|p-veil|GHIRLANDAIO/SAN MARINO
+SM24.2|50 años de la Declaración de Derechos de San Marino|open-book|I DIRITTI DELLA PERSONA/SAN MARINO
+PT24.1|Portugal en los Juegos de la XXXIII Olimpiada|hearts|PORTUGAL PARIS 2024
+PT24.2|50 años del 25 de Abril|flower-emblem|25 DE ABRIL 50 ANOS/PORTUGAL
+GR24.1|50 años de la restauración de la democracia|capitol|50 ΧΡΟΝΙΑ ΑΠΟ ΤΗ ΜΕΤΑΠΟΛΙΤΕΥΣΗ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+GR24.2|150 años del nacimiento de Penélope Delta|p-woman|ΠΗΝΕΛΟΠΗ ΔΕΛΤΑ 1874-1941/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+MT24.1|La abeja maltesa|bee|MALTESE HONEY BEE/MALTA
+MT24.2|Ciudades amuralladas: la Ciudadela de Gozo|castle|IĊ-ĊITTADELLA/MALTA
+EE24.1|El aciano, flor nacional de Estonia|flower-twirl|CENTAUREA CYANUS/EESTI
+MC24.1|500 años del tratado con Carlos V|p-crown|TRAITÉ AVEC CHARLES QUINT 1524-2024/MONACO
+FR24.1|La Torre Eiffel|eiffel-tower|PARIS 2024 — MARSEILLE
+FR24.2|Juegos Olímpicos de París 2024: Hércules luchador|person|PARIS 2024
+BE24.1|La lucha contra el cáncer|ribbon|STRIJD TEGEN KANKER — LUTTE CONTRE LE CANCER
+BE24.2|Presidencia belga del Consejo de la UE|swallow|BELGIUM24.EU
+ES24.1|Bicentenario de la Policía Nacional|police-badge|POLICÍA NACIONAL 1824-2024/ESPAÑA
+ES24.2|Patrimonio Mundial: Sevilla, Patio de las Doncellas|ancient-columns|SEVILLA/ESPAÑA 2024
+DE24.1|175 años de la Constitución de la Paulskirche|church|PAULSKIRCHENVERFASSUNG 1849/D
+DE24.2|Länder: Mecklemburgo-Pomerania Occidental, Königsstuhl|mountains|MECKLENBURG-VORPOMMERN/D
+LU24.1|175 años de la muerte del gran duque Guillermo II|cavalry|GUILLAUME II/LËTZEBUERG
+LU24.2|Centenario de las monedas de franco «Feierstëppler»|person|FEIERSTËPPLER 1924-2024/LËTZEBUERG
+IT24.1|250 años de la Guardia di Finanza|griffin-symbol|GUARDIA DI FINANZA 1774-2024
+IT24.2|Rita Levi-Montalcini|p-woman|RITA LEVI-MONTALCINI
+LT25.1|Regiones: Lituania Menor|deer-head|MAŽOJI LIETUVA/LIETUVA
+LT25.2|Defensa|shield|LIETUVA
+SI25.1|Centenario del dibujante Miki Muster|three-friends|MIKI MUSTER 1925-2018/SLOVENIJA 2025
+MC25.1|Marquesado de Les Baux|mountains|MARQUISAT DES BAUX/MONACO
+MC25.2|Condado de Carladès|capitol|COMTÉ DE CARLADÈS/MONACO
+HR25.1|Ciudades croatas: el anfiteatro de Pula|colosseum|PULA ARENA/HRVATSKA
+HR25.2|1100 años del Reino de Croacia: el rey Tomislav|mounted-knight|KRALJ TOMISLAV/REPUBLIKA HRVATSKA
+FI25.1|El encuentro de atletismo Finlandia-Suecia|run|1925-2025
+FI25.2|Las visitas de Estado|open-gate|2025
+FR25.1|Notre-Dame de París|church|NOTRE-DAME DE PARIS
+FR25.2|El Louvre|greek-temple|LOUVRE
+SM25.1|550 años del nacimiento de Miguel Ángel|p-woman|MICHELANGELO 1475-2025/SAN MARINO
+SM25.2|Jubileo 2025: peregrinos de la esperanza|anchor|GIUBILEO ANNO SANTO 2025/SAN MARINO
+MT25.1|Ciudades amuralladas: Mdina|medieval-gate|MDINA/MALTA
+MT25.2|El buey maltés|bull|IL-GENDUS MALTI/MALTA
+GR25.1|Bicentenario de la muerte de Laskarina Bubulina|p-veil|200 ΧΡΟΝΙΑ ΑΠΟ ΤΟΝ ΘΑΝΑΤΟ ΤΗΣ ΛΑΣΚΑΡΙΝΑΣ ΜΠΟΥΜΠΟΥΛΙΝΑΣ
+GR25.2|Centenario del nacimiento de Mikis Theodorakis|musical-notes|100 ΧΡΟΝΙΑ ΑΠΟ ΤΗ ΓΕΝΝΗΣΗ ΤΟΥ ΜΙΚΗ ΘΕΟΔΩΡΑΚΗ
+BE25.1|El circuito de Spa-Francorchamps|mountain-road|CIRCUIT DE SPA-FRANCORCHAMPS
+BE25.2|La Lotería Nacional belga: la diosa Fortuna|cornucopia|LOTERIE NATIONALE — NATIONALE LOTERIJ
+AD25.1|Juegos de los Pequeños Estados de Europa|running-ninja|XX JOCS DELS PETITS ESTATS D'EUROPA/ANDORRA 2025
+AD25.2|El quebrantahuesos|vulture|TRENCALÒS/ANDORRA
+EE25.1|500 años del primer libro en estonio|book-pile|EESTI RAAMAT 500
+PT25.1|El escultismo mundial|camping-tent|ESCUTISMO MUNDIAL/PORTUGAL
+PT25.2|El desarrollo sostenible|world|DESENVOLVIMENTO SUSTENTÁVEL/PORTUGAL
+ES25.1|Patrimonio Mundial: Salamanca, convento de San Esteban|church|SALAMANCA/ESPAÑA 2025
+LU25.1|75 años de la Declaración Schuman|quill|DECLARATION SCHUMAN 9 MAI 1950/LUXEMBOURG
+LU25.2|25 años del acceso al trono del gran duque Enrique|p-man|LËTZEBUERG
+SK25.1|Centenario del Campeonato de Europa de hockey sobre hielo de 1925|hockey|MAJSTROVSTVÁ EURÓPY V ĽADOVOM HOKEJI 1925/SLOVENSKO
+IT25.1|Jubileo 2025: la Puerta Santa|heaven-gate|IUBILAEUM
+IT25.2|La vuelta al mundo del buque Amerigo Vespucci|galleon|AMERIGO VESPUCCI TOUR MONDIALE 2023-2025
+DE25.1|Länder: Sarre, el meandro del río Sarre|mountains|SAARLAND/D
+DE26.1|150 años del nacimiento de Konrad Adenauer|p-man|KONRAD ADENAUER/D
+DE26.2|Länder: Bremen, la Klimahaus de Bremerhaven|capitol|BREMEN/D
+ES26.1|Patrimonio Mundial: monasterio de Poblet|church|POBLET/ESPAÑA 2026
+IT26.1|800 años de la muerte de san Francisco de Asís|person|SAN FRANCESCO 1226-2026
+IT26.2|Bicentenario de Carlo Collodi, autor de Pinocho|puppet|COLLODI 1826-2026

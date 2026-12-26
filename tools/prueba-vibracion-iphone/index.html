@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Áureo: prueba de vibración</title>
+<meta name="claude:search" content="Prueba de vibración en iPhone para el juego Áureo. Se activa el sonido y se hacen dos pasadas sobre la bobina de un detector de metales mientras suenan pitidos: una con el pulgar quieto y otra moviéndolo un poco. Después se anota si se ha notado cada golpe y se copia el resultado. Fondo verde oscuro, arena y oro.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Forum&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#0f2927;--deep2:#173b38;--bone:#f3e9d4;--mute:#b9c6bb;--sand:#dcc191;--gold:#e3b260;--ink:#241606}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--bone);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+section{padding:26px max(20px,calc(50vw - 270px))}
+h1,h2{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h1{font-size:38px}h2{font-size:27px}p{margin:0 0 14px;text-wrap:pretty}small{font-size:14px;color:var(--mute);display:block}
+button{font:700 17px Figtree,system-ui,sans-serif;border:0;border-radius:28px;min-height:56px;padding:0 26px;color:var(--ink);background:linear-gradient(170deg,#f3d798,#d6a24c 60%,#b97c36);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}button:disabled{opacity:.55}
+.sand{background:var(--sand);color:var(--ink)}.sand small{color:#5a4320}
+.say{min-height:24px;margin:12px 0 0;font-weight:600}
+.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.ask b{flex:1 1 100%}
+.ask button{min-height:46px;padding:0 20px;font-size:16px;background:#1d4a46;color:var(--bone)}.ask button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.zone{position:relative;width:min(76vw,310px);aspect-ratio:1;margin:18px auto 8px;border-radius:50%;isolation:isolate}
+.zone svg{width:100%;height:100%;display:block}.cover{position:absolute;inset:0;border-radius:50%;overflow:clip;opacity:.01}
+.cover input{position:absolute;top:0;height:100%;width:400%;margin:0;direction:ltr;touch-action:none}
+.zone.on .glow{opacity:1}.glow{opacity:0}.mid{text-align:center}.line{border-top:2px solid #c3a56f}
+#out{white-space:pre-wrap;background:var(--deep2);border-radius:16px;padding:14px 16px;margin:0 0 14px;font-size:15px;-webkit-user-select:text;user-select:text}
+#tiny{position:fixed;left:0;top:0;opacity:.01;pointer-events:none}
+#warn{background:var(--gold);color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<section id="warn" hidden></section>
+<section>
+<h1>Segunda prueba: el pulgar</h1>
+<p>La primera tenía un fallo mío que perdía tu dedo. Sube el volumen, quita el modo silencio y haz las dos pasadas. Es menos de un minuto.</p>
+<small>En Ajustes → Sonidos y vibraciones, la vibración del sistema tiene que estar activada.</small>
+</section>
+<section style="background:var(--deep2)">
+<h2>Activa el sonido</h2>
+<p>Oirás dos pitidos con dos golpecitos, como la otra vez.</p>
+<button id="a">Activar</button><p class="say" id="as" role="status"></p>
+</section>
+<section class="sand">
+<h2>Con el pulgar quieto</h2>
+<p>Apoya el pulgar en la bobina y <b>no lo sueltes</b>. Mueve el móvil a los lados, como si barrieras el suelo, hasta que ponga «Terminado».</p>
+<div class="zone" id="zq">
+<svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="158" cy="166" rx="128" ry="128" fill="#a98652" opacity=".55"/><circle cx="150" cy="150" r="126" fill="none" stroke="#1b302e" stroke-width="30"/><circle cx="150" cy="150" r="126" fill="none" stroke="#e8ad58" stroke-width="4"/><path d="M95 62 118 128M205 62 182 128M95 238 118 172M205 238 182 172" stroke="#1b302e" stroke-width="11"/><rect x="122" y="30" width="56" height="240" rx="10" fill="#22403c"/><circle class="glow" cx="150" cy="150" r="62" fill="#ffe0a0"/><circle cx="150" cy="150" r="46" fill="#b5803c"/><circle cx="150" cy="150" r="38" fill="#e3b260"/><path d="M150 128c-10 0-17 8-17 19 0 12 6 26 17 26s17-14 17-26c0-11-7-19-17-19Zm0 9c5 0 8 4 8 9M142 150c0 8 3 14 8 14" fill="none" stroke="#5b3a12" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div class="cover"></div>
+</div>
+<p class="say mid" id="sq" role="status">Pon aquí el pulgar</p>
+<div class="ask" data-k="q"><b>¿Un golpe con cada pitido?</b><button>Sí</button><button>Solo algunos</button><button>No</button></div>
+</section>
+<section class="sand line">
+<h2>Con el pulgar moviéndose</h2>
+<p>Igual, pero <b>acariciando la bobina</b>: desliza el pulgar un poco a un lado y a otro, sin levantarlo.</p>
+<div class="zone" id="zm">
+<svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="158" cy="166" rx="128" ry="128" fill="#a98652" opacity=".55"/><circle cx="150" cy="150" r="126" fill="none" stroke="#1b302e" stroke-width="30"/><circle cx="150" cy="150" r="126" fill="none" stroke="#e8ad58" stroke-width="4"/><path d="M95 62 118 128M205 62 182 128M95 238 118 172M205 238 182 172" stroke="#1b302e" stroke-width="11"/><rect x="122" y="30" width="56" height="240" rx="10" fill="#22403c"/><circle class="glow" cx="150" cy="150" r="62" fill="#ffe0a0"/><circle cx="150" cy="150" r="46" fill="#b5803c"/><circle cx="150" cy="150" r="38" fill="#e3b260"/><path d="M150 128c-10 0-17 8-17 19 0 12 6 26 17 26s17-14 17-26c0-11-7-19-17-19Zm0 9c5 0 8 4 8 9M142 150c0 8 3 14 8 14" fill="none" stroke="#5b3a12" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div class="cover"></div>
+</div>
+<p class="say mid" id="sm" role="status">Pon aquí el pulgar</p>
+<div class="ask" data-k="m"><b>¿Un golpe con cada pitido?</b><button>Sí</button><button>Solo algunos</button><button>No</button></div>
+</section>
+<section>
+<h2>Tu resultado</h2>
+<div id="out"></div>
+<button id="copy">Copiar resultado</button><p class="say" id="ks" role="status"></p>
+<small>Pégalo en el chat. Solo lleva tus respuestas y unos recuentos; esta página no envía nada.</small>
+</section>
+<script>{
+const $ = i => document.getElementById(i), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+const mk = () => { const s = document.createElement('input'); s.type = 'checkbox'; s.setAttribute('switch', ''); s.tabIndex = -1; s.setAttribute('aria-hidden', 'true'); s.addEventListener('click', e => e.stopPropagation()); return s; };
+const has = 'switch' in document.createElement('input'), ans = {}, m = {}, NAMES = { q: 'Pulgar quieto', m: 'Pulgar moviéndose' };
+if (!ios || !has) { $('warn').hidden = false; $('warn').textContent = ios ? 'Este iPhone no tiene la función que usa la prueba (hace falta iOS 17.4 o posterior).' : 'Abre esta página en tu iPhone: en este dispositivo solo oirás los pitidos.'; }
+
+// Sonido
+let ctx; const wake = () => { try { ctx ??= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch { /* sin sonido */ } };
+const beep = (f = 700, d = .07) => { if (!ctx) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d + .02); };
+
+// Activar: interruptor accionado por programa a través de su etiqueta (vale durante el segundo siguiente a un toque)
+const lab = document.createElement('label'); lab.id = 'tiny'; lab.setAttribute('aria-hidden', 'true'); lab.append(mk()); document.body.append(lab);
+const tick = f => { lab.click(); beep(f); };
+$('a').onclick = () => { wake(); tick(700); setTimeout(tick, 350, 700); $('as').textContent = 'Listo. Sigue con el pulgar.'; };
+
+// Pasadas: el interruptor está bajo el pulgar y se desplaza con cada pitido; el siguiente movimiento del dedo lo acciona.
+// No se reconstruye nunca con el dedo encima: Safari perdería el toque.
+const SEQ = [...Array(2).fill([1180, 480]), ...Array(3).fill([800, 580]), ...Array(5).fill([413, 700]), ...Array(8).fill([253, 860]), ...Array(16).fill([142, 960])];
+const med = l => l.length ? Math.round([...l].sort((a, b) => a - b)[l.length >> 1]) : 0;
+function pass(k) {
+  const z = $('z' + k), say = $('s' + k); let sw = mk(), id = null, side = false, pend = 0, timer = 0, r = null, x = 0, y = 0;
+  const place = v => { side = v; sw.style.left = v ? '-286%' : '-14%'; }; z.querySelector('.cover').append(sw); place(false);
+  const end = why => { if (id === null) return; id = null; clearTimeout(timer); z.classList.remove('on'); r.end = why; say.textContent = why === 'completa' ? 'Terminado. Ya puedes soltar.' : 'Has soltado antes de acabar. Prueba otra vez.'; show(); };
+  const run = i => { if (id === null) return; if (i >= SEQ.length) return end('completa'); const [w, f] = SEQ[i]; r.beeps++; beep(f); if (!pend) { pend = performance.now(); place(!side); sw.getBoundingClientRect(); } timer = setTimeout(run, w, i + 1); };
+  const mine = e => [...e.changedTouches].find(t => t.identifier === id);
+  z.addEventListener('touchstart', e => { if (e.touches.length !== 1) return; end('cortada'); wake(); const t = e.changedTouches[0]; id = t.identifier; x = t.clientX; y = t.clientY; pend = 0; r = m[k] = { beeps: 0, hits: 0, moves: 0, far: 0, late: [], end: 'a medias' }; place(sw.checked); z.classList.add('on'); say.textContent = 'No lo sueltes…'; timer = setTimeout(run, 500, 0); }, { passive: true });
+  z.addEventListener('touchmove', e => { const t = mine(e); if (!t) return; r.moves++; r.far = Math.max(r.far, Math.hypot(t.clientX - x, t.clientY - y)); if (pend) { r.hits++; r.late.push(performance.now() - pend); pend = 0; } }, { passive: true, capture: true });
+  const up = e => { if (id !== null && !mine(e)) return; if (e.cancelable) e.preventDefault(); end(e.type === 'touchcancel' ? 'cortada por el sistema' : 'soltada'); setTimeout(() => { if (id === null) { const n = mk(); sw.replaceWith(n); sw = n; place(false); } }, 60); };
+  z.addEventListener('touchend', up, { passive: false }); z.addEventListener('touchcancel', up, { passive: false });
+}
+pass('q'); pass('m');
+
+// Respuestas y resultado
+const text = () => 'Segunda prueba de vibración de Áureo\n' + Object.keys(NAMES).map(k => { const r = m[k]; return `${NAMES[k]}: ${ans[k] ?? 'sin contestar'}` + (r ? ` (${r.beeps} pitidos, ${r.hits} golpes pedidos, ${r.moves} movimientos, ${Math.round(r.far)} px, retraso ${med(r.late)} ms, ${r.end})` : ' (sin hacer)'); }).join('\n');
+function show() { $('out').textContent = text(); }
+document.querySelectorAll('.ask').forEach(q => q.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.onclick = () => { ans[q.dataset.k] = b.textContent; q.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(); }; }));
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(text()); $('ks').textContent = 'Copiado. Pégalo en el chat.'; } catch { const r = document.createRange(); r.selectNodeContents($('out')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('ks').textContent = 'Está seleccionado: cópialo desde el menú.'; } };
+show();
+}</script>
+</body>
+</html>

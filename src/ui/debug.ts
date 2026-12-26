@@ -1,0 +1,15 @@
+/** Panel de depuración (?depurar): partida propia, nunca toca la normal. */
+import type { App } from '../app';
+import { dist } from '../core/geo';
+import { RARITY } from '../core/probability';
+import { pitchOf } from '../platform/orientation';
+import { h } from './dom';
+export function debugPanel(app: App) {
+  const out = h('div'), b = (t: string, f: () => void) => h('button', { type: 'button', onclick: f }, t); let last = 0, msg = '', hidden = false;
+  const go = () => { const p = app.player; if (!p || !app.sim) return; const l = app.scan(p, 1600).sort((a, b) => dist(a, p) - dist(b, p)); if (l[0]) { app.sim.teleport({ x: l[0].x - 3, y: l[0].y - 2 }); app.gps.reset(); msg = `→ ${l[0].id}`; } };
+  const draw = () => { const n = RARITY.map(() => 0), N = 200000; for (let i = 0; i < N; i++) n[app.cat.get(app.cat.pick(Math.random()))!.r]!++; msg = n.map((v, i) => `${RARITY[i]!.key.padEnd(14)} ${(v / N * 100).toFixed(3)} % / ${(RARITY[i]!.budget * 100).toFixed(3)} %`).join('\n'); };
+  const box = h('div', null, out, ...(import.meta.env.DEV ? [b('Ir a la más cercana', go), b('Excavar ya', () => { const t = app.nearest?.t ?? (app.player ? app.scan(app.player)[0] : undefined); if (t) void app.startDig(t); }), b('GPS: fallo', () => { if (app.sim) app.sim.failing = !app.sim.failing; }), b('Puntos seguros', () => { app.map.debugPts = !app.map.debugPts as any; })] : []), b('Sorteo ×200.000', draw), b('Seguimiento: perder', () => { const t = app.tracker as any; if (t) t.forced = !t.forced; }));
+  const el = h('div', { id: 'debug' }, b('Depuración', () => { hidden = !hidden; box.style.display = hidden ? 'none' : ''; }), box); app.hud.root.append(el);
+  return { tick(t: number) { if (t - last < .25 || hidden) return; last = t; const p = app.player, T = app.tracker, f = (n?: number) => n === undefined || !Number.isFinite(n) ? '–' : n.toFixed(2), s = app.dig.sand as any, R = app.anchor.list;
+    out.textContent = [`modo ${app.mode}  fps ${app.engine.fps.toFixed(0)}/${app.engine.pacer.goal}  nivel ${app.engine.tier}  escala ${app.engine.scale.toFixed(2)}  pantalla ${app.engine.pacer.refresh} Hz`, `dibujados ${app.engine.frames}  llamadas ${app.engine.gl.info.render.calls}  triángulos ${app.engine.gl.info.render.triangles}  pitidos ${app.beeps}`, `gráfica ${app.engine.gpu}`, `pos ${f(p?.x)} ${f(p?.y)} ±${f(app.gps.acc)} ${app.gps.quality(Date.now())}`, T ? `seg ${T.kind} ${T.state} ${f(T.x)} ${f(T.y)} ${f(T.z)} inc ${f(pitchOf(T.q) * 57.3)}° ${app.skyState}` : 'seg –', `bobina ${f(app.det.coil.x)} ${f(app.det.coil.z)} h ${f((app.det.coil as any).h)}`, `cerca ${app.near.length}  próx ${app.nearest ? `${app.nearest.t.id} ${f(app.nearest.d)} m ${app.nearest.t.coin}` : '–'}`, ...R.map(a => `ancla ${a.id} ${f((a as any).x)} ${f((a as any).z)}`), app.mode === 'dig' && s ? `arena ${JSON.stringify({ exp: +app.dig.exposure.toFixed(3), masa: typeof s.mass === 'function' ? +s.mass().toFixed(1) : undefined, fase: app.dig.phase })}` : '', msg].filter(Boolean).join('\n'); } };
+}

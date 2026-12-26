@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La partida contiene lugares: no sale del dispositivo por copias automáticas. -->
+<full-backup-content><exclude domain="file" path="partidas/" /><exclude domain="root" path="app_webview/" /></full-backup-content>

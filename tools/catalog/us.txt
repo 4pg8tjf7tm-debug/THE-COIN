@@ -1,0 +1,87 @@
+# valor|y0|y1|metal|busca|nombre|lo-hi|estado|rareza
+½ centavo|1793|1797|Cu||½ centavo «Liberty Cap»|300-1800|BC–MBC|4
+½ centavo|1800|1857|Cu||½ centavo de busto clásico y trenzado|50-160|MBC|2
+1 centavo|1793|1793|Cu||Gran centavo de 1793|1800-15000|BC–MBC|5
+1 centavo|1794|1796|Cu||Gran centavo «Liberty Cap»|250-1200|BC–MBC|4
+1 centavo|1796|1807|Cu||Gran centavo «Draped Bust»|60-350|BC–MBC|3
+1 centavo|1808|1814|Cu||Gran centavo «Classic Head»|60-400|BC–MBC|3
+1 centavo|1816|1857|Cu||Gran centavo «Coronet»|20-90|MBC|1
+1 centavo|1856|1858|CuNi|eagle|Centavo del águila volante|30-120|MBC|2
+1 centavo|1859|1864|CuNi||Centavo de cabeza india (cuproníquel)|10-60|MBC|1
+1 centavo|1857|1909|Br|indi|Centavo de cabeza india|2-25|MBC|0
+1 centavo|1909|1958|Br||Centavo de Lincoln con espigas|0.1-5|MBC|0
+1 centavo|1943|1943|Fe||Centavo de Lincoln de acero|0.2-6|MBC|0
+1 centavo|1959|2008|Cu||Centavo de Lincoln con el Memorial|0.05-1|SC|0
+1 centavo|1959|2008|Br||Centavo de Lincoln con el Memorial|0.05-1|SC|0
+1 centavo|2010|2026|Cu||Centavo de Lincoln con el escudo de la Unión|0.05-1|SC|0
+2 centavos|1864|1873|Br||2 centavos, primer «In God We Trust»|15-60|MBC|1
+3 centavos|1851|1873|Ag||3 centavos de plata «Trime»|30-110|MBC|2
+3 centavos|1865|1889|CuNi||3 centavos de níquel|14-50|MBC|1
+5 centavos|1794|1805|Ag||½ dime «Flowing Hair» o «Draped Bust»|1200-6000|BC–MBC|5
+5 centavos|1829|1837|Ag||½ dime «Capped Bust»|50-180|MBC|2
+5 centavos|1837|1873|Ag||½ dime «Seated Liberty»|18-90|MBC|1
+5 centavos|1866|1883|CuNi|shield|Níquel del escudo|18-70|MBC|1
+5 centavos|1883|1912|CuNi|libert|Níquel «Liberty Head»|1.5-20|MBC|0
+5 centavos|1913|1938|CuNi|bison|Níquel del búfalo|1-15|MBC|0
+5 centavos|1938|2003|CuNi|jefferson|Níquel de Jefferson|0.05-3|MBC–SC|0
+5 centavos|1938|2003|Ag|jefferson|Níquel de guerra de Jefferson (plata)|1.6-6|MBC|1
+5 centavos|2006|2026|CuNi|jefferson|Níquel de Jefferson de frente|0.05-1|SC|0
+10 centavos|1796|1807|Ag||Dime «Draped Bust»|500-3500|BC–MBC|5
+10 centavos|1809|1837|Ag||Dime «Capped Bust»|40-250|MBC|2
+10 centavos|1837|1891|Ag||Dime «Seated Liberty»|15-80|MBC|1
+10 centavos|1892|1916|Ag|libert|Dime «Barber»|4-40|MBC|0
+10 centavos|1916|1945|Ag||Dime «Mercury»|3-12|MBC|0
+10 centavos|1946|1964|Ag||Dime de Roosevelt (plata)|3-7|MBC–SC|0
+10 centavos|1965|2026|CuNi||Dime de Roosevelt|0.1-1|SC|0
+20 centavos|1875|1878|Ag||20 centavos «Seated Liberty»|90-350|MBC|3
+25 centavos|1796|1807|Ag||Cuarto «Draped Bust»|400-4000|BC–MBC|5
+25 centavos|1815|1838|Ag||Cuarto «Capped Bust»|90-450|MBC|3
+25 centavos|1838|1891|Ag||Cuarto «Seated Liberty»|30-130|MBC|1
+25 centavos|1892|1916|Ag|corona|Cuarto «Barber»|10-60|MBC|0
+25 centavos|1893|1893|Ag|isabel|Cuarto de Isabel la Católica (Exposición Colombina)|230-450|EBC|4
+25 centavos|1916|1930|Ag|pie|Cuarto «Standing Liberty»|8-60|MBC|1
+25 centavos|1932|1964|Ag||Cuarto de Washington (plata)|7.5-20|MBC–SC|0
+25 centavos|1965|1998|CuNi||Cuarto de Washington|0.25-1.5|SC|0
+50 centavos|1794|1795|Ag||½ dólar «Flowing Hair»|900-9000|BC–MBC|5
+50 centavos|1796|1807|Ag||½ dólar «Draped Bust»|200-1500|BC–MBC|4
+50 centavos|1807|1839|Ag||½ dólar «Capped Bust»|65-250|MBC|2
+50 centavos|1839|1891|Ag||½ dólar «Seated Liberty»|50-200|MBC|1
+50 centavos|1892|1915|Ag|corona|½ dólar «Barber»|18-110|MBC|1
+50 centavos|1916|1947|Ag|pie|½ dólar «Walking Liberty»|16-50|MBC|0
+50 centavos|1948|1963|Ag|franklin|½ dólar de Franklin|15-35|EBC|0
+50 centavos|1964|1970|Ag|kennedy|½ dólar de Kennedy (plata)|6-22|EBC–SC|0
+50 centavos|1971|2026|CuNi|kennedy|½ dólar de Kennedy|0.5-3|SC|0
+1 dólar|1794|1795|Ag|libert|Dólar «Flowing Hair»|1800-15000|BC–MBC|5
+1 dólar|1795|1804|Ag|libert|Dólar «Draped Bust»|1000-6000|BC–MBC|5
+1 dólar|1836|1873|Ag|libertad sentada|Dólar «Seated Liberty»|280-1200|MBC|4
+1 dólar|1878|1921|Ag|libert.*guila|Dólar Morgan|32-90|MBC–EBC|0
+1 dólar|1921|1935|Ag|libert|Dólar de la Paz|32-70|MBC–EBC|0
+1 dólar|1971|1978|CuNi|eisenhower|Dólar Eisenhower|1-6|SC|0
+1 dólar|1971|1978|Ag|eisenhower|Dólar Eisenhower (plata)|12-22|SC|1
+1 dólar|1979|1999|CuNi|anthony|Dólar Susan B. Anthony|0.9-3|SC|0
+1 dólar|1849|1889|Au||Dólar de oro|200-420|MBC–EBC|3
+1 dólar|1986|2026|Ag|libertad en pie|Onza «American Silver Eagle»|42-60|SC|1
+2½ dólares|1796|1834|Au||Cuarto de águila temprano|4000-25000|MBC|6
+2½ dólares|1834|1839|Au||Cuarto de águila «Classic Head»|550-1800|MBC|4
+2½ dólares|1840|1907|Au||Cuarto de águila «Liberty Head»|430-650|MBC–EBC|3
+2½ dólares|1908|1929|Au|nativo|Cuarto de águila de cabeza india|430-620|MBC–EBC|3
+3 dólares|1854|1889|Au||3 dólares de oro|800-2200|MBC–EBC|5
+4 dólares|1879|1880|Au||«Stella» de 4 dólares|100000-250000|SC|6
+5 dólares|1795|1807|Au||Media águila temprana|3500-20000|MBC|5
+5 dólares|1807|1834|Au||Media águila «Capped Bust»|3500-25000|MBC|5
+5 dólares|1834|1838|Au||Media águila «Classic Head»|950-2500|MBC|4
+5 dólares|1839|1908|Au||Media águila «Liberty Head»|830-1000|MBC–EBC|2
+5 dólares|1908|1929|Au|nativo|Media águila de cabeza india|850-1300|MBC–EBC|3
+10 dólares|1795|1804|Au||Águila temprana|9000-60000|MBC|6
+10 dólares|1838|1907|Au||Águila «Liberty Head»|1650-1950|MBC–EBC|3
+10 dólares|1907|1933|Au|nativo|Águila de cabeza india|1680-2100|MBC–EBC|3
+20 dólares|1849|1907|Au||Doble águila «Liberty Head»|3300-3900|MBC–EBC|3
+20 dólares|1907|1933|Au||Doble águila de Saint-Gaudens|3300-3900|EBC–SC|3
+50 dólares|1915|1915|Au||50 dólares Panama-Pacific|45000-120000|EBC–SC|6
+5 dólares|1986|2026|Au|libertad en pie|«American Gold Eagle» de 1/10 de onza|345-400|SC|2
+10 dólares|1986|2026|Au|libertad en pie|«American Gold Eagle» de ¼ de onza|850-950|SC|2
+25 dólares|1986|2026|Au|libertad en pie|«American Gold Eagle» de ½ onza|1700-1850|SC|3
+50 dólares|1986|2026|Au|libertad en pie|«American Gold Eagle» de una onza|3400-3650|SC|3
+50 dólares|2006|2026|Au|nativo|«American Buffalo» de una onza|3420-3700|SC|3
+Trade|1873|1885|Ag||Dólar de comercio|120-350|MBC|3
+Dólar de comercio|1873|1885|Ag||Dólar de comercio|120-350|MBC|3

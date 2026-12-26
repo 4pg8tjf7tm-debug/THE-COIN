@@ -1,0 +1,77 @@
+# emisor|y0|y1|frase
+China|-400|-207|Reinos Combatientes y dinastía Qin: el redondo con agujero cuadrado se convierte en la forma de la moneda china.
+China|-206|220|Dinastía Han. El wu zhu, de cinco «zhu» de peso, circuló durante más de siete siglos.
+China|221|617|Tiempos de división: cada reino del norte y del sur fundió su propia moneda.
+China|618|906|Dinastía Tang. Con el Kai Yuan nació la moneda «de período», modelo para toda Asia oriental.
+China|907|959|Cinco Dinastías y Diez Reinos: medio siglo de fragmentación y muchas monedas locales.
+China|960|1126|Dinastía Song del Norte, la mayor productora de moneda de su tiempo: miles de millones de piezas fundidas.
+China|1127|1279|Dinastía Song del Sur. El reverso llegó a llevar el año del reinado, algo insólito en su época.
+China|1280|1367|Dinastía Yuan y rebeliones finales: el papel moneda desplazaba al cobre.
+China|1368|1643|Dinastía Ming, la de la Gran Muralla y las expediciones de Zheng He.
+China|1644|1911|Dinastía Qing. El reverso suele llevar la ceca en escritura manchú.
+China|1912|1948|República de China: los señores de la guerra y las provincias acuñaron cada uno por su cuenta.
+China|1949|2026|China contemporánea.
+Corea|1600|1892|Corea de la dinastía Joseon: el Sang Pyong Tong Bo, «siempre equilibrado», circuló más de dos siglos.
+Corea|1892|1945|Últimos años de Joseon e Imperio de Corea, con los primeros patrones decimales.
+Corea del Sur|1945|2026|La República de Corea estrenó moneda propia tras la guerra.
+Japón|600|1599|Japón antiguo y medieval: durante siglos circuló sobre todo moneda china importada.
+Japón|1600|1868|Período Edo. El Kanei Tsuho unificó la moneda menuda del país durante doscientos años.
+Japón|1868|1912|Era Meiji: Japón abrió la ceca de Osaka con maquinaria europea y adoptó el yen.
+Japón|1912|1945|Eras Taishō y Shōwa, hasta la Segunda Guerra Mundial.
+Japón|1946|2026|Japón de posguerra.
+Imperio bizantino|491|717|Bizancio: el sólido de oro fue el patrón del comercio mediterráneo y el follis de bronce, el dinero de la calle.
+Imperio bizantino|718|1080|Bizancio de las dinastías isauria y macedonia; el rostro de Cristo entra en la moneda.
+Imperio bizantino|1081|1453|Bizancio de los Comnenos y Paleólogos, con monedas cóncavas de oro, electro y vellón.
+Estados Unidos|1600|1791|Antes de la ceca federal cada colonia y cada estado resolvía la falta de moneda como podía.
+Estados Unidos|1792|1860|Primeras décadas de la ceca de Filadelfia, fundada en 1792.
+Estados Unidos|1861|1915|De la guerra de Secesión a la Edad Dorada; la plata de Nevada y el oro del Oeste llenaron las cecas.
+Estados Unidos|1916|1964|La gran época artística de la moneda estadounidense, hasta el abandono de la plata.
+Estados Unidos|1965|1998|Moneda de capas de cuproníquel sobre cobre, sin plata.
+Estados Unidos|1999|2026|Los programas de diseños cambiantes convirtieron la calderilla en una colección nacional.
+Reino Unido|1500|1815|Libras, chelines y peniques: 240 peniques por libra.
+Reino Unido|1816|1970|El sistema imperial británico, exportado a medio mundo.
+Reino Unido|1971|2026|El Reino Unido decimal: cien peniques nuevos por libra.
+Inglaterra|900|1706|El penique de plata y sus múltiplos sostuvieron la moneda inglesa durante ocho siglos.
+Sudáfrica|1900|1960|Unión Sudafricana: moneda de tipo británico con flora y fauna propias.
+Sudáfrica|1961|1993|El rand decimal, con leyendas en inglés y afrikáans.
+Sudáfrica|1994|2026|La Sudáfrica democrática alterna sus once lenguas oficiales en las monedas.
+República Sudafricana (Transvaal)|1850|1902|La república bóer de Paul Kruger acuñó con el oro del Witwatersrand.
+México|1535|1820|La ceca de México, la primera de América, abasteció de plata al mundo entero.
+México|1821|1904|México independiente: el águila devorando la serpiente sustituyó al rey.
+México|1905|2026|El México moderno, con una de las tradiciones monetarias más bellas de América.
+Colombia|1600|1818|Virreinato de la Nueva Granada, tierra de oro: Santa Fe y Popayán acuñaron escudos sin descanso.
+Colombia|1819|2026|Tras la independencia, la Libertad ocupó el lugar del monarca.
+Perú|1560|1823|La plata de Potosí y de Lima, motor del imperio español.
+Perú|1824|2026|El Perú republicano pasó de los reales al sol.
+Brasil|1600|1821|Oro de Minas Gerais y cecas de Bahía y Río para la corona portuguesa.
+Brasil|1822|2026|Imperio y República del Brasil.
+Guatemala|1700|1821|La ceca de Guatemala atendía a toda Centroamérica.
+Guatemala|1822|2026|Guatemala independiente: del peso al quetzal, el ave de la libertad.
+Costa Rica|1822|2026|Costa Rica, del peso al colón.
+Chile|1740|1817|La Casa de Moneda de Santiago, fundada en 1743.
+Chile|1818|2026|Chile independiente.
+España|1500|1867|Reales y escudos: la moneda global de su tiempo.
+España|1868|2001|La peseta, unidad española entre 1868 y 2002.
+Rusia|1700|1917|El rublo imperial, el primero dividido en cien partes de la Europa moderna.
+Rusia|1918|1991|La moneda soviética.
+Rusia|1992|2026|Rusia contemporánea.
+Francia|1200|1791|El reino de Francia y sus libras, sueldos y dineros.
+Francia|1792|2001|El franco decimal, nacido de la Revolución.
+Alemania|1870|1918|El Imperio alemán: cada estado conservó a su soberano en las monedas grandes.
+Alemania|1919|1948|De Weimar a la posguerra.
+Alemania|1949|2001|La Alemania del marco.
+Italia|1860|2001|La lira del Reino y de la República.
+Países Bajos|1500|2001|Del florín de los mercaderes al de la reina Juliana.
+Bélgica|1830|2001|Bélgica acuñó casi siempre dos versiones, en francés y en neerlandés.
+Portugal|1500|2001|Portugal, de los reis al escudo.
+Austria|1500|2001|De los Habsburgo al chelín.
+Ghana|1957|2026|Primera colonia subsahariana en independizarse (1957), con el cacao como emblema.
+Colonia de Massachusetts|1650|1690|Los colonos de Boston acuñaron plata sin permiso real; todas llevan casi siempre la fecha 1652.
+República de Vermont|1785|1791|Entre 1777 y 1791 Vermont fue una república independiente y tuvo su propia moneda de cobre.
+Nueva Jersey|1785|1791|Los cobres estatales precedieron a la moneda federal.
+Connecticut|1785|1791|Los cobres estatales precedieron a la moneda federal.
+Nueva York|1785|1791|Los cobres locales suplieron la falta de moneda tras la independencia.
+Reino de Hawái|1840|1898|Hawái fue un reino soberano hasta 1893.
+Liberia|1830|2026|República fundada por afroamericanos libres en la costa de África.
+Manchukuo|1932|1945|Estado satélite de Japón en Manchuria.
+África Occidental Británica|1900|1960|Una sola moneda para Nigeria, Costa de Oro, Sierra Leona y Gambia.

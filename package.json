@@ -1,0 +1,30 @@
+{
+  "name": "the-coin",
+  "version": "1.2.0",
+  "homepage": "https://4pg8tjf7tm-debug.github.io/THE-COIN/",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node tools/build_sw.mjs",
+    "test": "vitest run",
+    "preview": "vite preview --port 4173",
+    "android:web": "npm run build && rm -rf android/web && cp -r dist android/web"
+  },
+  "description": "The Coin — detector de metales virtual y colección numismática mundial (Valladolid)",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource/forum": "^6.0.0",
+    "@iconify-json/game-icons": "^1.2.4",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.180.0",
+    "topojson-client": "^3.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7",
+    "world-atlas": "^2.0.2"
+  }
+}

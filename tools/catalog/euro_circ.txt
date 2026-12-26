@@ -1,0 +1,122 @@
+# país|serie|años|valores (200=2 €)|título|motivo|leyenda|1=verificado visualmente o por ficha
+AD|1|2014|200|Escudo de armas de Andorra|shield|ANDORRA
+AD|1|2014|100|Casa de la Vall|capitol|ANDORRA
+AD|1|2014|50,20,10|Iglesia de Santa Coloma y Pantocrátor románico|church|ANDORRA
+AD|1|2014|5,2,1|Rebeco y quebrantahuesos|goat|ANDORRA
+AT|1|1999|200|Bertha von Suttner, Nobel de la Paz|p-woman|2 EURO
+AT|1|1999|100|Wolfgang Amadeus Mozart|p-man|1 EURO
+AT|1|1999|50|Edificio de la Secesión de Viena|capitol|50 EURO CENT
+AT|1|1999|20|Palacio Belvedere|capitol|20 EURO CENT
+AT|1|1999|10|Catedral de San Esteban de Viena|church|10 EURO CENT
+AT|1|1999|5|Prímula alpina|flowers|FÜNF EURO CENT
+AT|1|1999|2|Edelweiss|flower-emblem|ZWEI EURO CENT
+AT|1|1999|1|Genciana|flower-twirl|EIN EURO CENT
+BE|1|1999|200,100,50,20,10,5,2,1|Rey Alberto II y monograma real|p-man|
+BE|2|2008|200,100,50,20,10,5,2,1|Rey Alberto II (diseño revisado, con código BE)|p-man|BE
+BE|3|2014|200,100,50,20,10,5,2,1|Rey Felipe y monograma FP|p-man|BE
+BG|1|2026|200|San Paísio de Hilandar|p-beard|БЪЛГАРИЯ/ЕВРО
+BG|1|2026|100|San Juan de Rila|p-beard|БЪЛГАРИЯ/ЕВРО
+BG|1|2026|50,20,10,5,2,1|Jinete de Madara|cavalry|БЪЛГАРИЯ/СТОТИНКИ
+CY|1|2008|200,100|Ídolo de Pomos, figura calcolítica en forma de cruz|person|ΚΥΠΡΟΣ KIBRIS
+CY|1|2008|50,20,10|Barco griego de Kyrenia, s. IV a. C.|sailboat|ΚΥΠΡΟΣ KIBRIS
+CY|1|2008|5,2,1|Muflón chipriota|goat|ΚΥΠΡΟΣ KIBRIS
+DE|1|2002|200,100|Águila federal|eagle-emblem|
+DE|1|2002|50,20,10|Puerta de Brandeburgo|capitol|
+DE|1|2002|5,2,1|Rama de roble|oak-leaf|
+EE|1|2011|200,100,50,20,10,5,2,1|Mapa de Estonia||EESTI
+ES|1|1999|200,100|Rey Juan Carlos I|p-man|ESPAÑA
+ES|1|1999|50,20,10|Miguel de Cervantes|p-beard|ESPAÑA/CERVANTES
+ES|1|1999|5,2,1|Catedral de Santiago de Compostela|church|ESPAÑA
+ES|2|2010|200,100|Rey Juan Carlos I (estrellas sin relieve de fondo)|p-man|ESPAÑA
+ES|2|2010|50,20,10|Miguel de Cervantes (estrellas sin relieve de fondo)|p-beard|ESPAÑA/CERVANTES
+ES|2|2010|5,2,1|Catedral de Santiago (estrellas sin relieve de fondo)|church|ESPAÑA
+ES|3|2015|200,100|Rey Felipe VI|p-man|ESPAÑA
+FI|1|1999|200|Camemoro, la baya del norte|flowers|
+FI|1|1999|100|Dos cisnes sobre un lago|swan|
+FI|1|1999|50,20,10,5,2,1|León heráldico de Finlandia|lion|
+FI|2|2007|200|Camemoro (con código FI)|flowers|FI
+FI|2|2007|100|Dos cisnes sobre un lago (con código FI)|swan|FI
+FI|2|2007|50,20,10,5,2,1|León heráldico (con código FI)|lion|FI
+FR|1|1999|200,100|Árbol de la vida en un hexágono|oak|LIBERTÉ ÉGALITÉ FRATERNITÉ/RF
+FR|1|1999|50,20,10|La Sembradora|p-woman|RF
+FR|1|1999|5,2,1|Marianne joven|p-woman|RF
+FR|2|2022|200,100|Árbol de roble y olivo en un hexágono|oak-leaf|LIBERTÉ ÉGALITÉ FRATERNITÉ/RF
+FR|3|2024|50|Marie Curie|p-woman|MARIE CURIE/RF
+FR|3|2024|20|Josephine Baker|p-woman|JOSEPHINE BAKER/RF
+FR|3|2024|10|Simone Veil|p-woman|SIMONE VEIL/RF
+GR|1|2002|200|El rapto de Europa, mosaico de Esparta|bull|ΕΥΡΩΠΗ/2 ΕΥΡΩ
+GR|1|2002|100|Lechuza del tetradracma ateniense|owl|1 ΕΥΡΩ
+GR|1|2002|50|Elefthérios Venizelos|p-beard|ΕΛ. ΒΕΝΙΖΕΛΟΣ/50 ΛΕΠΤΑ
+GR|1|2002|20|Ioannis Kapodistrias|p-man|Ι. ΚΑΠΟΔΙΣΤΡΙΑΣ/20 ΛΕΠΤΑ
+GR|1|2002|10|Rigas Feraios|p-man|ΡΗΓΑΣ ΒΕΛΕΣΤΙΝΛΗΣ/10 ΛΕΠΤΑ
+GR|1|2002|5|Petrolero moderno|fishing-boat|5 ΛΕΠΤΑ
+GR|1|2002|2|Corbeta de la guerra de Independencia|galleon|2 ΛΕΠΤΑ
+GR|1|2002|1|Trirreme ateniense|drakkar-dragon|1 ΛΕΠΤΟ
+HR|1|2023|200|Mapa de Croacia||HRVATSKA
+HR|1|2023|100|Marta (kuna), la antigua moneda-piel|squirrel|HRVATSKA
+HR|1|2023|50,20,10|Nikola Tesla|p-man|HRVATSKA/NIKOLA TESLA
+HR|1|2023|5,2,1|Letras glagolíticas HR||HRVATSKA
+IE|1|2002|200,100,50,20,10,5,2,1|Arpa gaélica|harp|ÉIRE
+IT|1|2002|200|Dante Alighieri, de Rafael|p-man|RI
+IT|1|2002|100|El Hombre de Vitruvio, de Leonardo|vitruvian-man|RI
+IT|1|2002|50|Estatua ecuestre de Marco Aurelio|cavalry|RI
+IT|1|2002|20|Formas únicas de continuidad en el espacio, de Boccioni|person|RI
+IT|1|2002|10|El nacimiento de Venus, de Botticelli|p-woman|RI
+IT|1|2002|5|El Coliseo de Roma|ancient-ruins|RI
+IT|1|2002|2|La Mole Antonelliana de Turín|clock-tower|RI
+IT|1|2002|1|Castel del Monte|castle|RI
+LT|1|2015|200,100,50,20,10,5,2,1|Vytis, el caballero de Lituania|mounted-knight|LIETUVA
+LU|1|2002|200,100,50,20,10,5,2,1|Gran duque Enrique|p-man|LËTZEBUERG
+LV|1|2014|200,100|Doncella letona de la moneda de 5 lats|p-woman|LATVIJAS REPUBLIKA
+LV|1|2014|50,20,10|Gran escudo de armas de Letonia|shield|LATVIJA
+LV|1|2014|5,2,1|Pequeño escudo de armas de Letonia|shield|LATVIJA
+MC|1|2001|200|Príncipe Rainiero III|p-man|MONACO
+MC|1|2001|100|Príncipes Rainiero III y Alberto|p-man|MONACO
+MC|1|2001|50,20,10|Sello del príncipe a caballo|mounted-knight|MONACO
+MC|1|2001|5,2,1|Escudo de los Grimaldi|shield|MONACO
+MC|2|2006|200,100|Príncipe Alberto II de perfil|p-man|MONACO
+MC|2|2006|50,20,10|Monograma de Alberto II|crown|MONACO
+MC|2|2006|5,2,1|Escudo de los Grimaldi (serie de Alberto II)|shield|MONACO
+MC|3|2025|200,100|Príncipe Alberto II de frente|p-man|MONACO
+MT|1|2008|200,100|Cruz de Malta|iron-cross|MALTA
+MT|1|2008|50,20,10|Escudo de armas de Malta|shield|MALTA
+MT|1|2008|5,2,1|Altar del templo prehistórico de Mnajdra|dolmen|MALTA
+NL|1|1999|200,100|Reina Beatriz (retrato con leyenda en líneas)|p-woman|BEATRIX KONINGIN DER NEDERLANDEN
+NL|1|1999|50,20,10,5,2,1|Reina Beatriz|p-woman|BEATRIX KONINGIN DER NEDERLANDEN
+NL|2|2014|200,100|Rey Guillermo Alejandro|p-man|WILLEM-ALEXANDER KONING DER NEDERLANDEN
+NL|2|2014|50,20,10,5,2,1|Rey Guillermo Alejandro|p-man|WILLEM-ALEXANDER KONING DER NEDERLANDEN
+PT|1|2002|200,100|Sello real de 1144, castillos y escudos|castle|PORTUGAL
+PT|1|2002|50,20,10|Sello real de 1142|castle|PORTUGAL
+PT|1|2002|5,2,1|Primer sello real de 1134|gothic-cross|PORTUGAL
+SI|1|2007|200|France Prešeren y un verso de Zdravljica|p-man|SLOVENIJA/SHIVÉ NAJ VSI NARÓDI
+SI|1|2007|100|Primož Trubar|p-beard|SLOVENIJA/STATI INU OBSTATI
+SI|1|2007|50|Monte Triglav y constelación de Cáncer|mountains|SLOVENIJA
+SI|1|2007|20|Caballos lipizanos|horse-head|SLOVENIJA/LIPICANEC
+SI|1|2007|10|Proyecto de Parlamento de Jože Plečnik|capitol|SLOVENIJA/KATEDRALA SVOBODE
+SI|1|2007|5|El Sembrador, de Ivan Grohar|star-formation|SLOVENIJA
+SI|1|2007|2|Piedra del Príncipe|ionic-column|SLOVENIJA
+SI|1|2007|1|Cigüeña|stork-delivery|SLOVENIJA
+SK|1|2009|200,100|Doble cruz sobre tres colinas|gothic-cross|SLOVENSKO
+SK|1|2009|50,20,10|Castillo de Bratislava|castle|SLOVENSKO
+SK|1|2009|5,2,1|Pico Kriváň, en los Tatras|mountains|SLOVENSKO
+SM|1|2002|200|Palacio Público|castle|SAN MARINO
+SM|1|2002|100|Escudo de la República|shield|SAN MARINO
+SM|1|2002|50|Las tres torres|castle|SAN MARINO
+SM|1|2002|20|San Marino, de la escuela de Guercino|p-beard|SAN MARINO
+SM|1|2002|10|Basílica de San Marino|greek-temple|SAN MARINO
+SM|1|2002|5|Torre de Guaita|stone-tower|SAN MARINO
+SM|1|2002|2|Estatua de la Libertad|person|SAN MARINO
+SM|1|2002|1|Torre del Montale|stone-tower|SAN MARINO
+SM|2|2017|200|San Marino con las tres torres|p-man|SAN MARINO
+SM|2|2017|100|Segunda torre, la Cesta|castle|SAN MARINO
+SM|2|2017|50|El santo Marino rodeado de luz|person|SAN MARINO
+SM|2|2017|20|Las tres torres sobre el monte Titano|mountains|SAN MARINO
+SM|2|2017|10|Fachada de la iglesia de San Francisco|church|SAN MARINO
+SM|2|2017|5|Iglesia de San Quirico|church|SAN MARINO
+SM|2|2017|2|Puerta de San Francisco|medieval-gate|SAN MARINO
+SM|2|2017|1|Escudo de la República (serie de 2017)|shield|SAN MARINO/LIBERTAS
+VA|1|2002|200,100,50,20,10,5,2,1|Papa Juan Pablo II|p-man|CITTÀ DEL VATICANO
+VA|2|2005|200,100,50,20,10,5,2,1|Sede Vacante 2005: escudo del cardenal camarlengo|key|SEDE VACANTE MMV/CITTÀ DEL VATICANO
+VA|3|2006|200,100,50,20,10,5,2,1|Papa Benedicto XVI|p-man|CITTÀ DEL VATICANO
+VA|4|2014|200,100,50,20,10,5,2,1|Papa Francisco|p-man|CITTÀ DEL VATICANO
+VA|5|2017|200,100,50,20,10,5,2,1|Escudo del papa Francisco|shield|CITTÀ DEL VATICANO

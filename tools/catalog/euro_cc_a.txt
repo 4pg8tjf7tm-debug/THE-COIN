@@ -1,0 +1,175 @@
+VA04.1|75 años de la fundación del Estado de la Ciudad del Vaticano|church|75° ANNO DELLO STATO/CITTÀ DEL VATICANO
+IT04.1|Quinta década del Programa Mundial de Alimentos|world|WORLD FOOD/PROGRAMME
+SM04.1|Bartolomeo Borghesi, historiador y numismático|p-man|BARTOLOMEO BORGHESI/SAN MARINO
+FI04.1|Ampliación de la Unión Europea con diez nuevos Estados|tree-growth|EU
+LU04.1|Efigie y monograma del gran duque Enrique|p-man|LËTZEBUERG/HENRI
+GR04.1|Juegos Olímpicos de Atenas 2004: el discóbolo|disc|ATHENS 2004/ΕΛΛΑΔΑ
+VA05.1|XX Jornada Mundial de la Juventud, Colonia|church|XX GIORNATA MONDIALE DELLA GIOVENTÙ/CITTÀ DEL VATICANO
+SM05.1|Año Mundial de la Física|telescope|ANNO MONDIALE DELLA FISICA/SAN MARINO
+IT05.1|Primer aniversario de la firma de la Constitución Europea: Europa y el toro|bull|COSTITUZIONE EUROPEA
+FI05.1|60 años de la ONU y 50 de la adhesión de Finlandia|peace-dove|FINLAND — UN
+AT05.1|50 años del Tratado de Estado austriaco|wax-seal|50 JAHRE STAATSVERTRAG
+ES05.1|IV centenario de la primera edición de «El Quijote»|windmill|ESPAÑA
+BE05.1|Unión Económica Belgo-Luxemburguesa|p-man|BE — LU
+LU05.1|50 cumpleaños del gran duque Enrique y centenario de la muerte del gran duque Adolfo|p-man|LËTZEBUERG
+VA06.1|V centenario de la Guardia Suiza Pontificia|crested-helmet|GUARDIA SVIZZERA PONTIFICIA/CITTÀ DEL VATICANO
+SM06.1|V centenario de la muerte de Cristóbal Colón|galleon|SAN MARINO
+FI06.1|Centenario del sufragio universal|vote|1906
+BE06.1|El Atomium de Bruselas|atom-core|BE
+DE06.1|Länder: Schleswig-Holstein, la puerta Holstentor de Lübeck|medieval-gate|SCHLESWIG-HOLSTEIN/D
+IT06.1|XX Juegos Olímpicos de Invierno, Turín 2006|skis|GIOCHI INVERNALI/TORINO
+LU06.1|25 cumpleaños del gran duque heredero Guillermo|p-man|LËTZEBUERG
+FI07.1|90 años de la independencia de Finlandia|fishing-boat|1917
+SM07.1|Bicentenario del nacimiento de Giuseppe Garibaldi|p-beard|GARIBALDI/SAN MARINO
+VA07.1|80 cumpleaños del papa Benedicto XVI|p-man|BENEDICTI XVI P.M. AETATIS ANNO LXXX/CITTÀ DEL VATICANO
+MC07.1|25 años de la muerte de la princesa Grace Kelly|p-woman|MONACO
+PT07.1|Presidencia portuguesa de la Unión Europea: el alcornoque|oak|PORTUGAL/PRESIDÊNCIA DO CONSELHO DA UE
+DE07.1|Länder: Mecklemburgo-Pomerania Occidental, castillo de Schwerin|elven-castle|MECKLENBURG-VORPOMMERN/D
+LU07.1|Palacio Gran Ducal|p-man|LËTZEBUERG
+VA08.1|Año de San Pablo: bimilenario de su nacimiento|cavalry|ANNO SANCTO PAULO DICATO/CITTÀ DEL VATICANO
+FI08.1|60 años de la Declaración Universal de los Derechos Humanos|person|HUMAN RIGHTS
+PT08.1|60 años de la Declaración Universal de los Derechos Humanos|shield|60 ANOS DA DECLARAÇÃO UNIVERSAL DOS DIREITOS HUMANOS/PORTUGAL
+FR08.1|Presidencia francesa del Consejo de la Unión Europea||2008 PRÉSIDENCE FRANÇAISE/UNION EUROPÉENNE RF
+SI08.1|V centenario del nacimiento de Primož Trubar|p-beard|PRIMOŽ TRUBAR/SLOVENIJA 2008
+BE08.1|60 años de la Declaración Universal de los Derechos Humanos||UNIVERSAL DECLARATION OF HUMAN RIGHTS/BELGIE BELGIQUE BELGIEN
+SM08.1|Año Europeo del Diálogo Intercultural|three-friends|ANNO EUROPEO DEL DIALOGO INTERCULTURALE/SAN MARINO
+IT08.1|60 años de la Declaración Universal de los Derechos Humanos|olive|DIRITTI UMANI
+LU08.1|El gran duque Enrique y el castillo de Berg|p-man|LËTZEBUERG
+DE08.1|Länder: Hamburgo, iglesia de San Miguel|church|HAMBURG/BUNDESREPUBLIK DEUTSCHLAND
+SK09.1|20 años del 17 de noviembre de 1989, día de la lucha por la libertad|ringing-bell|17. NOVEMBER SLOBODA DEMOKRACIA/SLOVENSKO
+FI09.1|200 años de la autonomía finlandesa y la Dieta de Porvoo|church|1809
+VA09.1|Año Internacional de la Astronomía|telescope|ANNO INTERNAZIONALE DELL'ASTRONOMIA/CITTÀ DEL VATICANO
+IT09.1|Bicentenario del nacimiento de Louis Braille|open-book|LOUIS BRAILLE 1809-2009
+BE09.1|Bicentenario del nacimiento de Louis Braille|p-man|LOUIS BRAILLE 1809-2009
+PT09.1|II Juegos de la Lusofonía, Lisboa|spinning-ribbons|2.OS JOGOS DA LUSOFONIA LISBOA/PORTUGAL
+SM09.1|Año Europeo de la Creatividad y la Innovación|compass|CREATIVITÀ INNOVAZIONE/SAN MARINO
+DE09.1|Länder: Sarre, la Ludwigskirche de Saarbrücken|church|SAARLAND/BUNDESREPUBLIK DEUTSCHLAND
+LU09.1|El gran duque Enrique y la gran duquesa Carlota|p-man|LËTZEBUERG
+GR10.1|2500 años de la batalla de Maratón|running-ninja|2500 ΧΡΟΝΙΑ ΑΠΟ ΤΗ ΜΑΧΗ ΤΟΥ ΜΑΡΑΘΩΝΑ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+VA10.1|Año Sacerdotal: el buen pastor|sheep|ANNO SACERDOTALE/CITTÀ DEL VATICANO
+FI10.1|Decreto monetario de 1860|lion|1860
+SM10.1|V centenario de la muerte de Sandro Botticelli|p-woman|SAN MARINO
+PT10.1|Centenario de la República Portuguesa|p-woman|REPÚBLICA PORTUGUESA 1910-2010/PORTUGAL
+FR10.1|70 años del llamamiento del 18 de junio del general De Gaulle|old-microphone|APPEL 18 JUIN
+BE10.1|Presidencia belga del Consejo de la Unión Europea||BELGIAN PRESIDENCY OF THE COUNCIL OF THE EU 2010/BELGIE BELGIQUE BELGIEN
+SI10.1|200 años del Jardín Botánico de Liubliana|flowers|200 LET BOTANIČNI VRT LJUBLJANA/HLADNIKIA PASTINACIFOLIA
+ES10.1|Patrimonio Mundial: la Mezquita de Córdoba|ancient-columns|ESPAÑA 2010
+IT10.1|Bicentenario del nacimiento del conde de Cavour|p-man|CAVOUR 1810-2010
+LU10.1|Escudo de armas del gran duque|lion|LËTZEBUERG
+DE10.1|Länder: Bremen, el Ayuntamiento y la estatua de Rolando|capitol|BREMEN/D
+MT11.1|Historia constitucional: primera elección de representantes, 1849|vote|MALTA — FIRST ELECTED REPRESENTATIVES 1849
+VA11.1|XXVI Jornada Mundial de la Juventud, Madrid|flying-flag|XXVI GIORNATA MONDIALE DELLA GIOVENTÙ/CITTÀ DEL VATICANO
+FI11.1|Bicentenario del Banco de Finlandia|swan|1811-2011
+PT11.1|V centenario del nacimiento de Fernão Mendes Pinto|galleon|FERNÃO MENDES PINTO/PORTUGAL
+MC11.1|Boda del príncipe Alberto y Charlene Wittstock|p-man|MONACO 2011
+FR11.1|30 años de la Fiesta de la Música|musical-notes|FÊTE DE LA MUSIQUE
+GR11.1|Juegos Mundiales de Verano Special Olympics, Atenas 2011|sun|SPECIAL OLYMPICS ATHENS 2011/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+SM11.1|V centenario del nacimiento de Giorgio Vasari|p-man|GIORGIO VASARI/SAN MARINO
+IT11.1|150 años de la unificación de Italia|flying-flag|150° DELL'UNITÀ D'ITALIA
+ES11.1|Patrimonio Mundial: Patio de los Leones de la Alhambra|lion|ESPAÑA 2011
+SI11.1|Centenario del nacimiento de Franc Rozman-Stane|star-formation|FRANC ROZMAN STANE/SLOVENIJA 2011
+BE11.1|Centenario del Día Internacional de la Mujer|p-woman|I. VAN DIEST — M. POPELIN
+SK11.1|20 años del Grupo de Visegrado||20. VÝROČIE VZNIKU VYŠEHRADSKEJ SKUPINY/SLOVENSKO
+LU11.1|50 años de la lugartenencia del gran duque Juan|p-man|LËTZEBUERG
+NL11.1|V centenario del «Elogio de la locura» de Erasmo|quill-ink|LAUS STULTITIAE/ERASMUS
+DE11.1|Länder: Renania del Norte-Westfalia, catedral de Colonia|church|NORDRHEIN-WESTFALEN/D
+LU12.1|Boda del príncipe Guillermo con la condesa Stéphanie de Lannoy|p-man|LËTZEBUERG
+LU12.2|Los grandes duques Enrique y Guillermo IV|p-man|LËTZEBUERG
+VA12.1|VII Encuentro Mundial de las Familias, Milán|three-friends|VII INCONTRO MONDIALE DELLE FAMIGLIE/CITTÀ DEL VATICANO
+FI12.1|150 años del nacimiento de la pintora Helene Schjerfbeck|p-woman|HELENE SCHJERFBECK 1862-1946
+MT12.1|Representación mayoritaria de 1887|three-friends|MALTA — MAJORITY REPRESENTATION 1887
+MC12.1|V centenario de la soberanía de Mónaco: Luciano I Grimaldi|p-man|1512 SOUVERAINETÉ DE MONACO 2012
+FR12.1|Centenario del nacimiento del abate Pierre|p-beard|CENTENAIRE DE LA NAISSANCE DE L'ABBÉ PIERRE
+PT12.1|Guimarães, Capital Europea de la Cultura|castle|GUIMARÃES 2012/PORTUGAL
+BE12.1|75 años del Concurso Reina Isabel de Bélgica|violin|QUEEN ELISABETH COMPETITION 1937-2012
+IT12.1|Centenario de la muerte del poeta Giovanni Pascoli|p-man|G. PASCOLI 1912-2012
+ES12.1|Patrimonio Mundial: catedral de Burgos|church|ESPAÑA 2012
+DE12.1|Länder: Baviera, castillo de Neuschwanstein|elven-castle|BAYERN/D
+NL13.1|200 años del Reino de los Países Bajos|p-man|200 JAAR KONINKRIJK DER NEDERLANDEN
+NL13.2|Anuncio de la abdicación de la reina Beatriz|p-woman|WILLEM-ALEXANDER PRINS VAN ORANJE/BEATRIX KONINGIN DER NEDERLANDEN
+FI13.1|125 años del nacimiento del nobel F. E. Sillanpää|p-man|F. E. SILLANPÄÄ
+FI13.2|150 años del Parlamento de 1863|sprout|1863
+MT13.1|Constitución de autogobierno de 1921|three-friends|MALTA — SELF-GOVERNMENT 1921
+VA13.1|XXVIII Jornada Mundial de la Juventud, Río de Janeiro|person|XXVIII G.M.G./CITTÀ DEL VATICANO RIO 2013
+VA13.2|Sede Vacante 2013|crossed-keys|CITTÀ DEL VATICANO/SEDE VACANTE MMXIII
+GR13.1|Centenario de la unión de Creta con Grecia|flying-flag|100 ΧΡΟΝΙΑ ΕΝΩΣΗ ΚΡΗΤΗΣ-ΕΛΛΑΔΑΣ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+GR13.2|2400 años de la Academia de Platón|philosopher-bust|2400 ΧΡΟΝΙΑ ΑΠΟ ΤΗΝ ΙΔΡΥΣΗ ΤΗΣ ΑΚΑΔΗΜΙΑΣ ΠΛΑΤΩΝΟΣ
+SM13.1|V centenario de la muerte de Pinturicchio|person|PINTURICCHIO/SAN MARINO
+BE13.1|Centenario del Real Instituto Meteorológico|sun|KMI — IRM 1913-2013
+LU13.1|El himno nacional de Luxemburgo|p-man|ONS HEEMECHT/LËTZEBUERG
+SK13.1|1150 años de la misión de Constantino y Metodio|gothic-cross|KONŠTANTÍN METOD/SLOVENSKO
+MC13.1|20 años de Mónaco en las Naciones Unidas|peace-dove|MONACO/1993 ONU 2013
+IT13.1|700 años del nacimiento de Giovanni Boccaccio|p-man|BOCCACCIO 1313-2013
+IT13.2|Bicentenario del nacimiento de Giuseppe Verdi|p-beard|G. VERDI 1813-2013
+PT13.1|250 años de la Torre de los Clérigos de Oporto|clock-tower|250 ANOS TORRE DOS CLÉRIGOS/PORTUGAL
+FR13.1|150 años del nacimiento de Pierre de Coubertin|p-man|PIERRE DE COUBERTIN
+FR13.2|50 años del Tratado del Elíseo|p-man|50 ANS TRAITÉ DE L'ÉLYSÉE — 50 JAHRE ÉLYSÉE-VERTRAG
+DE13.1|Länder: Baden-Wurtemberg, monasterio de Maulbronn|church|BADEN-WÜRTTEMBERG/D
+DE13.2|50 años del Tratado del Elíseo|p-man|50 ANS TRAITÉ DE L'ÉLYSÉE — 50 JAHRE ÉLYSÉE-VERTRAG
+SI13.1|800 años de visitas a la cueva de Postojna|cave-entrance|POSTOJNSKA JAMA 1213-2013/SLOVENIJA
+ES13.1|Patrimonio Mundial: monasterio de El Escorial|church|ESPAÑA 2013
+ES14.1|Relevo en la Jefatura del Estado: Felipe VI y Juan Carlos I|p-man|ESPAÑA — 2014
+ES14.2|Patrimonio Mundial: Park Güell, la salamandra de Gaudí|gecko|ESPAÑA — PARK GÜELL GAUDÍ
+FR14.1|Día Mundial de la Lucha contra el Sida|ribbon|JOURNÉE MONDIALE DE LUTTE CONTRE LE SIDA
+FR14.2|70 años del desembarco de Normandía||D-DAY 6 JUIN 1944
+FI14.1|Centenario del diseñador Ilmari Tapiovaara|wooden-chair|ILMARI TAPIOVAARA 1914-1999
+FI14.2|Centenario del nacimiento de Tove Jansson|p-woman|TOVE JANSSON 1914-2001
+VA14.1|25 años de la caída del Muro de Berlín|brick-wall|XXV ANNIVERSARIO DEL CROLLO DEL MURO DI BERLINO/CITTÀ DEL VATICANO
+SI14.1|600 años de la coronación de Bárbara de Celje|queen-crown|BARBARA CELJSKA/SLOVENIJA
+LU14.1|50 años del acceso al trono del gran duque Juan|p-man|50E ANNIVERSAIRE DE L'ACCESSION AU TRÔNE/LËTZEBUERG
+LU14.2|175 años de la independencia de Luxemburgo|p-man|175 JOER ONOFHÄNGEGKEET/LËTZEBUERG
+PT14.1|Año Internacional de la Agricultura Familiar|wheat|AGRICULTURA FAMILIAR/PORTUGAL
+PT14.2|40 años de la Revolución de los Claveles|flower-emblem|25 ABRIL 40 ANOS/PORTUGAL
+MT14.1|Independencia de Malta, 1964|person|MALTA — INDEPENDENCE 1964
+MT14.2|200 años de la Policía de Malta|police-badge|200 YEARS MALTA POLICE FORCE/1814-2014
+SM14.1|90 años de la muerte de Giacomo Puccini|p-man|G. PUCCINI/SAN MARINO
+SM14.2|V centenario de la muerte de Bramante|greek-temple|BRAMANTE/SAN MARINO
+BE14.1|150 años de la Cruz Roja belga|hospital-cross|150
+BE14.2|Centenario del inicio de la Primera Guerra Mundial|flowers|THE GREAT WAR CENTENARY 2014-18/BELGIE BELGIQUE BELGIEN
+GR14.1|150 años de la unión de las Islas Jónicas con Grecia|star-formation|150 ΧΡΟΝΙΑ ΑΠΟ ΤΗΝ ΕΝΩΣΗ ΤΩΝ ΕΠΤΑΝΗΣΩΝ ΜΕ ΤΗΝ ΕΛΛΑΔΑ
+GR14.2|IV centenario de la muerte del Greco|p-beard|ΔΟΜΗΝΙΚΟΣ ΘΕΟΤΟΚΟΠΟΥΛΟΣ 1541-1614/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+LV14.1|Riga, Capital Europea de la Cultura|church|EIROPAS KULTŪRAS GALVASPILSĒTA/RĪGA
+IT14.1|Bicentenario del Arma de Carabineros|cavalry|CARABINIERI 1814-2014
+IT14.2|450 años del nacimiento de Galileo Galilei|p-beard|GALILEO GALILEI 1564-2014
+NL14.1|Despedida oficial de la reina Beatriz|p-woman|WILLEM-ALEXANDER KONING DER NEDERLANDEN/BEATRIX
+SK14.1|10 años de Eslovaquia en la Unión Europea||10. VÝROČIE VSTUPU DO EURÓPSKEJ ÚNIE/SLOVENSKO
+AD14.1|20 años en el Consejo de Europa|shield|20 ANYS AL CONSELL D'EUROPA/ANDORRA
+DE14.1|Länder: Baja Sajonia, San Miguel de Hildesheim|church|NIEDERSACHSEN/D
+LT15.1|La lengua lituana||AČIŪ/LIETUVA
+AD15.1|30 años de la mayoría de edad a los 18|vote|30È ANIVERSARI MAJORIA D'EDAT ALS 18 ANYS/ANDORRA
+AD15.2|25 años del acuerdo aduanero con la Unión Europea|shield|25È ANIVERSARI DE LA SIGNATURA DE L'ACORD DUANER/ANDORRA
+MC15.1|800 años del primer castillo sobre la roca|stone-tower|FONDATION DE LA FORTERESSE/1215 MONACO 2015
+VA15.1|VIII Encuentro Mundial de las Familias, Filadelfia|world|VIII INCONTRO MONDIALE DELLE FAMIGLIE/CITTÀ DEL VATICANO
+FI15.1|150 años del nacimiento de Akseli Gallen-Kallela|swan|AKSELI GALLEN-KALLELA
+FI15.2|150 años del nacimiento de Jean Sibelius|pine-tree|JEAN SIBELIUS
+LV15.1|Naturaleza en peligro: la cigüeña negra|stork-delivery|LATVIJA
+LV15.2|Presidencia letona del Consejo de la Unión Europea|stone-wheel|LATVIJAS PREZIDENTŪRA ES PADOMĒ
+SK15.1|Bicentenario del nacimiento de Ľudovít Štúr|p-beard|ĽUDOVÍT ŠTÚR/SLOVENSKO
+GR15.1|75 años de la muerte de Spyros Louis, vencedor del maratón de 1896|running-ninja|ΣΠΥΡΟΣ ΛΟΥΗΣ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+MT15.1|República de Malta, 1974|stone-tablet|MALTA — REPUBLIC 1974
+MT15.2|Centenario del primer vuelo desde Malta|biplane|FIRST FLIGHT FROM MALTA/100TH ANNIVERSARY
+SM15.1|25 años de la reunificación alemana: Puerta de Brandeburgo|capitol|SAN MARINO
+SM15.2|750 años del nacimiento de Dante Alighieri|p-man|DANTE/SAN MARINO
+BE15.1|Año Europeo del Desarrollo|world|2015 EUROPEAN YEAR FOR DEVELOPMENT
+LU15.1|125 años de la dinastía Nassau-Weilburg|p-man|LUXEMBOURG 2015
+LU15.2|15 años del acceso al trono del gran duque Enrique|p-man|LËTZEBUERG
+FR15.1|225 años de la Fiesta de la Federación|phrygian-cap|FÊTE DE LA FÉDÉRATION 1790
+FR15.2|Europa, paz y seguridad desde 1945|peace-dove|EUROPE PAIX SÉCURITÉ
+IT15.1|750 años del nacimiento de Dante Alighieri|p-man|DANTE 1265-2015
+IT15.2|Expo Milán 2015|world|NUTRIRE IL PIANETA/EXPO MILANO 2015
+PT15.1|500 años de los primeros contactos con Timor|galleon|TIMOR 1515-2015/PORTUGAL
+PT15.2|150 años de la Cruz Roja portuguesa|hospital-cross|150 ANOS CRUZ VERMELHA PORTUGUESA
+ES15.1|Patrimonio Mundial: el bisonte de la cueva de Altamira|bison|ESPAÑA
+DE15.1|25 años de la unidad alemana|three-friends|WIR SIND EIN VOLK/25 JAHRE DEUTSCHE EINHEIT
+DE15.2|Länder: Hesse, la Paulskirche de Fráncfort|church|HESSEN/D
+SI15.1|Bimilenario de Emona-Liubliana||EMONA LJUBLJANA/SLOVENIJA 2015
+GR16.1|150 años del incendio del monasterio de Arkadi|church|ΜΟΝΗ ΑΡΚΑΔΙΟΥ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+GR16.2|120 años del nacimiento del director Dimitri Mitropoulos|musical-notes|120 ΧΡΟΝΙΑ ΑΠΟ ΤΗ ΓΕΝΝΗΣΗ ΤΟΥ ΔΗΜΗΤΡΗ ΜΗΤΡΟΠΟΥΛΟΥ
+AD16.1|25 años de Radio y Televisión de Andorra|old-microphone|25È ANIVERSARI DE RÀDIO I TELEVISIÓ D'ANDORRA
+AD16.2|150 años de la Nueva Reforma de 1866|capitol|150 ANYS DE LA NOVA REFORMA DE 1866/ANDORRA
+MT16.1|Malta Community Chest Fund: la solidaridad|heart-shield|MALTA 2016
+MT16.2|Templos prehistóricos: Ġgantija|dolmen|ĠGANTIJA TEMPLES 3600-3000 BC/MALTA
+LV16.1|Regiones: Vidzeme|griffin-shield|VIDZEME/LATVIJA
+LV16.2|La agricultura letona: la vaca parda|cow|LATVIJA
+FR16.1|Centenario del nacimiento de François Mitterrand|p-man|FRANÇOIS MITTERRAND 1916-2016
+FR16.2|Eurocopa de fútbol 2016|soccer-ball|UEFA EURO 2016 FRANCE

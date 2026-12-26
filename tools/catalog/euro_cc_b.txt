@@ -1,0 +1,175 @@
+VA16.1|Jubileo de la Misericordia: san Martín de Tours|cavalry|GIUBILEO DELLA MISERICORDIA/CITTÀ DEL VATICANO
+VA16.2|Bicentenario de la Gendarmería vaticana|person|CORPO DELLA GENDARMERIA 1816-2016/CITTÀ DEL VATICANO
+FI16.1|Centenario del filósofo Georg Henrik von Wright|ionic-column|GEORG HENRIK VON WRIGHT
+FI16.2|90 años de la muerte del escritor Eino Leino|flame|EINO LEINO
+SM16.1|IV centenario de la muerte de William Shakespeare|p-man|WILLIAM SHAKESPEARE/SAN MARINO
+SM16.2|550 años de la muerte de Donatello|p-man|DONATELLO/SAN MARINO
+PT16.1|50 años del puente 25 de Abril|suspension-bridge|PONTE 25 DE ABRIL/PORTUGAL
+PT16.2|El equipo portugués en los Juegos de Río 2016|hearts|EQUIPA OLÍMPICA DE PORTUGAL 2016
+LT16.1|La cultura báltica: disco de ámbar|stone-wheel|BALTŲ KULTŪRA/LIETUVA
+MC16.1|150 años de la fundación de Montecarlo por Carlos III|p-beard|1866 CHARLES III FONDE MONTE CARLO 2016/MONACO
+SI16.1|25 años de la independencia de Eslovenia||SLOVENIJA 25 LET SAMOSTOJNOSTI
+BE16.1|Día Internacional de los Niños Desaparecidos|baby-face|MISSING DISPARU VERMIST
+BE16.2|El equipo belga en los Juegos Olímpicos|running-ninja|TEAM BELGIUM
+IT16.1|550 años de la muerte de Donatello|p-man|DONATELLO 1466-2016
+IT16.2|2200 años de la muerte de Plauto|drama-masks|PLAUTO 184 A.C. — 2016
+SK16.1|Primera presidencia eslovaca del Consejo de la UE|shield|PREDSEDNÍCTVO SR V RADE EÚ/SLOVENSKO
+LU16.1|50 años del puente Gran Duquesa Carlota|bridge|50E ANNIVERSAIRE DU PONT GRANDE-DUCHESSE CHARLOTTE
+DE16.1|Länder: Sajonia, el palacio Zwinger de Dresde|capitol|SACHSEN/D
+ES16.1|Patrimonio Mundial: el acueducto de Segovia|arch-bridge|ESPAÑA 2016
+AT16.1|Bicentenario del Banco Nacional de Austria|cornucopia|200 JAHRE OESTERREICHISCHE NATIONALBANK
+EE16.1|Centenario del ajedrecista Paul Keres|chess-knight|PAUL KERES/EESTI
+IE16.1|Centenario del Alzamiento de Pascua de 1916|p-woman|HIBERNIA/ÉIRE 1916-2016
+AD17.1|Andorra, el país pirenaico|mountains|ANDORRA EL PAÍS DELS PIRINEUS
+AD17.2|100 años del himno de Andorra|musical-score|100 ANYS DE L'HIMNE D'ANDORRA
+MT17.1|Solidaridad y paz|shaking-hands|PEACE/MALTA
+MT17.2|Templos prehistóricos: Ħaġar Qim|dolmen|ĦAĠAR QIM TEMPLES 3600-3200 BC/MALTA
+MC17.1|Bicentenario de los Carabineros del Príncipe|person|CARABINIERS DU PRINCE 1817-2017/MONACO
+PT17.1|150 años del nacimiento del escritor Raul Brandão|p-man|RAUL BRANDÃO 1867-2017/PORTUGAL
+PT17.2|150 años de la Policía de Seguridad Pública|police-badge|SEGURANÇA PÚBLICA 150 ANOS/PORTUGAL
+LV17.1|Regiones: Latgale|griffin-symbol|LATGALE/LATVIJA
+LV17.2|Regiones: Kurzeme|lion|KURZEME/LATVIJA
+LU17.1|Bicentenario del nacimiento del gran duque Guillermo III|p-man|LËTZEBUERG
+LU17.2|50 años del servicio militar voluntario|p-man|50E ANNIVERSAIRE DU VOLONTARIAT DE L'ARMÉE/LËTZEBUERG
+VA17.1|Centenario de las apariciones de Fátima|three-friends|FATIMA 1917-2017/CITTÀ DEL VATICANO
+VA17.2|1950 años del martirio de san Pedro y san Pablo|key|CITTÀ DEL VATICANO
+FI17.1|La naturaleza finlandesa|moon|LUONTO NATUR
+FI17.2|Centenario de la independencia de Finlandia||SUOMI FINLAND 1917-2017
+CY17.1|Pafos, Capital Europea de la Cultura|theater|ΠΑΦΟΣ 2017/ΚΥΠΡΟΣ KIBRIS
+FR17.1|25 años del lazo rosa contra el cáncer de mama|ribbon|RF 1992-2017
+FR17.2|Centenario de la muerte de Auguste Rodin|p-beard|AUGUSTE RODIN
+BE17.1|Bicentenario de la Universidad de Gante|capitol|200 JAAR UNIVERSITEIT GENT
+BE17.2|Bicentenario de la Universidad de Lieja|capitol|200 ANS UNIVERSITÉ DE LIÈGE
+SM17.1|Año Internacional del Turismo Sostenible|world|TURISMO SOSTENIBILE/SAN MARINO
+SM17.2|750 años del nacimiento de Giotto|clock-tower|GIOTTO/SAN MARINO
+LT17.1|Vilna, capital de Lituania|church|VILNIUS/LIETUVA
+EE17.1|El camino de Estonia a la independencia|oak|MAAPÄEV/EESTI
+GR17.1|60 años de la muerte de Nikos Kazantzakis|p-man|ΝΙΚΟΣ ΚΑΖΑΝΤΖΑΚΗΣ 1883-1957/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+GR17.2|Sitio arqueológico de Filipos|ancient-ruins|ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΦΙΛΙΠΠΩΝ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+IT17.1|Bimilenario de la muerte de Tito Livio|philosopher-bust|TITO LIVIO 17-2017
+IT17.2|IV centenario de la basílica de San Marcos de Venecia|saint-basil-cathedral|VENEZIA SAN MARCO 1617-2017
+ES17.1|Patrimonio Mundial: Santa María del Naranco, reino de Asturias|church|ESPAÑA
+DE17.1|Länder: Renania-Palatinado, la Porta Nigra de Tréveris|medieval-gate|RHEINLAND-PFALZ/D
+SK17.1|550 años de la Universidad Istropolitana|graduate-cap|UNIVERSITAS ISTROPOLITANA 1467-2017/SLOVENSKO
+SI17.1|10 años del euro en Eslovenia|swallow|10 LET SKUPNE EVROPSKE VALUTE/SLOVENIJA 2017
+AD18.1|70 años de la Declaración Universal de los Derechos Humanos|ringing-bell|70 ANYS DE LA DECLARACIÓ UNIVERSAL DELS DRETS HUMANS
+AD18.2|25 años de la Constitución andorrana|person|25È ANIVERSARI DE LA CONSTITUCIÓ/ANDORRA
+MT18.1|Patrimonio cultural maltés|dolmen|CULTURAL HERITAGE/MALTA
+MT18.2|Templos prehistóricos: Mnajdra|dolmen|MNAJDRA TEMPLES 3600-2500 BC/MALTA
+FI18.1|La cultura de la sauna finlandesa|hut|SAUNA
+FI18.2|Paisaje nacional: Koli|mountains|KOLI
+BE18.1|50 años del satélite ESRO-2B|satellite|50 YEARS ESRO-2B
+BE18.2|50 años de Mayo del 68 en Bélgica|flying-flag|MAI 1968 MEI
+VA18.1|50 años de la muerte del Padre Pío|p-beard|PADRE PIO/CITTÀ DEL VATICANO
+VA18.2|Año Europeo del Patrimonio Cultural: el Laocoonte|snake|ANNO EUROPEO DEL PATRIMONIO CULTURALE/CITTÀ DEL VATICANO
+GR18.1|75 años de la muerte del poeta Kostis Palamás|p-beard|ΚΩΣΤΗΣ ΠΑΛΑΜΑΣ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+GR18.2|70 años de la unión del Dodecaneso|rose|70 ΧΡΟΝΙΑ ΑΠΟ ΤΗΝ ΕΝΣΩΜΑΤΩΣΗ ΤΗΣ ΔΩΔΕΚΑΝΗΣΟΥ
+LV18.1|Regiones: Zemgale|deer-head|ZEMGALE/LATVIJA
+LV18.2|Centenario de los Estados bálticos|triquetra|LATVIJA
+LU18.1|175 años de la muerte del gran duque Guillermo I|p-man|GUILLAUME IER/LËTZEBUERG
+LU18.2|150 años de la Constitución luxemburguesa|open-book|150 ANS CONSTITUTION/LËTZEBUERG
+SM18.1|420 años del nacimiento de Bernini|p-woman|BERNINI 1598-2018/SAN MARINO
+SM18.2|V centenario del nacimiento de Tintoretto|p-veil|TINTORETTO 1518-2018/SAN MARINO
+PT18.1|250 años del Jardín Botánico de Ajuda|oak|JARDIM BOTÂNICO DA AJUDA 1768-2018/PORTUGAL
+PT18.2|250 años de la Imprenta Nacional||1768-2018 IMPRENSA NACIONAL DUZENTOS E CINQUENTA ANOS/PORTUGAL
+MC18.1|250 años del nacimiento del escultor François-Joseph Bosio|p-man|FRANÇOIS-JOSEPH BOSIO/1768 SCULPTEUR 2018 MONACO
+FR18.1|Simone Veil|p-woman|SIMONE VEIL 1927-2017
+FR18.2|El aciano del recuerdo (Bleuet de France)|flower-twirl|BLEUET DE FRANCE
+LT18.1|Fiesta de la Canción y la Danza de Lituania|three-friends|LIETUVA
+LT18.2|Centenario de los Estados bálticos|triquetra|LIETUVA
+SI18.1|Día Mundial de las Abejas|honeycomb|SVETOVNI DAN ČEBEL/SLOVENIJA 2018
+IT18.1|60 años del Ministerio de Sanidad|p-woman|MINISTERO DELLA SALUTE 1958-2018
+IT18.2|70 años de la Constitución italiana|quill-ink|COSTITUZIONE/1948-2018
+ES18.1|50 cumpleaños del rey Felipe VI|shield|50 ANIVERSARIO DE S.M. FELIPE VI/ESPAÑA 2018
+ES18.2|Patrimonio Mundial: Santiago de Compostela|church|SANTIAGO DE COMPOSTELA/ESPAÑA
+EE18.1|Centenario de los Estados bálticos|triquetra|EESTI
+EE18.2|Centenario de la independencia de Estonia||EESTI VABARIIK 100
+DE18.1|Centenario del nacimiento de Helmut Schmidt|p-man|HELMUT SCHMIDT 100. GEBURTSTAG
+DE18.2|Länder: Berlín, palacio de Charlottenburg|capitol|BERLIN/D
+SK18.1|25 años de la República Eslovaca|heaven-gate|SLOVENSKÁ REPUBLIKA 25 ROKOV/SLOVENSKO
+AT18.1|Centenario de la República de Austria|greek-temple|100 JAHRE REPUBLIK ÖSTERREICH
+AD19.1|600 años del Consell de la Terra|capitol|600 ANYS DEL CONSELL DE LA TERRA/ANDORRA
+AD19.2|Finales de la Copa del Mundo de esquí|skis|FINALS DE LA COPA DEL MÓN D'ESQUÍ/ANDORRA
+EE19.1|Centenario de la universidad nacional de Tartu|greek-temple|UNIVERSITAS TARTUENSIS/EESTI
+EE19.2|150 años del Festival de la Canción|lyre|LAULUPIDU 150/EESTI
+SI19.1|Centenario de la Universidad de Liubliana|capitol|100 LET UNIVERZE V LJUBLJANI/SLOVENIJA 2019
+LT19.1|Sutartinės, cantos polifónicos lituanos|musical-notes|SUTARTINĖS/LIETUVA
+LT19.2|Regiones: Samogitia, el oso|bear-head|PATRIA UNA/ŽEMAITIJA LIETUVA
+PT19.1|600 años del descubrimiento de Madeira|galleon|MADEIRA PORTO SANTO/PORTUGAL
+PT19.2|500 años de la circunnavegación de Magallanes|p-beard|CIRCUM NAVEGAÇÃO 1519/PORTUGAL
+MT19.1|Naturaleza y medio ambiente|fruit-tree|NATURE ENVIRONMENT/MALTA
+MT19.2|Templos prehistóricos: Ta' Ħaġrat|dolmen|TA' ĦAĠRAT TEMPLES 3600-3200 BC/MALTA
+VA19.1|25 años del fin de la restauración de la Capilla Sixtina|person|CAPPELLA SISTINA — FINE DEI RESTAURI/CITTÀ DEL VATICANO
+VA19.2|90 años del Estado de la Ciudad del Vaticano: Pío XI|p-man|STATO DELLA CITTÀ DEL VATICANO 1929-2019
+FR19.1|30 años de la caída del Muro de Berlín|broken-wall|30 ANS CHUTE DU MUR DE BERLIN
+FR19.2|60 aniversario de Astérix|winged-shield|ASTÉRIX
+DE19.1|30 años de la caída del Muro de Berlín|broken-wall|30 JAHRE MAUERFALL/D
+DE19.2|70 años del Bundesrat|capitol|BUNDESRAT/D
+FI19.1|La Constitución de Finlandia de 1919|triquetra|1919
+LU19.1|Centenario del sufragio universal|vote|100 JOER ALLGEMENGT WALRECHT/LËTZEBUERG
+LU19.2|Centenario del acceso al trono de la gran duquesa Carlota|p-woman|LËTZEBUERG
+LV19.1|El sol naciente|sun|UZLECOŠĀ SAULE/LATVIJA
+SM19.1|550 años de la muerte de Filippo Lippi|p-veil|FILIPPO LIPPI/SAN MARINO
+SM19.2|V centenario de la muerte de Leonardo da Vinci|p-woman|LEONARDO/SAN MARINO
+GR19.1|150 años de la muerte de Andreas Kalvos|p-man|ΑΝΔΡΕΑΣ ΚΑΛΒΟΣ 1792-1869/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+GR19.2|Centenario del arqueólogo Manolis Andronikos|p-man|ΜΑΝΟΛΗΣ ΑΝΔΡΟΝΙΚΟΣ 1919-1992/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+MC19.1|Bicentenario del acceso al trono de Honorato V|p-man|HONORÉ V/MONACO
+SK19.1|Centenario de la muerte de Milan Rastislav Štefánik|p-man|MILAN RASTISLAV ŠTEFÁNIK/SLOVENSKO
+ES19.1|Patrimonio Mundial: la muralla de Ávila|castle|ESPAÑA
+IE19.1|Centenario del Dáil Éireann|capitol|AN CHÉAD DÁIL/ÉIRE 2019
+IT19.1|V centenario de la muerte de Leonardo da Vinci|p-woman|LEONARDO 1519-2019
+BE19.1|450 años de la muerte de Pieter Bruegel el Viejo|p-beard|PIETER BRUEGEL
+BE19.2|25 años del Instituto Monetario Europeo|p-man|EMI 1994/LAMFALUSSY
+LU20.1|Nacimiento del príncipe Carlos|baby-face|LËTZEBUERG
+LU20.2|Bicentenario del nacimiento del príncipe Enrique|p-man|PRINCE HENRI/LËTZEBUERG
+PT20.1|730 años de la Universidad de Coímbra|clock-tower|UNIVERSIDADE DE COIMBRA 730 ANOS/PORTUGAL
+PT20.2|75 años de las Naciones Unidas|world|UN 75 YEARS ONU 75 ANOS/PORTUGAL
+SK20.1|20 años de Eslovaquia en la OCDE|world|OECD/SLOVENSKO
+CY20.1|30 años del Instituto de Neurología y Genética|brain|ΚΥΠΡΟΣ KIBRIS
+LT20.1|La Colina de las Cruces|gothic-cross|KRYŽIŲ KALNAS/LIETUVA
+LT20.2|Regiones: Aukštaitija|mounted-knight|AUKŠTAITIJA/LIETUVA
+FI20.1|Centenario del escritor Väinö Linna|p-man|VÄINÖ LINNA
+FI20.2|Centenario de la Universidad de Turku|graduate-cap|1920-2020
+MT20.1|Juegos infantiles|kite|GAMES/MALTA
+MT20.2|Templos prehistóricos: Skorba|dolmen|SKORBA TEMPLES 3600-3200 BC/MALTA
+DE20.1|50 años de la genuflexión de Willy Brandt en Varsovia|person|50 JAHRE KNIEFALL VON WARSCHAU/D
+DE20.2|Länder: Brandeburgo, palacio de Sanssouci|capitol|BRANDENBURG/D
+FR20.1|La investigación médica|microscope|MERCI — RECHERCHE MÉDICALE
+FR20.2|Charles de Gaulle|p-man|CHARLES DE GAULLE 1890-1970-2020
+VA20.1|V centenario de la muerte de Rafael Sanzio|angel-wings|RAFFAELLO SANZIO/CITTÀ DEL VATICANO
+VA20.2|Centenario del nacimiento de Juan Pablo II|p-man|PAPA GIOVANNI PAOLO II/CITTÀ DEL VATICANO
+SM20.1|250 años de la muerte de Giambattista Tiepolo|angel-wings|TIEPOLO 1770-2020/SAN MARINO
+SM20.2|V centenario de la muerte de Rafael|p-veil|RAFFAELLO 1520-2020/SAN MARINO
+AD20.1|50 años del sufragio femenino universal|p-woman|50 ANYS DEL SUFRAGI UNIVERSAL FEMENÍ/ANDORRA 1970-2020
+AD20.2|XXVII Cumbre Iberoamericana|family-tree|XXVII CIMERA IBEROAMERICANA/ANDORRA 2020
+SI20.1|V centenario del nacimiento de Adam Bohorič|open-book|ADAM BOHORIČ/SLOVENIJA 2020
+LV20.1|Cerámica de Latgale|painted-pottery|LATGALES KERAMIKA/LATVIJA
+MC20.1|300 años del nacimiento de Honorato III|p-man|HONORÉ III/MONACO
+IT20.1|150 años del nacimiento de Maria Montessori|p-woman|MARIA MONTESSORI 1870-2020
+IT20.2|80 años del Cuerpo Nacional de Bomberos|flame|VIGILI DEL FUOCO 1941-2021
+GR20.1|Centenario de la unión de Tracia con Grecia|griffin-symbol|100 ΧΡΟΝΙΑ ΑΠΟ ΤΗΝ ΕΝΣΩΜΑΤΩΣΗ ΤΗΣ ΘΡΑΚΗΣ
+GR20.2|2500 años de la batalla de las Termópilas|spartan-helmet|2500 ΧΡΟΝΙΑ ΑΠΟ ΤΗ ΜΑΧΗ ΤΩΝ ΘΕΡΜΟΠΥΛΩΝ/ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ
+BE20.1|Jan van Eyck|palette|JAN VAN EYCK
+BE20.2|Año Internacional de la Sanidad Vegetal|sprout|INTERNATIONAL YEAR OF PLANT HEALTH 2020
+EE20.1|Bicentenario del descubrimiento de la Antártida|galleon|ANTARKTIKA 200/EESTI
+EE20.2|Centenario del Tratado de Paz de Tartu|oak|TARTU RAHU 100/EESTI
+ES20.1|Patrimonio Mundial: arquitectura mudéjar de Aragón|clock-tower|ARQUITECTURA MUDÉJAR DE ARAGÓN/ESPAÑA
+AD21.1|El cuidado de nuestros mayores|shaking-hands|CUIDEM LA NOSTRA GENT GRAN/ANDORRA
+AD21.2|Nuestra Señora de Meritxell|p-veil|MARE DE DÉU DE MERITXELL/ANDORRA
+SK21.1|Centenario del nacimiento de Alexander Dubček|p-man|ALEXANDER DUBČEK/SLOVENSKO
+FI21.1|Centenario de la autonomía de Åland|compass|ÅLAND 1921-2021
+FI21.2|Periodismo y comunicación abierta|quill|JOURNALISMI
+BE21.1|500 años de las ordenanzas monetarias de Carlos V|p-man|KAREL V — CHARLES V/BE
+BE21.2|Centenario de la Unión Económica Belgo-Luxemburguesa|p-man|UEBL — BLEU 1921-2021
+EE21.1|El lobo, animal nacional de Estonia|wolf-head|CANIS LUPUS/EESTI
+EE21.2|Los pueblos ugrofineses|deer-head|FENNOUGRIA/EESTI
+MT21.1|Templos prehistóricos: Tarxien|dolmen|TARXIEN TEMPLES 3600-2500 BC/MALTA
+MT21.2|Héroes de la pandemia|stethoscope|HEROES OF THE PANDEMIC/MALTA 2021
+VA21.1|700 años de la muerte de Dante Alighieri|p-man|DANTE ALIGHIERI/CITTÀ DEL VATICANO
+VA21.2|450 años del nacimiento de Caravaggio|fruit-bowl|CARAVAGGIO/CITTÀ DEL VATICANO
+SI21.1|Bicentenario del Museo Provincial de Carniola|deer-head|DEŽELNI MUZEJ ZA KRANJSKO 200 LET/SLOVENIJA 2021
+FR21.1|Juegos Olímpicos de París 2024: Marianne corredora|running-ninja|PARIS 2024
+FR21.2|75 años de UNICEF|hand|UNICEF
+SM21.1|550 años del nacimiento de Alberto Durero|p-veil|DÜRER 1471-2021/SAN MARINO
+SM21.2|450 años del nacimiento de Caravaggio|p-woman|CARAVAGGIO/SAN MARINO
+MC21.1|10 años de la boda de Alberto II y Charlene|p-man|2011 MARIAGE PRINCIER 2021/MONACO

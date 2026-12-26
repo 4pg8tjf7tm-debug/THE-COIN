@@ -1,0 +1,15 @@
+/** Mide cuántas monedas hay y cuánto se tarda en dar con la primera. Uso: npx vite-node tools/medir_monedas.ts */
+import { readFileSync } from 'node:fs'; import { SafePoints, StreetPoints, TreasureField, type Treasure } from '../src/core/treasures'; import { VALLADOLID, dist, type XY } from '../src/core/geo'; import { mulberry } from '../src/core/rng';
+const bin = (f: string) => { const b = readFileSync(`public/data/${f}.bin`); return [JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8')), new Uint32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))] as const; };
+const S = new SafePoints(...bin('safe')), C = new StreetPoints(...bin('streets')), none = () => false, seeds = [11, 202, 3003, 40004, 555], q = (l: number[], k: number) => [...l].sort((a, b) => a - b)[Math.min(l.length - 1, Math.floor(l.length * k))]!;
+for (const [name, streets, RANGE] of [['1.0.1', null, 70], ['actual', C, 45]] as const) {
+  let total = 0, along = 0, withC = 0, nS = 0; const near: number[] = [], walk: number[] = [], c5: number[] = [], silent: number[] = [];
+  for (const sd of seeds) {
+    const F = new TreasureField(VALLADOLID, S, sd, () => 'c', streets), r = mulberry(sd * 7 + 1), all = new Map<string, Treasure>(); for (const k of Object.keys(S.ix.cells)) for (const t of [...F.cell(+k, {}, none, 0), ...(streets ? F.cell(`x${k}`, {}, none, 0) : [])]) all.set(t.id, t); if (streets) C.ix.id.forEach((_, s) => { for (const t of [...F.cell(`s${s}`, {}, none, 0), ...F.cell(`t${s}`, {}, none, 0)]) all.set(t.id, t); }); total += all.size / seeds.length;
+    C.ix.id.forEach((_, s) => { if (r() > .25) return; nS++; let hit = 0; const pts = Array.from({ length: C.ix.n[s]! }, (_, i) => C.at(C.start[s]! + i)); for (const t of F.near(pts[pts.length >> 1]!, C.ix.len[s]! + 60, {}, none, 0)) if (pts.some(p => dist(p, t) < 6)) hit++; if (hit) withC++; along += hit; });
+    for (let i = 0; i < 400; i++) { // salidas al azar por calles, ponderadas por su longitud; se camina calle adelante hasta oír algo y se va a por ello
+      const p0 = C.at(Math.floor(r() * C.ix.n.reduce((a, b) => a + b, 0))), L = F.near(p0, 700, {}, none, 0), d = L.length ? Math.min(...L.map(t => dist(p0, t))) : 700; near.push(d); c5.push(L.filter(t => dist(p0, t) < 300).length);
+      let p: XY = { ...p0 }, w = 0, a = r() * 6.283; for (; w < 3000; w += 10) { const n = F.near(p, RANGE, {}, none, 0).sort((x, y) => dist(x, p) - dist(y, p))[0]; if (n) { w += dist(n, p) * 1.3; break; } if (w === 0) silent.push(1); p = { x: p.x + Math.cos(a) * 10, y: p.y + Math.sin(a) * 10 }; if (r() < .1) a += (r() < .5 ? -1 : 1) * Math.PI / 2; } walk.push(w); }
+  }
+  console.log(name, { monedas_en_la_ciudad: Math.round(total), calles_con_moneda: `${(withC / nS * 100).toFixed(1)} %`, monedas_por_calle: +(along / nS).toFixed(2), distancia_a_la_mas_cercana_m: { mediana: Math.round(q(near, .5)), p90: Math.round(q(near, .9)) }, monedas_a_menos_de_300_m: q(c5, .5), paseo_hasta_la_primera_m: { mediana: Math.round(q(walk, .5)), p90: Math.round(q(walk, .9)) }, arranque_en_silencio: `${Math.round(silent.length / walk.length * 100)} %` });
+}

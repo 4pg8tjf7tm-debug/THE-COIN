@@ -1,0 +1,1 @@
+export const fill = (p, n = 60) => p.evaluate(n => { const C = app.cat.coins, ids = ['ph-1111924', 'si-1084232', ...C.filter((c, i) => i % Math.floor(C.length / n) === 3).map(c => c.id)]; ids.forEach((c, i) => { app.d.finds['t' + i] = { c, t: Date.now() - i * 864e5, p: 'un parque' }; }); app.d.finds.x1 = { c: 'si-1084232', t: 1, p: 'una plaza' }; app.pages.refresh(); }, n);
