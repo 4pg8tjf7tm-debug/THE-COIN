@@ -69,6 +69,8 @@ node tests/e2e/comparar.mjs detector media             # mapa, detector, excavar
 node tests/e2e/senal.mjs atascado                      # pitidos y vibraciones con la pantalla frenada
 node tests/e2e/tutorial.mjs dedo                       # tutorial obligatorio y su moneda
 node tests/e2e/iphone.mjs                              # vibración con el pulgar en iPhone
+node tests/e2e/pruebas.mjs sin-luz                   # la cámara se queda sin luz y la recupera; «noche», una búsqueda a oscuras
+node tests/e2e/portada.mjs                             # la entrada, sin tocar nada
 npx vite-node tools/medir_monedas.ts                   # cuántas monedas hay y a qué distancia
 ```
 

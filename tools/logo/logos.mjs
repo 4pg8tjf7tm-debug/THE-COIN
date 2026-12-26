@@ -49,5 +49,5 @@ const svg = (b, defsN = 1) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="
 /** Icono completo. `r`: radio de las esquinas; `k`: tamaño de la moneda (los iconos recortables necesitan más margen). */
 export const icon = (r = 112, k = .98) => svg(`<clipPath id="ic"><rect width="512" height="512" rx="${r}"/></clipPath><g clip-path="url(#ic)">${bed()}${at(print() + dirty(1), 256, 256, k)}</g>`);
 /** Capas sueltas: la arena, la moneda y la moneda con su sombra. */
-export const layers = { sand: () => svg(bed()), coin: () => svg(dirty(1)).replace('viewBox="0 0 512 512"', 'viewBox="50 50 412 412"'), coinShadow: k => svg(at(print() + dirty(1), 256, 256, k)) };
+export const layers = { coinAlone: k => svg(at(dirty(1), 256, 256, k)), sand: () => svg(bed()), coin: () => svg(dirty(1)).replace('viewBox="0 0 512 512"', 'viewBox="50 50 412 412"'), coinShadow: k => svg(at(print() + dirty(1), 256, 256, k)) };
 if (process.argv[1] === fileURLToPath(import.meta.url)) { [shadow() + one(1), shadow() + two(2), shadow(196) + three(3), four(4)].forEach((b, i) => fs.writeFileSync(`${D}opcion-${i + 1}.svg`, wrap(i + 1, `<rect width="512" height="512" fill="url(#bg${i + 1})"/>${b}`))); fs.writeFileSync(`${D}logo.svg`, icon()); }

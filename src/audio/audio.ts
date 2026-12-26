@@ -43,7 +43,7 @@ export class GameAudio {
    * Sonido de la interfaz. Un mismo toque puede pulsar, cerrar una hoja y abrir otra: se piden todos y suena solo el que más dice.
    * Materiales del juego: madera de la bandeja, arena y monedas; nada de pitidos, que son del detector.
    */
-  ui(k: UiSound, v = 0) { if (!this.ctx) return; if (this.uiK) { if (UI_RANK[k] > UI_RANK[this.uiK]) { this.uiK = k; this.uiV = v; } return; } this.uiK = k; this.uiV = v; setTimeout(() => { const s = this.uiK!, x = this.uiV; this.uiK = null; this.playUi(s, x); }, 0); }
+  ui(k: UiSound, v = 0) { if (!this.ctx || (k === 'note' && this.clock === null)) return; if (this.uiK) { if (UI_RANK[k] > UI_RANK[this.uiK]) { this.uiK = k; this.uiV = v; } return; } this.uiK = k; this.uiV = v; setTimeout(() => { const s = this.uiK!, x = this.uiV; this.uiK = null; this.playUi(s, x); }, 0); }
   private playUi(k: UiSound, v: number) {
     const c = this.ctx; if (!c) return; const t = c.currentTime + .004, n = (f: number, d: number, pk: number, l = .16, w = .22) => { this.tone(f, t + d, .003, pk, l, 'triangle', w); this.tone(f * 2.76, t + d, .001, pk * .22, l * .4, 'sine', w); };
     switch (k) {
@@ -66,10 +66,7 @@ export class GameAudio {
   private clink(t: number, f: number, pk: number) { [[1, 1, .5], [1.483, .6, .36], [2.31, .45, .24], [3.17, .3, .15]].forEach(([m, a, d]) => this.tone(f * m!, t, .001, pk * a!, d!, 'sine', .3)); }
   /** El botín cayendo en la bandeja: más monedas cuanto más tienes, hasta ocho. */
   coins(n: number) { if (!this.ctx) return; const t = this.ctx.currentTime + .12, k = Math.min(8, Math.max(1, Math.round(Math.sqrt(n) * 1.6))); for (let i = 0; i < k; i++) this.clink(t + i * .075 + Math.random() * .03, 1900 + Math.random() * 1500, .045 + .02 * (i === k - 1 ? 1 : Math.random())); }
-  /**
-   * Entrada al juego: la moneda sale de la arena, gira en el aire y cae. Va al compás de la animación de la portada
-   * (salto a los 0,10 s y caída a los `fall` s) y termina en el acorde de la casa.
-   */
+  /** Entrada al juego: la moneda cae a los `fall` s y suena el acorde de la casa. */
   intro(fall = 1.18) {
     if (!this.ctx) return; const t = this.ctx.currentTime + .02; this.swish(t, 380, 3200, .3, .2); this.tone(196, t + .08, .02, .1, .42, 'sine', .2, 587); const n = 9; for (let i = 0; i < n; i++) { const u = i / (n - 1); this.tone(2100 + 900 * Math.sin(u * Math.PI), t + .16 + u * (fall - .28), .004, .016 + .022 * Math.sin(u * Math.PI), .09, 'sine', .5); }
     const L = t + fall; this.clink(L, 1980, .17); this.clink(L + .012, 2790, .09); this.wood(L, .5, .2); this.swish(L, 2600, 700, .3, .14); this.clink(L + .17, 2130, .07); this.clink(L + .27, 2220, .04);

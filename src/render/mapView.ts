@@ -87,7 +87,7 @@ export class MapView implements View {
   night = 0;
   setPlayer(p: XY | null, acc: number, heading: number | null) { this.pos = p; this.acc = acc; this.heading = heading; if (p && !this.shown) this.shown = { ...p }; }
   recenter() { this.follow = true; this.wantAz = 0; this.wantDist = 520; this.vel.x = this.vel.y = 0; if (!this.pos) return false; return true; }
-  north() { this.wantAz = Math.round(this.az / (2 * Math.PI)) * 2 * Math.PI; } zoom(k: number) { this.wantDist = clamp(this.wantDist * k, 90, 11000); }
+  zoom(k: number) { this.wantDist = clamp(this.wantDist * k, 90, 11000); }
   jump(p: XY, dist = 520) { this.target = { ...p }; this.dist = this.wantDist = dist; this.follow = false; this.dirty = 0; }
   private fwd() { return { x: Math.sin(this.az), y: Math.cos(this.az) }; }
   // ---- gestos

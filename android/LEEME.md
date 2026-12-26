@@ -8,7 +8,7 @@ Android 8.0 o posterior. La pantalla, el terreno y las reglas son los mismos que
 
 ## Instalar el APK
 
-1. Copia `The-Coin-1.2.0.apk` al móvil y ábrelo. Si ya tienes una versión anterior (se llamaba Áureo), **no la desinstales**: se instala encima, cambia de nombre y de icono, y la partida se conserva.
+1. Copia `The-Coin-1.3.0.apk` al móvil y ábrelo. Si ya tienes una versión anterior (se llamaba Áureo), **no la desinstales**: se instala encima, cambia de nombre y de icono, y la partida se conserva.
 2. Android pedirá permiso para instalar aplicaciones de ese origen: acéptalo solo para este archivo.
 3. Play Protect puede avisar porque la aplicación no viene de Google Play.
 

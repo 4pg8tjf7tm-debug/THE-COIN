@@ -50,7 +50,7 @@ export class App {
   // ------------------------------------------------------------------ arranque
   async boot(progress: (p: number) => void) {
     progress(.04); const fonts = Promise.all([document.fonts.load('400 20px Forum', 'THE COIN Á 123'), document.fonts.load('700 20px "Figtree Variable"', 'The Coin á')]).catch(() => {}); const cat = Catalog.load(this.base).then(c => { this.cat = c; progress(.35); }); const safe = Promise.all([SafePoints.load(REG, this.base), StreetPoints.load(REG, this.base)]).then(([s, c]) => { this.safe = s; this.streets = c; }); this.store = new SaveStore(backend(), this.slot()); this.store.onError = () => this.hud.toast('No se ha podido guardar: el almacenamiento está lleno o bloqueado.'); await Promise.all([fonts, cat, safe, this.store.load(), WebXRTracker.available().then(x => { this.xrOk = x && !env.native; })]); progress(.5);
-    this.field = new TreasureField(REG, this.safe, this.d.seed, this.cat.pick, this.streets); this.explored.load(this.d.explored); await this.map.load(REG, this.base, p => progress(.5 + p * .46)); this.map.theme(); (this.map as any).explored = this.explored; this.applySettings(); this.pages.refresh(); progress(1); this.ready = true;
+    this.sow(); this.explored.load(this.d.explored); await this.map.load(REG, this.base, p => progress(.5 + p * .46)); this.map.theme(); (this.map as any).explored = this.explored; this.applySettings(); this.pages.refresh(); progress(1); this.ready = true;
   }
   /** La partida normal, la de prueba y la de depuración nunca se mezclan. */ slot() { return env.debug ? 'aureo-depuracion' : this.real ? 'aureo' : 'aureo-prueba'; }
   applySettings() { const s = this.settings, rm = s.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches; this.audio.setVolume(s.sound); this.audio.ambient(s.music); this.haptics.on = s.haptics; this.haptics.thumb?.enable(s.haptics && (this.engine.view === this.det || this.engine.view === this.dig)); this.engine.quality = s.quality; this.engine.resize(); this.dig.reduceMotion = this.coin.reduceMotion = rm; this.map.showExplored = this.d.ui.showExplored; }
@@ -83,9 +83,9 @@ export class App {
     const K = this.keys, x = (K.has('d') || K.has('arrowright') ? 1 : 0) - (K.has('a') || K.has('arrowleft') ? 1 : 0), y = (K.has('w') || K.has('arrowup') ? 1 : 0) - (K.has('s') || K.has('arrowdown') ? 1 : 0), l = Math.hypot(x, y); if (this.mode !== 'map' && this.mode !== 'detector') return;
     const run = K.has('shift') || (this.mode === 'map' && l > .9 && this.map.dist > 900) ? 6 : 1, v = l > .05 ? Math.min(1, l) * (this.mode === 'map' ? 4.2 : 1.35) * run : 0, a = this.mode === 'map' ? this.map.az : -(this.tracker as SimTracker | null ?? { yaw: 0 }).yaw, ux = l ? x / l : 0, uy = l ? y / l : 0, dx = (Math.cos(a) * ux + Math.sin(a) * uy) * v * dt, dy = (-Math.sin(a) * ux + Math.cos(a) * uy) * v * dt; const s = this.sim!; const n = { x: s.pos.x + dx, y: s.pos.y + dy }; if (inside(REG, n)) { s.move(dx, dy, dt); if (this.tracker && this.mode === 'detector') { this.tracker.x += dx; this.tracker.z -= dy; } } if (v && this.mode === 'map') this.map.follow = true;
   }
-  isClaimed = (id: string) => id in this.d.finds;
-  /** Tesoros vivos alrededor: generados y propios. Nunca se muestran en el mapa. */
-  scan(p: XY, r = 95): Target[] { if (!inside(REG, p)) return []; const l: Target[] = this.field.near(p, r, this.d.cells, this.isClaimed, Date.now()); for (const o of this.d.own) if (!o.found && dist(o, p) <= r) l.push({ ...o, own: true }); return l; }
+  isClaimed = (id: string): number | undefined => this.d.finds[id]?.t;
+  /** Tesoros vivos alrededor. Nunca se muestran en el mapa. Los escondites propios se guardan en la partida, en pausa hasta la versión en línea. */
+  scan(p: XY, r = 95): Target[] { if (!inside(REG, p)) return []; return this.field.near(p, r, this.d.cells, this.isClaimed, Date.now()); }
   private q = new Quaternion();
   /**
    * Reloj de la señal: sensores → bobina → intensidad → pitidos y vibración. Lo mueve un temporizador propio (y además cada
@@ -97,11 +97,11 @@ export class App {
     if (this.mode !== 'detector' || !this.tracker || document.hidden) return; const n = performance.now(), gap = this.sensed ? (n - this.sensed) / 1000 : .016; if (gap < .007) return; this.sensed = n; this.stall += (Math.max(.016, Math.min(.25, gap)) - this.stall) * (gap > this.stall ? .5 : .03); this.tickDetector(Math.min(.1, gap), n / 1000, Date.now());
   }
   private tickDetector(dt: number, t: number, now: number) {
-    const T = this.tracker; if (!T) return; if (T instanceof CameraTracker) T.rate = [15, 24, 30][this.engine.tier]!; T.update(dt); this.det.setPose(T.x, T.y, T.z, this.q.copy(T.q)); this.det.solve(dt); const pitch = pitchOf(T.q), prev = this.skyState, valid = T.state === 'ok'; this.skyState = this.sky.update(pitch); if (prev !== this.skyState && (prev === 'off' || this.skyState === 'off')) { this.audio.power(this.skyState !== 'off'); this.haptics.tap(); }
+    const T = this.tracker; if (!T) return; if (T instanceof CameraTracker) T.rate = [15, 24, 30][this.engine.tier]!; T.update(dt); this.det.setPose(T.x, T.y, T.z, this.q.copy(T.q)); this.det.solve(dt); const pitch = pitchOf(T.q), prev = this.skyState, valid = T.state === 'ok'; if (!!T.blind !== this.blind) { this.blind = !!T.blind; this.lights(T); } this.skyState = this.sky.update(pitch); if (prev !== this.skyState && (prev === 'off' || this.skyState === 'off')) { this.audio.power(this.skyState !== 'off'); this.haptics.tap(); }
     this.aim = this.skyState === 'search' && valid ? this.aim + dt : 0;
     let far = Infinity; if (this.demo) { this.near = [this.demo]; far = 3; if (!this.demoAnchored && this.skyState === 'search' && valid) { const y = yawOf(T.q); this.anchor.bring(this.demo.id, { x: T.x, z: T.z }, -y + .75, 60); this.demoAnchored = true; this.anchoredAt = t; } this.nearest = { t: this.demo, d: 3 }; }
     else if (this.player) {
-      const P = this.player; if (t - this.lastScan > .4) { this.lastScan = t; this.near = this.scan(P); const n = this.near.map(x => ({ t: x, d: dist(x, P) })).sort((a, b) => a.d - b.d - (a.t.own ? 1.5 : 0) + (b.t.own ? 1.5 : 0)); this.nearest = n[0] ?? null; for (const a of this.anchor.list) { const e = n.find(x => x.t.id === a.id); if (!e || e.d > 40 + this.gps.acc) this.anchor.drop(a.id); } }
+      const P = this.player; if (t - this.lastScan > .4) { this.lastScan = t; this.near = this.scan(P); const n = this.near.map(x => ({ t: x, d: dist(x, P) })).sort((a, b) => a.d - b.d); this.nearest = n[0] ?? null; for (const a of this.anchor.list) { const e = n.find(x => x.t.id === a.id); if (!e || e.d > 40 + this.gps.acc) this.anchor.drop(a.id); } }
       if (this.nearest) {
         far = this.nearest.d = dist(this.nearest.t, P); const id = this.nearest.t.id, lim = this.sim ? 8 : anchorRange(this.gps.acc);
         // Con seguimiento métrico se puede fijar sobre la marcha; con el resto hay que estar parado, o casi, y apuntando al suelo un instante.
@@ -116,6 +116,9 @@ export class App {
     if (r.locked && r.target) { const g = this.near.find(x => x.id === r.target); if (g && this.digTarget?.id !== g.id) { this.digTarget = g; this.audio.lock(); this.haptics.lock(); this.hud.offerDig(true); this.tutorial?.on('lock'); } this.holdDig = 5; } else if (this.digTarget && ((this.holdDig -= dt) <= 0 || r.near < .22)) { this.digTarget = null; this.hud.offerDig(false); }
     this.info = { sky: this.skyState, tracker: T, gps: this.gps.quality(now), moving: this.gps.walking(now) && !this.sim, pitch, anchored: !!this.anchor.list.length, waited: this.anchor.list.length ? t - this.anchoredAt : 0 };
   }
+  private blind = false;
+  /** Se ha ido la luz o ha vuelto. A oscuras la cámara no mide pasos: manda la ubicación y lo ya fijado se acerca a donde llega el giro. */
+  private lights(T: Tracker) { if (T.blind) for (const a of this.anchor.list) if (Math.hypot(a.x - T.x, a.z - T.z) > T.reach) this.anchor.bring(a.id, { x: T.x, z: T.z }, Math.atan2(a.x - T.x, -(a.z - T.z)), 50); this.hud.toast(T.blind ? 'Hay poca luz: sigo con tu ubicación y el giro del móvil.' : 'Vuelve a haber luz: uso otra vez la cámara.', 4200); }
   /** Muestra de lo que se oye y se siente a una distancia dada (ayuda de los ajustes). */
   sample(s: number, on = false) { this.audio.unlock(); this.haptics.stop(); const b = new Beeper(), t0 = (this.audio.clock ?? performance.now() / 1000) + .05; for (const x of [0, 1, 2, 3]) for (const e of b.plan(t0 + x * .65, .65, s, on)) { this.audio.beep(e.at, e.s, e.on, e.alt); this.haptics.beep(e.s, e.on, (e.at - t0 + this.audio.latency) * 1000 + 50); } }
   /** Pitidos emitidos en esta sesión de búsqueda (para pruebas y depuración). */ beeps = 0;
@@ -129,7 +132,7 @@ export class App {
   async toDetector(demo?: Target) {
     if (!this.phone && !this.tutorial && !demo) { this.pages.needPhone(); return; } if (this.trackerBusy || this.mode === 'detector') return; this.trackerBusy = true; if (this.tutorial && !demo) demo = this.tutorial.target;
     try {
-      this.demo = demo ?? null; this.demoAnchored = false; if (this.real && !this.oriOk) { const r = await Orientation.request(); this.oriOk = r === 'granted'; } const T = await this.makeTracker(!!demo); if (!T) return; this.tracker = T; this.anchor.clear(); this.detector.reset(); this.digTarget = null; this.sky.state = 'idle'; this.near = []; this.nearest = null; this.lastScan = 0; T.onEnd = () => { if (this.mode === 'detector') { this.hud.toast('Se ha cerrado el seguimiento espacial.'); this.toMap(); } };
+      this.demo = demo ?? null; this.demoAnchored = false; if (this.real && !this.oriOk) { const r = await Orientation.request(); this.oriOk = r === 'granted'; } const T = await this.makeTracker(!!demo); if (!T) return; this.tracker = T; this.blind = false; this.anchor.clear(); this.detector.reset(); this.digTarget = null; this.sky.state = 'idle'; this.near = []; this.nearest = null; this.lastScan = 0; T.onEnd = () => { if (this.mode === 'detector') { this.hud.toast('Se ha cerrado el seguimiento espacial.'); this.toMap(); } };
       await this.veil(async () => { this.audio.setDuck(.25); if (T.kind !== 'webxr') this.view(this.det); this.mode = 'detector'; this.det.enter(); this.hud.show('detector'); this.hud.offerDig(false); this.startSense(); }); if (this.settings.keepAwake) void keepAwake(true); this.tutorial?.on('detector');
     } finally { this.trackerBusy = false; }
   }
@@ -157,8 +160,9 @@ export class App {
   resumeDig() { const p = this.d.dig; if (p) void this.startDig({ id: p.tid, coin: p.coin, seed: p.seed, place: (p.place ?? 0) as Place, x: 0, y: 0, ...(p.own ? { own: true } : {}), ...(p.note ? { note: p.note } : {}) }); }
   private saveDig(sync = false) { if (this.mode !== 'dig' || !this.current || this.current.t.demo || this.dig.phase !== 'dig' || !this.d.dig || this.d.dig.tid !== this.current.t.id) return; this.d.dig.sand = this.dig.sand.serialize(); if (!sync) this.store.touch(600); else this.store.touch(0); }
   private saveExplored() { if (this.demo) return; this.d.explored = this.explored.save(); this.store.touch(1200); }
+  private sow() { this.field = new TreasureField(REG, this.safe, this.d.seed, this.cat.pick, this.streets); this.field.hold = id => !!this.anchor.get(id); }
   /** Sustituye la partida en caliente (al importar) y vuelve a sembrar el terreno con su semilla. */
-  replaceSave(d: Save) { this.store.data = d; this.field = new TreasureField(REG, this.safe, d.seed, this.cat.pick, this.streets); this.explored.load(d.explored); this.applySettings(); this.pages.refresh(); this.hud.refreshMap(); void this.store.commit(); }
+  replaceSave(d: Save) { this.store.data = d; this.sow(); this.explored.load(d.explored); this.applySettings(); this.pages.refresh(); this.hud.refreshMap(); void this.store.commit(); }
   async wipe() { const s = fresh(); this.replaceSave(s); await this.store.commit(); this.ready = false; location.reload(); }
   clearExplored() { this.explored.clear(); this.d.explored = []; void this.store.commit(); }
   /** La moneda se anota en el instante en que se levanta: si la aplicación se cierra aquí, ya es del jugador y no puede repetirse. */
@@ -169,8 +173,6 @@ export class App {
   private reveal() { const c = this.current; if (!c) return; this.mode = 'reveal'; const r = c.coin.r; this.audio.ring(c.coin.dm); this.audio.reveal(c.t.own ? 1 : r); this.haptics.reveal(r); this.dig.celebrate(c.t.own ? 1 : r, RCOL[r]!); this.hud.reveal(c); this.tutorial?.on('reveal'); }
   async afterReveal() { this.current = null; const n = this.d.dig; void n; if (this.tutorial) { this.tutorial.on('closed'); return; } this.dig.calm(); await this.toMap(); }
   async keepSearching() { this.current = null; this.dig.calm(); this.mode = 'map'; this.dig.unload(); await this.toDetector(); if ((this.mode as Mode) !== 'detector') await this.toMap(); }
-  // ------------------------------------------------------------------ escondites propios
-  hide(coin: string, note: string, at: XY & { place: Place }) { const t = Date.now(), seed = (Math.random() * 2 ** 32) >>> 0; const o: OwnTreasure = { id: `own:${t.toString(36)}:${seed.toString(36)}`, x: at.x, y: at.y, coin, seed, place: at.place, own: true, created: t, owner: 'local', share: 'private', ...(note ? { note: note.slice(0, 240) } : {}) }; this.d.own.push(o); void this.store.commit(); return o; }
   // ------------------------------------------------------------------ visor
   openViewer(c: Coin) { this.viewerBack ??= this.engine.view; this.engine.paused = false; this.view(this.coin); void this.coin.show(c, RCOL[c.r]!); }
   closeViewer() { const b = this.viewerBack; this.viewerBack = null; if (b) this.view(b); }

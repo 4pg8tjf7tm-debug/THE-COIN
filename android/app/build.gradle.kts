@@ -13,8 +13,8 @@ android {
         applicationId = "es.aureo.juego"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.0"
     }
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("web-assets"))
     // La clave no va en el repositorio público: sin ella se firma con la de depuración de cada ordenador, y ese APK no se instala encima del entregado.

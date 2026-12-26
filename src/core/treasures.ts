@@ -7,6 +7,10 @@
  * Cada capa se añadió sin mover las anteriores: lo que un jugador ya encontró sigue siendo lo mismo.
  * El identificador (región:lugar:oleada:n) es la clave de todo: un tesoro reclamado queda anotado para siempre y no
  * puede volver a salir de su escondite. Más monedas no cambia cuáles salen: cada una se sortea con las mismas probabilidades.
+ *
+ * Reposición: las capas de un mismo sitio forman una «zona» (una celda, o un tramo de calle). Tres horas después de recoger más de la
+ * mitad de sus monedas, la zona entera pasa a la oleada siguiente: monedas nuevas en otros puntos. El instante sale de las fechas
+ * de los hallazgos, así que cuenta igual con la aplicación cerrada.
  */
 import { hash32, hashStr, mulberry } from './rng';
 import { dist, type Region, type XY } from './geo';
@@ -35,64 +39,80 @@ export class SafePoints {
   at(i: number) { return unpack(this.d, this.ix, i); }
   cellOf(p: XY) { return Math.floor((p.x - this.ix.x0) / this.ix.cell) * 1000 + Math.floor((p.y - this.ix.y0) / this.ix.cell); }
   cell(k: number): [number, number] | undefined { return this.ix.cells[k]; }
-  /** Punto seguro más cercano: valida escondites del jugador. */
+  /** Punto seguro más cercano. */
   nearest(p: XY, max = 40): (XY & { place: Place; d: number }) | null {
     let best: (XY & { place: Place; d: number }) | null = null; const c = this.cellOf(p);
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const s = this.cell(c + dx * 1000 + dy); if (s) for (let i = s[0]; i < s[0] + s[1]; i++) { const q = this.at(i), d = dist(p, q); if (d <= max && (!best || d < best.d)) best = { ...q, d }; } }
     return best;
   }
 }
-export const WAVE_MS = 86400e3;                // un lugar vaciado se repone al día siguiente, en otros puntos y con otros ids
-export interface CellState { w: number; /** instante en que se vació */ t?: number; }
+/** Espera desde que se recoge la mayoría de una zona hasta que se repone. */ export const REFILL_MS = 3 * 3600e3;
+/** Cuántas hay que recoger para que la zona empiece a contar: más de la mitad. */ export const majority = (n: number) => Math.floor(n / 2) + 1;
+export interface CellState { w: number; /** lo escribían las versiones hasta la 1.2.0; ya no se usa */ t?: number; }
 /** Metros de acera por moneda: una calle corriente tiene una; una avenida de 1 km, cinco o seis. Ninguna se queda sin moneda. */
 export const STREET_M = 190, STREET2_M = 120;
-/** Un «lugar» es una celda (número), una celda con refuerzo (`x…`), una calle (`s…`) o su segunda ronda (`t…`). También es su clave en la partida guardada. */
-type Spot = number | string;
+/** Las calles largas se reponen por tramos de unos 600 m: nadie tiene que vaciar una avenida entera para que vuelva a tener monedas. */
+export const STRETCH_M = 600;
+/** Separación que se busca entre una moneda nueva y las que hubo antes en esa zona. */ const AWAY = 20;
+/** Cuándo se recogió un tesoro, o undefined si sigue enterrado. */ export type ClaimedAt = (id: string) => number | undefined;
+type Pt = XY & { place: Place };
 export class TreasureField {
-  private cache = new Map<string, Treasure[]>();
+  private cache = new Map<string, Treasure[]>(); /** Tesoro que el jugador tiene ahora bajo el detector: su zona no se repone mientras. */ hold: (id: string) => boolean = () => false;
   constructor(readonly region: Region, readonly safe: SafePoints, readonly playerSeed: number, private readonly pick: (u: number) => string, readonly streets: StreetPoints | null = null) {}
   private keep(key: string, l: Treasure[]) { this.cache.set(key, l); if (this.cache.size > 1600) this.cache.delete(this.cache.keys().next().value!); return l; }
+  /** Punto al azar para una oleada nueva: separado de sus compañeras y, mientras haya sitio, lejos de donde estaban las anteriores. */
+  private spot(draw: () => Pt, peers: Treasure[], gap: number, old: Treasure[], wide = draw): Pt | null {
+    let best: Pt | null = null, bd = -1; for (let t = 0; t < 48; t++) { if (t > 23 && bd > AWAY / 2) break; const q = t < 24 ? draw() : wide(); if (!peers.every(o => dist(o, q) > gap)) continue; let d = Infinity; for (const o of old) d = Math.min(d, dist(o, q)); if (d > bd) { best = q; bd = d; } if (bd > AWAY) break; } return best;
+  }
+  private onStreet(s: number, wave: number) { return wave < 0 ? [] : [...this.street(s, wave), ...this.second(s, wave)]; }
+  private inCell(c: number, wave: number) { return wave < 0 ? [] : [...this.gen(c, wave), ...this.extra(c, wave)]; }
   /** Reparto a lo largo de la calle: se divide en tramos iguales y cada uno esconde una moneda en un punto al azar. */
-  private street(s: number, wave: number): Treasure[] {
-    const S = this.streets!, id = S.ix.id[s]!, key = `s${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x5ca1e)), m = S.ix.n[s]!, n = Math.max(1, Math.round(S.ix.len[s]! / STREET_M + (rng() - .5) * .8)), out: Treasure[] = [];
-    for (let k = 0; k < n; k++) { let q = S.at(S.start[s]!); for (let t = 0; t < 8; t++) { q = S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))); if (out.every(o => dist(o, q) > 30)) break; } if (out.every(o => dist(o, q) > 14)) out.push({ id: `${this.region.id}:s${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k) }); }
+  street(s: number, wave: number): Treasure[] {
+    const S = this.streets!, id = S.ix.id[s]!, key = `s${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x5ca1e)), m = S.ix.n[s]!, n = Math.max(1, Math.round(S.ix.len[s]! / STREET_M + (rng() - .5) * .8)), out: Treasure[] = [], old = this.onStreet(s, wave - 1);
+    for (let k = 0; k < n; k++) { const draw = () => S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))), any = () => S.at(S.start[s]! + Math.floor(rng() * m)); let q: Pt | null = S.at(S.start[s]!); if (wave) q = this.spot(draw, out, 14, old, S.ix.len[s]! < STRETCH_M ? any : draw); else for (let t = 0; t < 8; t++) { q = draw(); if (out.every(o => dist(o, q!) > 30)) break; } if (q && out.every(o => dist(o, q!) > 14)) out.push({ id: `${this.region.id}:s${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k) }); }
     return this.keep(key, out);
   }
   /** Segunda ronda: tramos de 120 m y siempre a más de 22 m de las monedas de la primera, para que cada una se busque por separado. */
-  private second(s: number, wave: number): Treasure[] {
-    const S = this.streets!, id = S.ix.id[s]!, key = `t${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x2d0ab1e)), m = S.ix.n[s]!, n = Math.max(1, Math.round(S.ix.len[s]! / STREET2_M)), first = this.street(s, 0), out: Treasure[] = [];
-    for (let k = 0; k < n; k++) for (let t = 0; t < 10; t++) { const q = S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))); if (!first.every(o => dist(o, q) > 22) || !out.every(o => dist(o, q) > 26)) continue; out.push({ id: `${this.region.id}:t${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k + 500) }); break; }
+  second(s: number, wave: number): Treasure[] {
+    const S = this.streets!, id = S.ix.id[s]!, key = `t${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x2d0ab1e)), m = S.ix.n[s]!, n = Math.max(1, Math.round(S.ix.len[s]! / STREET2_M)), first = this.street(s, wave), old = this.onStreet(s, wave - 1), out: Treasure[] = [];
+    for (let k = 0; k < n; k++) { const draw = () => S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))), any = () => S.at(S.start[s]! + Math.floor(rng() * m)); let q: Pt | null = null; if (wave) q = this.spot(draw, [...first, ...out], 22, old, S.ix.len[s]! < STRETCH_M ? any : draw); else for (let t = 0; t < 10 && !q; t++) { const p = draw(); if (first.every(o => dist(o, p) > 22) && out.every(o => dist(o, p) > 26)) q = p; } if (q) out.push({ id: `${this.region.id}:t${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k + 500) }); }
     return this.keep(key, out);
   }
   private extra(cell: number, wave: number): Treasure[] {
-    const key = `x${cell}:${wave}`, c = this.cache.get(key); if (c) return c; const s = this.safe.cell(cell), out: Treasure[] = [], n = s ? Math.floor(s[1] / 30) : 0; if (!s || !n) return out; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), cell, wave ^ 0xb0b0));
-    for (let k = 0; k < n; k++) for (let t = 0; t < 10; t++) { const q = this.safe.at(s[0] + Math.floor(rng() * s[1])); if (!out.every(o => dist(o, q) > 34)) continue; out.push({ id: `${this.region.id}:x${cell}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, cell, wave, k + 100) }); break; }
+    const key = `x${cell}:${wave}`, c = this.cache.get(key); if (c) return c; const s = this.safe.cell(cell), out: Treasure[] = [], n = s ? Math.floor(s[1] / 30) : 0; if (!s || !n) return out; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), cell, wave ^ 0xb0b0)), draw = () => this.safe.at(s[0] + Math.floor(rng() * s[1])), first = wave ? this.gen(cell, wave) : [], old = this.inCell(cell, wave - 1);
+    for (let k = 0; k < n; k++) { let q: Pt | null = null; if (wave) q = this.spot(draw, [...first, ...out], 22, old); else for (let t = 0; t < 10 && !q; t++) { const p = draw(); if (out.every(o => dist(o, p) > 34)) q = p; } if (q) out.push({ id: `${this.region.id}:x${cell}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, cell, wave, k + 100) }); }
     return this.keep(key, out);
   }
-  private list(p: Spot, wave: number) { return typeof p === 'number' ? this.gen(p, wave) : p[0] === 'x' ? this.extra(+p.slice(1), wave) : p[0] === 't' ? this.second(+p.slice(1), wave) : this.street(+p.slice(1), wave); }
-  private stateKey(p: Spot) { return typeof p === 'string' && p[0] !== 'x' ? `${p[0]}${this.streets!.ix.id[+p.slice(1)]!.toString(36)}` : String(p); }
   private gen(cell: number, wave: number): Treasure[] {
     const key = `${cell}:${wave}`, c = this.cache.get(key); if (c) return c;
     const s = this.safe.cell(cell), out: Treasure[] = []; if (!s) return out;
-    const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), cell, wave)), n = Math.min(4, 1 + Math.floor(Math.sqrt(s[1]) / 4.2 + rng() * 0.9));
+    const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), cell, wave)), n = Math.min(4, 1 + Math.floor(Math.sqrt(s[1]) / 4.2 + rng() * 0.9)), draw = () => this.safe.at(s[0] + Math.floor(rng() * s[1])), old = this.inCell(cell, wave - 1);
     for (let k = 0; k < n; k++) {
-      let q = this.safe.at(s[0]);
-      for (let t = 0; t < 12; t++) { q = this.safe.at(s[0] + Math.floor(rng() * s[1])); if (out.every(o => dist(o, q) > 32)) break; }
-      if (!out.every(o => dist(o, q) > 14)) continue;
+      let q: Pt | null = this.safe.at(s[0]);
+      if (wave) q = this.spot(draw, out, 14, old); else for (let t = 0; t < 12; t++) { q = draw(); if (out.every(o => dist(o, q!) > 32)) break; }
+      if (!q || !out.every(o => dist(o, q!) > 14)) continue;
       out.push({ id: `${this.region.id}:${cell}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, cell, wave, k) });
     }
     return this.keep(key, out);
   }
-  /** Tesoros vivos del lugar. Actualiza la oleada si toca reponer. */
-  cell(p: Spot, st: Record<string, CellState>, claimed: (id: string) => boolean, now: number): Treasure[] {
-    const k = this.stateKey(p); let s = st[k]; const list = this.list(p, s?.w ?? 0), live = list.filter(t => !claimed(t.id)); if (live.length || !list.length) return live;
-    if (!s) s = st[k] = { w: 0 }; if (!s.t) { s.t = now; return []; }
-    if (now - s.t >= WAVE_MS) { st[k] = { w: s.w + 1 }; return this.list(p, s.w + 1).filter(t => !claimed(t.id)); } return [];
+  /** Tesoros vivos de una zona. Si le toca, la pasa a la oleada siguiente. `keys[0]` es su clave en la partida; las demás, las que usaban versiones anteriores. */
+  private zone(keys: string[], list: (wave: number) => Treasure[], st: Record<string, CellState>, at: ClaimedAt, now: number): Treasure[] {
+    const w = Math.max(0, ...keys.map(k => st[k]?.w ?? 0)), l = list(w), live: Treasure[] = [], got: number[] = []; for (const t of l) { const c = at(t.id); if (c === undefined) live.push(t); else got.push(c); }
+    const need = majority(l.length); if (!l.length || got.length < need) return live; const since = now - got.sort((a, b) => a - b)[need - 1]!;
+    // una fecha futura es un reloj que se ha corregido: no puede dejar la zona vacía para siempre
+    if ((since < REFILL_MS && since > -60e3) || live.some(t => this.hold(t.id))) return live; st[keys[0]!] = { w: w + 1 }; return list(w + 1).filter(t => at(t.id) === undefined);
   }
-  near(p: XY, radius: number, st: Record<string, CellState>, claimed: (id: string) => boolean, now: number): Treasure[] {
-    const out: Treasure[] = [], c = this.safe.ix.cell, r = Math.ceil(radius / c), k = this.safe.cellOf(p), add = (s: Spot) => { for (const t of this.cell(s, st, claimed, now)) if (dist(p, t) <= radius) out.push(t); };
-    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) { const q = k + dx * 1000 + dy; add(q); add(`x${q}`); }
-    if (this.streets) for (const s of this.streets.around(p, radius)) { add(`s${s}`); add(`t${s}`); }
+  /** Parques, plazas y paseos de una celda de 200 m. */
+  cell(c: number, st: Record<string, CellState>, at: ClaimedAt, now: number) { return this.zone([String(c), `x${c}`], w => this.inCell(c, w), st, at, now); }
+  /** Una calle, tramo a tramo. */
+  along(s: number, st: Record<string, CellState>, at: ClaimedAt, now: number): Treasure[] {
+    const S = this.streets!, id = S.ix.id[s]!.toString(36), len = S.ix.len[s]!, n = Math.max(1, Math.round(len / STRETCH_M)), old = [`s${id}`, `t${id}`]; if (n === 1) return this.zone(old, w => this.onStreet(s, w), st, at, now);
+    const out: Treasure[] = []; for (let j = 0; j < n; j++) out.push(...this.zone([`s${id}.${j}`, ...old], w => { const cut = (l: Treasure[], slots: number) => l.filter(t => Math.min(n - 1, Math.floor((+t.id.slice(t.id.lastIndexOf(':') + 1) + .5) / slots * n)) === j); const a = this.street(s, w), b = this.second(s, w); return [...cut(a, Math.max(1, Math.round(len / STREET_M))), ...cut(b, Math.max(1, Math.round(len / STREET2_M)))]; }, st, at, now)); return out;
+  }
+  near(p: XY, radius: number, st: Record<string, CellState>, at: ClaimedAt, now: number): Treasure[] {
+    const out: Treasure[] = [], c = this.safe.ix.cell, r = Math.ceil(radius / c), k = this.safe.cellOf(p), add = (l: Treasure[]) => { for (const t of l) if (dist(p, t) <= radius) out.push(t); };
+    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) add(this.cell(k + dx * 1000 + dy, st, at, now));
+    if (this.streets) for (const s of this.streets.around(p, radius)) add(this.along(s, st, at, now));
     return out;
   }
 }

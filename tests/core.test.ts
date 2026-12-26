@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { GpsFilter } from '../src/core/gpsFilter';
-import { SafePoints, TreasureField, WAVE_MS, type CellState } from '../src/core/treasures';
+import { SafePoints, TreasureField, REFILL_MS, type CellState } from '../src/core/treasures';
 import { VALLADOLID, dist, toLL, toXY, inside } from '../src/core/geo';
 import { Lottery, TOTAL, RARITY, fmtOneIn } from '../src/core/probability';
 import { Detector, SkyGate, nearField, farField, beepInterval, LocalAnchor } from '../src/core/detector';
@@ -19,10 +19,10 @@ describe('GPS', () => {
 });
 const safe = () => { const b = readFileSync('public/data/safe.bin'); return new SafePoints(JSON.parse(readFileSync('public/data/safe.json', 'utf8')), new Uint32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))); };
 describe('tesoros', () => {
-  const S = safe(), mk = () => new TreasureField(VALLADOLID, S, 1234, u => `c${Math.floor(u * 50)}`), none = () => false, c0 = { x: 0, y: -600 };
+  const S = safe(), mk = () => new TreasureField(VALLADOLID, S, 1234, u => `c${Math.floor(u * 50)}`), none = () => undefined, c0 = { x: 0, y: -600 };
   it('persistentes, únicos y en puntos seguros', () => { const a = mk().near(c0, 900, {}, none, 0), b = mk().near(c0, 900, {}, none, 0); expect(a.length).toBeGreaterThan(25); expect(a).toEqual(b); expect(new Set(a.map(t => t.id)).size).toBe(a.length); for (const t of a) { expect(S.nearest(t, 1)!.d).toBeLessThan(0.01); expect(inside(VALLADOLID, t)).toBe(true); } });
-  it('reparto equilibrado entre celdas', () => { const f = mk(), n = Object.keys(S.ix.cells).map(k => f.cell(+k, {}, none, 0).length); console.log('tesoros en la ciudad', n.reduce((a, b) => a + b), 'por celda máx', Math.max(...n)); expect(Math.max(...n)).toBeLessThanOrEqual(4); expect(n.filter(v => v > 0).length / n.length).toBeGreaterThan(0.99); });
-  it('un tesoro recogido no vuelve; la oleada nueva usa otros ids', () => { const f = mk(), st: Record<string, CellState> = {}, got = new Set<string>(), cl = (i: string) => got.has(i); const k = S.cellOf(f.near(c0, 900, {}, none, 0)[0]!); const l = f.cell(k, st, cl, 1000); expect(l.length).toBeGreaterThan(0); l.forEach(t => got.add(t.id)); expect(f.cell(k, st, cl, 2000)).toEqual([]); expect(f.cell(k, st, cl, 2000 + WAVE_MS / 2)).toEqual([]); const n = f.cell(k, st, cl, 2001 + WAVE_MS); expect(n.length).toBeGreaterThan(0); n.forEach(t => expect(got.has(t.id)).toBe(false)); });
+  it('reparto equilibrado entre celdas', () => { const f = mk(), n = Object.keys(S.ix.cells).map(k => f.cell(+k, {}, none, 0).length); console.log('tesoros en la ciudad', n.reduce((a, b) => a + b), 'por celda máx', Math.max(...n)); expect(Math.max(...n)).toBeLessThanOrEqual(8); expect(n.filter(v => v > 0).length / n.length).toBeGreaterThan(0.99); });
+  it('un tesoro recogido no vuelve; la oleada nueva usa otros ids', () => { const f = mk(), st: Record<string, CellState> = {}, got = new Map<string, number>(), cl = (i: string) => got.get(i); const k = S.cellOf(f.near(c0, 900, {}, none, 0)[0]!); const l = f.cell(k, st, cl, 1000); expect(l.length).toBeGreaterThan(0); l.forEach(t => got.set(t.id, 1000)); expect(f.cell(k, st, cl, 2000)).toEqual([]); expect(f.cell(k, st, cl, 1000 + REFILL_MS - 1)).toEqual([]); const n = f.cell(k, st, cl, 1000 + REFILL_MS); expect(n.length).toBeGreaterThan(0); n.forEach(t => expect(got.has(t.id)).toBe(false)); });
 });
 describe('probabilidades', () => {
   const items = Array.from({ length: 3000 }, (_, i) => ({ rarity: (i < 300 ? 0 : i < 1000 ? 1 : i < 1900 ? 2 : i < 2600 ? 3 : i < 2900 ? 4 : i < 2980 ? 5 : 6) as any, f: 1 + (i % 5) }));

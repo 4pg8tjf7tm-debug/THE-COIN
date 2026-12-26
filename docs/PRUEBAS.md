@@ -1,8 +1,18 @@
-# Pruebas y límites (versión 1.2.0, 26-12-2026)
+# Pruebas y límites (versión 1.3.0, 26-12-2026)
 
 **Comprobado** quiere decir ejecutado y con el resultado esperado. **Emulado**: comprobado en Chromium con ubicación, sensores o cámara simulados, no en la calle. **Pendiente**: sin verificar.
 
 Ningún teléfono Android físico. En iPhone (iOS 26.3), el autor del juego hizo dos pruebas de vibración con una página aparte: con el pulgar apoyado, quieto o moviéndose, se nota. El juego completo aún no se ha probado en un iPhone.
+
+## Novedades de la 1.3.0
+
+| Cambio | Estado | Detalle |
+|---|---|---|
+| Sin luz, ubicación y giro | Emulado | Con un vídeo de cámara que se apaga y vuelve: cambia una vez a cada lado, sin parpadear. A oscuras se ha buscado y encontrado una moneda entera. Falta probarlo de noche en la calle y con ARCore real |
+| Portada nueva | Comprobado | Solo la moneda y «vdp games»; entra sola. En el navegador no suena al entrar, porque no dejan sonar antes del primer toque |
+| Reposición a las 3 horas | Comprobado | Cuenta desde que se recoge más de la mitad de las monedas de la zona, con la aplicación abierta o cerrada. Las nuevas salen en otros puntos: el 97 % a más de 10 m de donde hubo una |
+| Sin escondites | Comprobado | Quitados hasta la versión en línea. Los que ya existían se conservan en la partida, pero no suenan |
+| Sin botón de orientar al norte | Comprobado | El mapa se sigue girando con dos dedos |
 
 ## Novedades de la 1.2.0
 
@@ -35,7 +45,7 @@ Medido sobre los datos reales de Valladolid con cinco partidas distintas (`tools
 | Paseo hasta la primera (9 de cada 10 casos) | 720 m o menos | 112 m o menos | 48 m o menos |
 | Empezar sin oír nada | 47 % | 21 % | 5 % |
 
-Cada una de las 2.326 calles con nombre tiene al menos una moneda, y las largas muchas más. En un sitio que ya has vaciado salen otras al día siguiente.
+Cada una de las 2.326 calles con nombre tiene al menos una moneda, y las largas muchas más. Desde la 1.3.0, tres horas después de recoger la mayoría de las de un sitio salen otras. Las calles largas se reponen por tramos de unos 600 m.
 
 ### Rendimiento: coste de un fotograma
 
@@ -110,10 +120,10 @@ Pitidos y vibraciones reales registrados en el navegador (`tests/e2e/senal.mjs`)
 | 9 | Señal progresiva | Comprobado | Tabla de arriba. Una búsqueda guiada solo por la señal encontró la moneda en 7 s |
 | 10 | La pantalla no delata nada | Comprobado | La interfaz es la misma lejos y a 25 cm; solo se desvanece el aviso |
 | 11 | GPS deficiente | Emulado | Un salto de 500 m no mueve el punto; avisa con ±47 m y al perder la señal |
-| 12 | Pérdida y recuperación del seguimiento | Emulado | Calla, avisa y retoma la misma moneda |
+| 12 | Pérdida y recuperación del seguimiento | Emulado | Con suelo liso, calla, avisa y retoma la misma moneda. Sin luz, sigue con la ubicación y el giro |
 | 13 | Una moneda recogida no vuelve | Comprobado | Ni al recargar, ni a los días, ni en otra instancia con la misma partida |
 | 14 | Partidas de la 1.0.1 y la 1.1.0 | Comprobado | Actualización real en la misma dirección: colección, escondites, excavación a medias y ajustes intactos; las monedas pendientes siguen en su sitio |
-| 15 | Tesoros propios | Comprobado | No se ven en el mapa ni cuentan en la colección |
+| 15 | Tesoros propios | Retirado | Vuelven con la versión en línea |
 | 16 | Excavación | Comprobado | La cantidad de tierra se conserva; la moneda aparece poco a poco |
 | 17 | Sonidos sincronizados | Parcial | Se lanzan en el momento exacto; no se han escuchado en un móvil |
 | 18 | Probabilidades | Comprobado | Suma exacta del 100 % y sorteos masivos, también en la capa de calles |
@@ -123,7 +133,7 @@ Pitidos y vibraciones reales registrados en el navegador (`tests/e2e/senal.mjs`)
 | 22 | Pérdida del contexto gráfico | Comprobado | Mapa, detector y excavación se rehacen solos |
 | 23 | Android | Parcial | Ver abajo |
 
-92 pruebas automáticas con `npm test`; las de navegador, con `node tests/e2e/pruebas.mjs <nombre>`.
+98 pruebas automáticas con `npm test`; las de navegador, con `node tests/e2e/pruebas.mjs <nombre>`.
 
 ## Android
 

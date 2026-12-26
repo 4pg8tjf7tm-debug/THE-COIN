@@ -1,0 +1,11 @@
+<resources>
+    <!-- Arranque del sistema: la misma moneda, tamaño y fondo que la portada del juego, para que no haya salto entre una y otra. -->
+    <style name="Theme.Aureo" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/deep</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">@color/deep</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/moneda_inicio</item>
+    </style>
+</resources>
