@@ -139,6 +139,7 @@ Pitidos y vibraciones reales registrados en el navegador (`tests/e2e/senal.mjs`)
 
 **Comprobado** (emulador de Android 14)
 
+- La 1.3.0 se instala encima de la 1.2.0, arranca sin fallos y conserva la partida. La pantalla no se ha podido ver, porque el emulador no dibuja: falta mirar la portada en un móvil.
 - La 1.2.0 se instala encima de la 1.1.0 sin desinstalar, cambia de nombre y conserva colección, escondite, excavación pendiente y ajustes. Al entrar llega la moneda del tutorial.
 - Dentro de Android: abre el mapa, recibe ubicación («GPS ±5 m») y sensores, ve 29 monedas a menos de 120 m en el centro y la ya recogida no reaparece. Con el dibujo apagado, porque el emulador no tiene gráfica.
 - El APK exacto de la entrega se ha instalado y arranca con la partida intacta. Una excavación completa dentro de Android no se ha repetido con esta versión.
