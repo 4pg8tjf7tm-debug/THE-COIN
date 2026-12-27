@@ -1,9 +1,13 @@
-// Genera dist/sw.js: el juego entero queda disponible sin conexión tras la primera visita.
+// Genera dist/sw.js. El juego entero queda disponible sin conexión tras la primera visita; las imágenes y el mapa, según se van viendo.
 import fs from 'fs'; import path from 'path'; import { createHash } from 'crypto';
+/** Cambia solo cuando se publican teselas nuevas. */ const MAPA = 1;
 const D = 'dist', all = []; (function w(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); e.isDirectory() ? w(f) : all.push(path.relative(D, f).split(path.sep).join('/')); } })(D);
-const list = all.filter(f => f !== 'sw.js' && !f.endsWith('.map')), core = list.filter(f => !f.startsWith('coins/')), h = createHash('sha256'); for (const f of list) h.update(f).update(fs.readFileSync(path.join(D, f))); const V = h.digest('hex').slice(0, 12);
-fs.writeFileSync(path.join(D, 'sw.js'), `const V='aureo-${V}',CORE=${JSON.stringify(['./', ...core.map(f => './' + f)])};
+const list = all.filter(f => f !== 'sw.js' && !f.endsWith('.map') && !f.startsWith('mapa/')), pic = f => /^(coins|t)\//.test(f), core = list.filter(f => !pic(f)), sum = L => { const h = createHash('sha256'); for (const f of L) h.update(f).update(fs.readFileSync(path.join(D, f))); return h.digest('hex').slice(0, 12); }, V = sum(core), I = sum(list.filter(pic));
+fs.writeFileSync(path.join(D, 'sw.js'), `const V='aureo-${V}',IMG='aureo-img-${I}',MAPA='aureo-mapa-${MAPA}',CORE=${JSON.stringify(['./', ...core.map(f => './' + f)])};
+const TOPE={[MAPA]:700,[IMG]:1500};let n=0;
+const recorta=async k=>{const c=await caches.open(k),l=await c.keys(),s=l.length-TOPE[k];if(s>0)await Promise.all(l.filter(r=>!/(indice|es)\\.bin$/.test(r.url)).slice(0,s+20).map(r=>c.delete(r)))};
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('aureo-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('.apk'))return;e.respondWith(caches.open(V).then(async c=>{const m=await c.match(r,{ignoreSearch:true,ignoreVary:true});if(m)return m;try{const n=await fetch(r);if(n.ok&&n.status===200)c.put(r,n.clone());return n}catch(x){if(r.mode==='navigate'){const i=await c.match('./');if(i)return i}throw x}}))});
-`); console.log('sw.js', V, core.length, 'archivos base,', list.length - core.length, 'imágenes bajo demanda');
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('aureo-')&&x!==V&&x!==IMG&&x!==MAPA).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||/\\.(apk|zip)$/.test(u.pathname))return;const p=u.pathname.slice(new URL('./',location).pathname.length),K=p.startsWith('mapa/')?MAPA:/^(coins|t)\\//.test(p)?IMG:V;
+e.respondWith((async()=>{const c=await caches.open(K),m=await c.match(r,{ignoreSearch:true,ignoreVary:true});if(m)return m;try{const x=await fetch(r);if(x.ok&&x.status===200){const y=x.clone();e.waitUntil(c.put(r,y).then(()=>K!==V&&++n%25===0?recorta(K):0).catch(()=>K!==V?recorta(K):0))}return x}catch(x){if(r.mode==='navigate'){const i=await(await caches.open(V)).match('./');if(i)return i}throw x}})())});
+`); const mb = L => (L.reduce((a, f) => a + fs.statSync(path.join(D, f)).size, 0) / 1e6).toFixed(1); console.log('sw.js', V, '·', core.length, 'archivos base,', mb(core), 'MB ·', list.length - core.length, 'imágenes bajo demanda,', mb(list.filter(pic)), 'MB');

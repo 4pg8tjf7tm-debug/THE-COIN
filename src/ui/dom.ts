@@ -8,6 +8,14 @@ export function h<K extends string>(tag: K, props?: Props | Child, ...kids: (Chi
 }
 /** Iconos propios: trazo de 1,7 con remates redondos y un acento relleno. Todos sobre rejilla de 24. */
 const P: Record<string, string> = {
+  music: '<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.700" cy="17.500" r="2.300"/><circle cx="16.700" cy="15.500" r="2.300"/>', calm: '<path d="M3 9c2.500-2.600 5-2.600 7.500 0s5 2.600 7.500 0c1-1 2-1.600 3-1.800M3 15.500c2.500-2.600 5-2.600 7.500 0s5 2.600 7.500 0c1-1 2-1.600 3-1.800"/>', sun: '<rect x="7" y="3" width="10" height="18" rx="2.200"/><circle cx="12" cy="11.500" r="1.800"/><path d="M12 7.600v.6M12 14.800v.6M8.900 11.500h.6M14.500 11.500h.6M10.500 18.300h3"/>',
+  relic: '<path d="M7.5 4h9v3.500a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.500H4.8c0 2.700 1 4.200 3 4.700M16.5 5.500h2.700c0 2.700-1 4.200-3 4.700M12 12v4M8.5 20c.3-2.500 1.500-4 3.500-4s3.200 1.500 3.500 4z"/>',
+  chest: '<path d="M4 11V9a4.5 4.5 0 0 1 4.500-4.500h7A4.5 4.500 0 0 1 20 9v2M4 11h16v8.500H4zM8.2 4.600V11M15.8 4.600V11"/><path d="M10.4 9.800h3.200v3.700h-3.200z" class="f"/>',
+  gavel: '<path d="m12.6 4.600 6 6M10 7.200l6 6M11.3 5.900l6 6M12.600 10.800 5 18.400a1.500 1.500 0 0 0 2.100 2.100l7.600-7.600M4 21h0M13.500 20.500h7"/>',
+  shop: '<path d="M18.8 3.500 11 13.400M17.500 2.500l2.700 2.100"/><ellipse cx="8.600" cy="16.200" rx="5.800" ry="3.900" transform="rotate(-14 8.600 16.200)"/><circle cx="8.600" cy="16.200" r="1.500" class="f"/>',
+  coins: '<ellipse cx="9.500" cy="7" rx="5.500" ry="2.600"/><path d="M4 7v4c0 1.400 2.500 2.600 5.500 2.600S15 12.400 15 11V7M4 11v4c0 1.400 2.500 2.600 5.500 2.600"/><circle cx="16.500" cy="16.500" r="3.700"/><circle cx="16.500" cy="16.500" r="1.200" class="f"/>',
+  ar: '<path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M12 7.500l4 2.300v4.500l-4 2.300-4-2.300V9.800zM8 9.800l4 2.300 4-2.300M12 12.100v4.500"/>',
+  clock: '<circle cx="12" cy="12" r="8.300"/><path d="M12 7.300V12l3.200 2"/>', plus: '<path d="M12 5v14M5 12h14"/>', flask: '<path d="M9.500 3.500h5M10.300 3.500v5.700L5.200 18a1.700 1.700 0 0 0 1.500 2.500h10.600a1.700 1.700 0 0 0 1.500-2.500l-5.100-8.800V3.500M7.600 14.500h8.800"/>',
   coil: '<ellipse cx="12" cy="15.5" rx="8.6" ry="4.6"/><ellipse cx="12" cy="15.5" rx="4" ry="1.9"/><path d="M12 13.6 17.6 3.4M15.7 2.6l3.6 1.9"/>',
   map: '<path d="M4 6.6 9.2 4.5l5.6 2.2L20 4.6v12.8l-5.2 2.1-5.6-2.2L4 19.4zM9.2 4.5v12.8M14.8 6.7v12.8"/>',
   tray: '<rect x="3.4" y="4" width="17.2" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="2.1"/><circle cx="15.4" cy="9.2" r="2.1" class="f"/><circle cx="8.6" cy="15" r="2.1"/><circle cx="15.4" cy="15" r="2.1"/>',
@@ -24,4 +32,5 @@ const P: Record<string, string> = {
 export const icon = (n: string, cls = '') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', `ic ${cls}`); s.setAttribute('aria-hidden', 'true'); s.innerHTML = P[n] ?? P.info!; return s; };
 export const btn = (ic: string, label: string, onclick: () => void, cls = '') => h(`button.${cls || 'ibtn'}`, { type: 'button', onclick, 'aria-label': label, title: label }, icon(ic));
 export const eur = (v: number) => v >= 1000 ? Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : v >= 10 ? String(Math.round(v)) : v % 1 ? v.toFixed(2).replace('.', ',') : String(v);
+/** Importe redondo para carteles: 12.340 € */ export const euros = (v: number) => `${eur(v >= 100 ? Math.round(v) : Math.round(v * 100) / 100)}\u00a0€`;
 export const range = (e: [number, number]) => `${eur(e[0])}–${eur(e[1])}\u00a0€`;

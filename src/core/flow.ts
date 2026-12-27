@@ -1,3 +1,4 @@
+import { LAGS, type LensCal } from '../ar/ground';
 /**
  * Odometría visual-inercial plana (sin AR del sistema). La cámara mira al suelo: la orientación la dan los sensores y el
  * desplazamiento se obtiene siguiendo la textura del pavimento entre un fotograma clave y el actual.
@@ -14,9 +15,12 @@ function pyramid(g: Float32Array, W: number, H: number): Pyr {
 }
 export class PlanarVO {
   pos = { x: 0, y: 1.25, z: 0 }; state: FlowState = 'plain'; inliers = 0; tracked = 0; luma = 0; texture = 0; rms = 0; private kf: { p: Pyr; R: Float64Array; c: { x: number; y: number; z: number }; f: { x: number; y: number }[] } | null = null; private prev: { p: Pyr; R: Float64Array; c: { x: number; y: number; z: number } } | null = null; private vel = { x: 0, y: 0, z: 0 }; private bad = 0; private rec: FlowState | null = null; private lastT = 0;
-  readonly f: number;
+  /** focal (px) */ f: number; /** focal nueva, a la espera de un fotograma clave */ private nf = 0; /** calibrado del objetivo y del retraso */ cal: LensCal | null = null; private lp: { p: Pyr; T: ArrayLike<number> } | null = null; /** lado largo de la imagen completa, en píxeles de esta */ long = 0;
   constructor(readonly W: number, readonly H: number, readonly height = 1.25, fovLong = 67) { this.f = Math.max(W, H) / 2 / Math.tan(fovLong * Math.PI / 360); this.pos.y = height; }
-  reset() { this.kf = this.prev = null; this.vel = { x: 0, y: 0, z: 0 }; this.bad = 0; }
+  get speed() { return this.vel; }
+  /** Cambia la focal; se aplica al estrenar fotograma clave, para no dar un salto. */ lens(f: number) { if (Math.abs(f - this.f) > .004 * this.f) { this.nf = f; if (!this.kf) this.adopt(); } }
+  private adopt() { if (this.nf) { this.f = this.nf; this.nf = 0; } }
+  reset() { this.lp = null; this.kf = this.prev = null; this.vel = { x: 0, y: 0, z: 0 }; this.bad = 0; }
   private ray(R: M3, u: number, v: number): [number, number, number] { const x = (u - this.W / 2) / this.f, y = -(v - this.H / 2) / this.f; return [R[0]! * x + R[3]! * y - R[6]!, R[1]! * x + R[4]! * y - R[7]!, R[2]! * x + R[5]! * y - R[8]!]; }
   private project(R: M3, dx: number, dy: number, dz: number): [number, number] | null { const x = R[0]! * dx + R[1]! * dy + R[2]! * dz, y = R[3]! * dx + R[4]! * dy + R[5]! * dz, z = R[6]! * dx + R[7]! * dy + R[8]! * dz; if (z > -.05) return null; return [this.W / 2 - x / z * this.f, this.H / 2 + y / z * this.f]; }
   private corners(p: Pyr): { x: number; y: number }[] {
@@ -55,22 +59,37 @@ export class PlanarVO {
     }
     this.inliers = w.reduce((a, b) => a + (b > .2 ? 1 : 0), 0); this.rms = sc; return { x: c.x + tx, y: c.y + dh, z: c.z + tz, n: this.inliers, tried };
   }
+  /** Lo que está lejos solo se mueve en la imagen porque el móvil gira: comparar ambas cosas da la focal y el retraso de la cámara. */
+  private calibrate(p: Pyr, R: Float64Array, T: ArrayLike<number>) {
+    const l = this.lp; this.lp = { p, T }; if (!l) return; const c = this.cal!, n = LAGS.length, W: [number, number, number][] = []; let big = 0;
+    for (let i = 0; i < n; i++) { const w = turn(l.T, T, i * 4); W.push(w); big = Math.max(big, Math.hypot(w[0], w[1])); } if (big < .007 || big > .16) return; const m = Math.min(n - 1, Math.max(0, Math.round((c.lag - LAGS[0]!) / 20))), g = l.p.l[0]!, { W: w, H: h, f } = this; let k = 0;
+    for (let cy = 12; cy < h - 30 && k < 10; cy += 22) for (let cx = 12; cx < w - 30 && k < 10; cx += 24) {
+      if (this.ray(R, cx + 9, cy + 9)[1] / Math.hypot(1, (cx + 9 - w / 2) / f, (cy + 9 - h / 2) / f) < -.15) continue; let best = 0, bx = 0, by = 0; for (let y = cy; y < cy + 18; y += 3) for (let x = cx; x < cx + 18; x += 3) { const i = y * w + x, a = Math.abs(g[i + 2]! - g[i - 2]!), b = Math.abs(g[i + 2 * w]! - g[i - 2 * w]!), e = Math.min(a, b) * 2 + a + b; if (e > best) { best = e; bx = x; by = y; } } if (best < 34) continue;
+      const X = (bx - w / 2) / f, Y = -(by - h / 2) / f, q = W[m]!, gx = f * (q[1] * (1 + X * X) - q[0] * X * Y + q[2] * Y), gy = f * (q[0] * (1 + Y * Y) - q[1] * X * Y + q[2] * X), r = this.lk(l.p, p, bx, by, bx + gx, by + gy); if (!r) continue; const dx = r[0] - bx, dy = r[1] - by; if (Math.hypot(dx - gx, dy - gy) > 3 + Math.hypot(gx, gy) * .7) continue; k++; const L = this.long || Math.max(w, h);
+      // Se quita el balanceo, que no depende de la focal, y se compara cada eje por su lado.
+      c.push((dx - f * q[2] * Y) / L, W.map(q => q[1] * (1 + X * X) - q[0] * X * Y)); c.push((dy - f * q[2] * X) / L, W.map(q => q[0] * (1 + Y * Y) - q[1] * X * Y));
+    }
+    if (k) this.lens(c.k * (this.long || Math.max(w, h)));
+  }
   /** @param g grises 0..255 @param R rotación cámara→mundo en el instante de la imagen @param t segundos */
-  process(g: Float32Array, R: ArrayLike<number>, t: number): FlowState {
+  process(g: Float32Array, R: ArrayLike<number>, t: number, turns?: ArrayLike<number>): FlowState {
     let m = 0; for (let i = 0; i < g.length; i += 7) m += g[i]!; this.luma = m / Math.ceil(g.length / 7); const p = pyramid(g, this.W, this.H), Rc = Float64Array.from(R as ArrayLike<number>); const dt = Math.min(.2, Math.max(.01, t - this.lastT)); this.lastT = t;
+    if (this.cal && turns) this.calibrate(p, Rc, turns);
     if (-R[7]! > -.3) { this.fail(); return this.rec = this.state = 'up'; }   // la cámara no ve el suelo
     if (this.luma < 14) { this.fail(); return this.rec = this.state = 'dark'; }
-    if (!this.kf) { const f = this.corners(p); if (f.length < 12) return this.rec = this.state = 'plain'; this.kf = { p, R: Rc, c: { ...this.pos }, f }; this.prev = { p, R: Rc, c: { ...this.pos } }; this.bad = 0; return this.state = this.rec ?? 'ok'; }   // tras una pérdida no se da por bueno hasta confirmar un segundo fotograma
+    if (!this.kf) { this.adopt(); const f = this.corners(p); if (f.length < 12) return this.rec = this.state = 'plain'; this.kf = { p, R: Rc, c: { ...this.pos }, f }; this.prev = { p, R: Rc, c: { ...this.pos } }; this.bad = 0; return this.state = this.rec ?? 'ok'; }   // tras una pérdida no se da por bueno hasta confirmar un segundo fotograma
     const gs = { x: this.pos.x + this.vel.x * dt, y: this.pos.y, z: this.pos.z + this.vel.z * dt }; let r = this.solve(this.kf, p, Rc, gs); const okk = (q: typeof r) => !!q && q.n >= 8 && q.n > q.tried * .32 && this.rms < .02;
     if (!okk(r) && this.prev && this.prev.p !== this.kf.p) { const f = this.corners(this.prev.p); this.kf = { ...this.prev, c: { ...this.prev.c }, f }; r = this.solve(this.kf, p, Rc, gs); }
     if (!okk(r)) { if (++this.bad > 4) { const f = this.corners(p); this.kf = null; this.prev = null; this.vel = { x: 0, y: 0, z: 0 }; return this.rec = this.state = f.length < 12 ? 'plain' : 'fast'; } return this.state; }
     this.bad = 0; this.rec = null; const nx = r!.x, nz = r!.z, v = Math.hypot(nx - this.pos.x, nz - this.pos.z) / dt; if (v > 4.5) { this.fail(); return this.rec = this.state = 'fast'; }
     this.vel.x += ((nx - this.pos.x) / dt - this.vel.x) * .5; this.vel.z += ((nz - this.pos.z) / dt - this.vel.z) * .5; this.pos = { x: nx, y: Math.min(this.height * 1.6, Math.max(this.height * .35, r!.y)), z: nz };
     const k = this.kf, dR = Math.acos(Math.min(1, Math.max(-1, (k.R[0]! * R[0]! + k.R[1]! * R[1]! + k.R[2]! * R[2]! + k.R[3]! * R[3]! + k.R[4]! * R[4]! + k.R[5]! * R[5]! + k.R[6]! * R[6]! + k.R[7]! * R[7]! + k.R[8]! * R[8]! - 1) / 2)));
-    this.prev = { p, R: Rc, c: { ...this.pos } }; if (r!.n < r!.tried * .55 || dR > .22 || Math.hypot(nx - k.c.x, nz - k.c.z) > .3) { const f = this.corners(p); if (f.length >= 12) this.kf = { p, R: Rc, c: { ...this.pos }, f }; }
+    this.prev = { p, R: Rc, c: { ...this.pos } }; if (r!.n < r!.tried * .55 || dR > .22 || Math.hypot(nx - k.c.x, nz - k.c.z) > .3) { const f = this.corners(p); if (f.length >= 12) { this.adopt(); this.kf = { p, R: Rc, c: { ...this.pos }, f }; this.prev = null; } }
     return this.state = 'ok';
   }
   private fail() { this.kf = this.prev = null; this.vel = { x: 0, y: 0, z: 0 }; }
 }
+/** Giro pequeño (rad, ejes de la cámara) entre dos cuaterniones guardados en listas. */
+const turn = (a: ArrayLike<number>, b: ArrayLike<number>, i: number): [number, number, number] => { const ax = -a[i]!, ay = -a[i + 1]!, az = -a[i + 2]!, aw = a[i + 3]!, bx = b[i]!, by = b[i + 1]!, bz = b[i + 2]!, bw = b[i + 3]!, w = aw * bw - ax * bx - ay * by - az * bz, s = w < 0 ? -2 : 2; return [(aw * bx + ax * bw + ay * bz - az * by) * s, (aw * by - ax * bz + ay * bw + az * bx) * s, (aw * bz + ax * by - ay * bx + az * bw) * s]; };
 const SZ = (WIN * 2 + 1) ** 2, LK_T = new Float32Array(SZ), LK_X = new Float32Array(SZ), LK_Y = new Float32Array(SZ), LK_C = new Float32Array(SZ);
 const bil = (a: Float32Array, w: number, x: number, y: number) => { const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, i = yi * w + xi; return (a[i]! * (1 - fx) + a[i + 1]! * fx) * (1 - fy) + (a[i + w]! * (1 - fx) + a[i + w + 1]! * fx) * fy; };

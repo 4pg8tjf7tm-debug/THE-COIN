@@ -1,8 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { GpsFilter } from '../src/core/gpsFilter';
-import { SafePoints, TreasureField, REFILL_MS, type CellState } from '../src/core/treasures';
-import { VALLADOLID, dist, toLL, toXY, inside } from '../src/core/geo';
+import { REFILL_MS, type CellState } from '../src/core/treasures';
+import { plotOf, tileKey } from '../src/core/world';
+import { decode } from '../src/map/format';
+import { inflateSync } from 'fflate';
+import { dist, toLL, toXY } from '../src/core/geo';
 import { Lottery, TOTAL, RARITY, fmtOneIn } from '../src/core/probability';
 import { Detector, SkyGate, nearField, farField, beepInterval, LocalAnchor } from '../src/core/detector';
 import { SaveStore, fresh, merge, migrate, tally, type Backend } from '../src/core/save';
@@ -17,17 +20,17 @@ describe('GPS', () => {
   it('el GPS que calla al pararse no deja al jugador «andando»', () => { const f = new GpsFilter(); let t = 0; for (let i = 0; i < 20; i++) f.push({ x: i * 1.4, y: 0, acc: 5, t: t += 1000 }); expect(f.walking(t + 1000)).toBe(true); expect(f.walking(t + 4000)).toBe(false); expect(f.position(t + 9000)!.x).toBeLessThan(31); f.push({ x: 28, y: 0, acc: 5, t: t += 5000 }); expect(f.walking(t)).toBe(true); });
   it('proyección reversible', () => { const p = { x: -812.4, y: 1533.1 }, q = toXY(toLL(p)); expect(dist(p, q)).toBeLessThan(1e-6); });
 });
-const safe = () => { const b = readFileSync('public/data/safe.bin'); return new SafePoints(JSON.parse(readFileSync('public/data/safe.json', 'utf8')), new Uint32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))); };
+const tile = decode(inflateSync(new Uint8Array(readFileSync('tests/fixtures/mapa/valladolid.bin'))));
 describe('tesoros', () => {
-  const S = safe(), mk = () => new TreasureField(VALLADOLID, S, 1234, u => `c${Math.floor(u * 50)}`), none = () => undefined, c0 = { x: 0, y: -600 };
-  it('persistentes, únicos y en puntos seguros', () => { const a = mk().near(c0, 900, {}, none, 0), b = mk().near(c0, 900, {}, none, 0); expect(a.length).toBeGreaterThan(25); expect(a).toEqual(b); expect(new Set(a.map(t => t.id)).size).toBe(a.length); for (const t of a) { expect(S.nearest(t, 1)!.d).toBeLessThan(0.01); expect(inside(VALLADOLID, t)).toBe(true); } });
-  it('reparto equilibrado entre celdas', () => { const f = mk(), n = Object.keys(S.ix.cells).map(k => f.cell(+k, {}, none, 0).length); console.log('tesoros en la ciudad', n.reduce((a, b) => a + b), 'por celda máx', Math.max(...n)); expect(Math.max(...n)).toBeLessThanOrEqual(8); expect(n.filter(v => v > 0).length / n.length).toBeGreaterThan(0.99); });
-  it('un tesoro recogido no vuelve; la oleada nueva usa otros ids', () => { const f = mk(), st: Record<string, CellState> = {}, got = new Map<string, number>(), cl = (i: string) => got.get(i); const k = S.cellOf(f.near(c0, 900, {}, none, 0)[0]!); const l = f.cell(k, st, cl, 1000); expect(l.length).toBeGreaterThan(0); l.forEach(t => got.set(t.id, 1000)); expect(f.cell(k, st, cl, 2000)).toEqual([]); expect(f.cell(k, st, cl, 1000 + REFILL_MS - 1)).toEqual([]); const n = f.cell(k, st, cl, 1000 + REFILL_MS); expect(n.length).toBeGreaterThan(0); n.forEach(t => expect(got.has(t.id)).toBe(false)); });
+  const mk = () => plotOf(tileKey({ lat: 41.652, lon: -4.728 }), tile, 1234, u => `c${Math.floor(u * 50)}`).f, S = mk().safe, none = () => undefined, c0 = { x: 2000, y: 2200 };
+  it('persistentes, únicos y en puntos seguros', () => { const a = mk().near(c0, 900, {}, none, 0), b = mk().near(c0, 900, {}, none, 0); expect(a.length).toBeGreaterThan(25); expect(a).toEqual(b); expect(new Set(a.map(t => t.id)).size).toBe(a.length); });
+  it('reparto equilibrado entre celdas', () => { const f = mk(), n = S.keys().map(k => f.cell(k, {}, none, 0).length); expect(Math.max(...n)).toBeLessThanOrEqual(8); expect(n.filter(v => v > 0).length / n.length).toBeGreaterThan(0.99); });
+  it('un tesoro recogido no vuelve; la oleada nueva usa otros ids', () => { const f = mk(), st: Record<string, CellState> = {}, got = new Map<string, number>(), cl = (i: string) => got.get(i); const k = S.keys().find(k => f.cell(k, {}, none, 0).length > 1)!; const l = f.cell(k, st, cl, 1000); expect(l.length).toBeGreaterThan(0); l.forEach(t => got.set(t.id, 1000)); expect(f.cell(k, st, cl, 2000)).toEqual([]); expect(f.cell(k, st, cl, 1000 + REFILL_MS - 1)).toEqual([]); const n = f.cell(k, st, cl, 1000 + REFILL_MS); expect(n.length).toBeGreaterThan(0); n.forEach(t => expect(got.has(t.id)).toBe(false)); });
 });
 describe('probabilidades', () => {
   const items = Array.from({ length: 3000 }, (_, i) => ({ rarity: (i < 300 ? 0 : i < 1000 ? 1 : i < 1900 ? 2 : i < 2600 ? 3 : i < 2900 ? 4 : i < 2980 ? 5 : 6) as any, f: 1 + (i % 5) }));
-  it('suman exactamente el 100 %', () => { const L = new Lottery(items); expect(L.w.reduce((a, b) => a + b, 0)).toBe(TOTAL); });
-  it('la frecuencia sorteada coincide con la mostrada', () => { const L = new Lottery(items), r = mulberry(5), n = 2_000_000, tier = new Array(7).fill(0); let c0 = 0; for (let i = 0; i < n; i++) { const k = L.pick(r()); tier[items[k]!.rarity]++; if (k === 4) c0++; } RARITY.forEach((t, i) => { const s = Math.sqrt(t.budget * (1 - t.budget) / n); expect(Math.abs(tier[i] / n - t.budget)).toBeLessThan(5 * s + 1e-6); }); expect(n / c0 / L.oneIn(4)).toBeGreaterThan(0.93); expect(n / c0 / L.oneIn(4)).toBeLessThan(1.07); });
+  it('suman exactamente el 100 %', () => { const L = Lottery.of(items); expect(L.w.reduce((a, b) => a + b, 0)).toBe(TOTAL); });
+  it('la frecuencia sorteada coincide con la mostrada', () => { const L = Lottery.of(items), r = mulberry(5), n = 2_000_000, tier = new Array(7).fill(0); let c0 = 0; for (let i = 0; i < n; i++) { const k = L.pick(r()); tier[items[k]!.rarity]++; if (k === 4) c0++; } RARITY.forEach((t, i) => { const s = Math.sqrt(t.budget * (1 - t.budget) / n); expect(Math.abs(tier[i] / n - t.budget)).toBeLessThan(5 * s + 1e-6); }); expect(n / c0 / L.oneIn(4)).toBeGreaterThan(0.93); expect(n / c0 / L.oneIn(4)).toBeLessThan(1.07); });
   it('formato', () => { expect(fmtOneIn(20)).toBe('1 entre 20'); expect(fmtOneIn(1249.6)).toBe('1 entre 1.250'); expect(fmtOneIn(100000)).toBe('1 entre 100.000'); });
 });
 describe('detector', () => {
@@ -41,10 +44,10 @@ describe('detector', () => {
 });
 describe('guardado', () => {
   const mem = (): Backend & { m: Map<string, string> } => { const m = new Map<string, string>(); return { m, read: async k => m.get(k) ?? null, write: async (k, d) => { m.set(k, d); }, flush: (k, d) => { m.set(k, d); } }; };
-  it('persiste entre sesiones', async () => { const b = mem(), s = new SaveStore(b, 'g'); await s.load(); s.data.finds['t1'] = { c: 'x', t: 1 }; await s.commit(); s.data.finds['t2'] = { c: 'x', t: 2 }; s.flush(); await s.commit(); const r = new SaveStore(b, 'g'); await r.load(); expect(tally(r.data).get('x')).toEqual({ n: 2, first: 1 }); });
+  it('persiste entre sesiones', async () => { const b = mem(), s = new SaveStore(b, 'g'); await s.load(); s.data.finds['t1'] = { c: 'x', t: 1 }; await s.commit(); s.data.finds['t2'] = { c: 'x', t: 2 }; s.flush(); await s.commit(); const r = new SaveStore(b, 'g'); await r.load(); expect(tally(r.data).get('x')).toEqual({ n: 2, have: 2, first: 1 }); });
   it('una ranura corrupta no pierde la partida', async () => { const b = mem(), s = new SaveStore(b, 'g'); s.data.finds['t1'] = { c: 'x', t: 1 }; await s.commit(); await s.commit(); b.m.set('g.a', '{"v":3,"fin'); const r = new SaveStore(b, 'g'); await r.load(); expect(Object.keys(r.data.finds)).toEqual(['t1']); });
   it('importar dos veces no duplica', () => { const a = fresh(1), b = fresh(1); a.finds = { t1: { c: 'x', t: 1 } }; b.finds = { t1: { c: 'x', t: 1 }, t2: { c: 'y', t: 2 } }; const m = merge(merge(a, b), b); expect(tally(m).get('x')!.n).toBe(1); expect(tally(m).get('y')!.n).toBe(1); });
-  it('migra versiones antiguas y rechaza basura', () => { const s = migrate({ v: 1, seed: 9, coins: [{ id: 'eur', t: 5 }, { id: 'eur', t: 6 }] }); expect(tally(s).get('eur')!.n).toBe(2); expect(s.v).toBe(3); expect(() => migrate({ hola: 1 })).toThrow(); expect(() => migrate({ v: 99 })).toThrow(); });
+  it('migra versiones antiguas y rechaza basura', () => { const s = migrate({ v: 1, seed: 9, coins: [{ id: 'eur', t: 5 }, { id: 'eur', t: 6 }] }); expect(tally(s).get('eur')!.n).toBe(2); expect(s.v).toBe(4); expect(() => migrate({ hola: 1 })).toThrow(); expect(() => migrate({ v: 99 })).toThrow(); });
   it('no reabre una excavación ya recogida', () => { const f = fresh(1); f.finds['t'] = { c: 'x', t: 1 }; f.dig = { tid: 't', coin: 'x', seed: 1, at: 0 }; expect(migrate(f).dig).toBeNull(); });
-  it('zonas exploradas ida y vuelta', () => { const e = new Explored(VALLADOLID); e.visit({ x: 0, y: 0 }); e.visit({ x: 300, y: 50 }); const g = new Explored(VALLADOLID); g.load(e.save()); expect(g.count).toBe(e.count); g.clear(); expect(g.count).toBe(0); });
+  it('zonas exploradas ida y vuelta', () => { const e = new Explored(); e.visit(toLL({ x: 0, y: 0 })); e.visit(toLL({ x: 300, y: 50 })); const g = new Explored(); g.load(e.save()); expect(g.count).toBe(e.count); g.clear(); expect(g.count).toBe(0); });
 });

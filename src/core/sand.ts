@@ -37,7 +37,7 @@ export class Sand {
   private flip = 0;
   private rng: Rng;
   /** Pasadas de asentamiento por paso: menos = la arena tarda un poco más en quedarse quieta, pero llega al mismo talud. */ passes = 3; private odd = false;
-  coin: CoinBody | null = null;
+  coin: CoinBody | null = null; /** cuánto profundiza cada pasada: con objetos grandes se excava a mano llena */ bite = 1;
   pebbles: Pebble[] = [];
   /** masa (mm³) desprendida por gravedad y por la herramienta en el último paso: alimentan sonido y partículas */
   slideRate = 0; pushRate = 0;
@@ -77,9 +77,20 @@ export class Sand {
     this.eachCoinCell(c, (i, top) => { l.push(i); const h = this.s[i]!; this.b[i] = top; this.s[i] = Math.max(0, h - top); this.h[i] = this.s[i]! + top; }); this.under = Int32Array.from(l); this.mark();
     this.pebbles = this.pebbles.filter(p => Math.hypot(p.x - c.x, p.y - c.y) > p.r + 2);
   }
+  /** Entierra un objeto cualquiera por su relieve visto desde arriba. `top` y `bot`: cara superior e inferior por celda (NaN = ahí no hay objeto). */
+  buryMap(top: Float32Array, bot: Float32Array): void {
+    let hi = -1e9; const all: number[] = [], near = new Int32Array(NX * NY).fill(-1), q: number[] = []; for (let i = 0; i < top.length; i++) { const x = i % NX, y = (i / NX) | 0, t = top[i]!; if (t > .2 && x > 1 && y > 1 && x < NX - 2 && y < NY - 2) { all.push(i); if (t > hi) hi = t; } else { near[i] = i; } }
+    for (const i of all) for (const d of [1, -1, NX, -NX]) if (near[i + d] === i + d) { q.push(i + d); }
+    // Cada celda del objeto recuerda la arena libre más cercana: al quedar a la vista, la malla de arena se hunde hasta ahí y no trepa por los costados
+    for (let k = 0; k < q.length; k++) { const j = q[k]!; for (const d of [1, -1, NX, -NX]) { const n = j + d; if (n >= 0 && n < near.length && near[n] === -1) { near[n] = near[j]!; q.push(n); } } }
+    for (const i of all) { const t = top[i]!, h = this.s[i]!; this.b[i] = t; this.s[i] = Math.max(0, h - t); this.h[i] = this.s[i]! + t; } this.near = near; this.bot = bot; this.solid = true;
+    this.under = Int32Array.from(all.filter(i => top[i]! > hi - 22)); this.pebbles = this.pebbles.filter(p => { const i = Math.min(NX * NY - 1, ((p.y / CELL) | 0) * NX + ((p.x / CELL) | 0)); return near[i] === i; }); this.mark();
+  }
+  private near: Int32Array | null = null; private bot: Float32Array | null = null; private solid = false; get buried() { return this.solid || !!this.coin; }
+  private raise(): void { const { near, bot } = this; if (!near || !bot) return; for (let i = 0; i < near.length; i++) if (near[i] !== i) { this.b[i] = Math.max(0, Math.min(this.b[i]!, bot[i]!)); this.h[i] = this.s[i]! + this.b[i]!; this.churn[i]! += 1; this.wakeCell(i); } this.near = this.bot = this.under = null; this.solid = false; this.mark(); this.version++; }
   /** Retira la moneda: queda un hueco que la arena de alrededor rellena sola. */
   unbury(): void {
-    if (!this.coin) return;
+    if (this.solid) return this.raise(); if (!this.coin) return;
     this.eachCoinCell(this.coin, i => { this.b[i] = 0; this.churn[i]! += 1; this.wakeCell(i); });
     // bajo la moneda había arena compactada: se restituye como suelo firme y deja solo el espesor de la moneda vacío
     this.eachCoinCell(this.coin, (i, top) => { this.b[i] = Math.max(0, top - this.coin!.t); this.h[i] = this.s[i]! + this.b[i]!; });
@@ -97,12 +108,12 @@ export class Sand {
   }
   /** Fracción de la cara de la moneda sin arena encima. */
   exposure(film = 0.35): number {
-    const u = this.under; if (!this.coin || !u || !u.length) return 0; let e = 0; for (let k = 0; k < u.length; k++) if (this.s[u[k]!]! < film) e++; return e / u.length;
+    const u = this.under; if (!this.buried || !u || !u.length) return 0; let e = 0; for (let k = 0; k < u.length; k++) if (this.s[u[k]!]! < film) e++; return e / u.length;
   }
   private under: Int32Array | null = null;
   private mark(x0 = 0, y0 = 0, x1 = NX - 1, y1 = NY - 1) { if (x0 < this.dx0) this.dx0 = Math.max(0, x0); if (y0 < this.dy0) this.dy0 = Math.max(0, y0); if (x1 > this.dx1) this.dx1 = Math.min(NX - 1, x1); if (y1 > this.dy1) this.dy1 = Math.min(NY - 1, y1); }
   /** Rectángulo cambiado desde la última llamada [x0, y0, x1, y1] (incluidos), o null. Permite rehacer solo ese trozo de las texturas. */
-  takeDirty(): [number, number, number, number] | null { const r: [number, number, number, number] = [this.dx0, this.dy0, this.dx1, this.dy1]; this.dx0 = NX; this.dy0 = NY; this.dx1 = this.dy1 = -1; return r[2] < r[0] ? null : r; }
+  takeDirty(): [number, number, number, number] | null { const g = this.near ? 3 : 0, r: [number, number, number, number] = [Math.max(0, this.dx0 - g), Math.max(0, this.dy0 - g), Math.min(NX - 1, this.dx1 + g), Math.min(NY - 1, this.dy1 + g)]; this.dx0 = NX; this.dy0 = NY; this.dx1 = this.dy1 = -1; return r[2] - r[0] < 0 || r[0] >= NX - 1 && r[2] <= g ? null : r; }
   /** ¿Queda arena resbalando o por asentarse? */ get settling() { for (let k = 0; k < this.act.length; k++) if (this.act[k]) return true; return false; }
   height(mx: number, my: number): number {
     const x = Math.min(NX - 1.001, Math.max(0, mx / CELL)), y = Math.min(NY - 1.001, Math.max(0, my / CELL));
@@ -114,8 +125,10 @@ export class Sand {
    * no forme una falda pegada al canto), altura real, tono y desgaste.
    */
   fillTexture(o: Float32Array, r: readonly [number, number, number, number] = [0, 0, NX - 1, NY - 1]): void {
-    const { s, b, h, tone, churn } = this, coin = !!this.coin; for (let y = r[1]; y <= r[3]; y++) for (let i = y * NX + r[0], e = y * NX + r[2], k = i * 4; i <= e; i++, k += 4) { const v = h[i]! - DEPTH; o[k + 1] = v; o[k] = coin && b[i]! > 0 && s[i]! < 0.3 ? b[i]! - 1.6 - DEPTH : v; o[k + 2] = tone[i]!; o[k + 3] = churn[i]!; }
+    const { s, b, h, tone, churn, near } = this, coin = !!this.coin; for (let y = r[1]; y <= r[3]; y++) for (let i = y * NX + r[0], e = y * NX + r[2], k = i * 4; i <= e; i++, k += 4) { const v = h[i]! - DEPTH; o[k + 1] = v; o[k] = b[i]! > 0 && s[i]! < 0.3 ? near ? Math.min(h[near[i]!]!, b[i]! - 1.2) - DEPTH : coin ? b[i]! - 1.6 - DEPTH : v : v; o[k + 2] = tone[i]!; o[k + 3] = churn[i]!; }
   }
+  /** ¿Hay objeto debajo de aquí? */ on(mx: number, my: number, margin = 0): boolean { const n = this.near; if (!n) return false; for (const [a, b] of [[0, 0], [margin, 0], [-margin, 0], [0, margin], [0, -margin]] as const) { const x = Math.round((mx + a) / CELL), y = Math.round((my + b) / CELL); if (x > 0 && y > 0 && x < NX && y < NY && n[y * NX + x] !== y * NX + x) return true; } return false; }
+  /** ¿Y ya está a la vista? */ bare(mx: number, my: number): boolean { const x = Math.min(NX - 1, Math.max(0, Math.round(mx / CELL))), y = Math.min(NY - 1, Math.max(0, Math.round(my / CELL))), i = y * NX + x; return !!this.near && this.near[i] !== i && this.s[i]! < 1.1; }
   mass(): number { let m = 0; const s = this.s; for (let i = 0; i < s.length; i++) m += s[i]!; return m * CELL * CELL; }
 
   private wake(x: number, y: number) {
@@ -154,7 +167,7 @@ export class Sand {
 
   private carve(px: number, py: number, dx: number, dy: number, ds: number, R: number, pressure: number, sp: number): number {
     const { s, b, h, tone, churn, z0, rng } = this; let mx0 = NX, my0 = NY, mx1 = 0, my1 = 0;
-    const dig = 6 * pressure * (1 - 0.3 * sp);
+    const dig = 6 * pressure * (1 - 0.3 * sp) * this.bite;
     // El dedo flota a `dig` mm bajo la superficie que tiene DELANTE; así cada pasada profundiza un poco más.
     const ahead = Math.min(this.height(px + dx * R * 1.35, py + dy * R * 1.35), this.height(px + dx * R * 2.1, py + dy * R * 2.1));
     const target = Math.max(0.8, ahead - dig);
@@ -189,6 +202,8 @@ export class Sand {
         this.grains.push({ x: tx * CELL, y: ty * CELL, vx: vx * v + (rng() - 0.5) * 30, vy: vy * v + (rng() - 0.5) * 30, e: 0.25 + sp });
       }
     }
+    // La yema alisa lo que pisa y asienta lo que acaba de soltar: sin esto la arena queda con textura de estropajo
+    if (mx1 >= mx0) { const ax = Math.max(2, Math.min(x0, mx0)), bx = Math.min(NX - 4, Math.max(x1, mx1 + 1)), ay = Math.max(2, Math.min(y0, my0)), by = Math.min(NY - 4, Math.max(y1, my1 + 1)), r2 = (r * 1.75) ** 2, k = 0.085 * Math.min(1, ds / 2.2); for (let y = ay; y <= by; y++) for (let x = ax, i = y * NX + x; x <= bx; x++, i++) { if ((x - cx) ** 2 + (y - cy) ** 2 > r2) continue; for (let q = 1; q <= NX; q += NX - 1) { const j = i + q, d = (h[i]! - h[j]!) * k; if (d > 0 ? s[i]! > d + 0.5 : s[j]! > 0.5 - d) { s[i] = s[i]! - d; s[j] = s[j]! + d; h[i] = s[i]! + b[i]!; h[j] = s[j]! + b[j]!; } } } }
     this.mark(x0, y0, x1, y1); if (mx1 >= mx0) this.mark(mx0, my0, mx1 + 1, my1 + 1);
     { const bx0 = Math.max(0, (Math.min(x0, mx0) - 2) >> 3), by0 = Math.max(0, (Math.min(y0, my0) - 2) >> 3), bx1 = Math.min(BX - 1, (Math.max(x1, mx1) + 3) >> 3), by1 = Math.min(BY - 1, (Math.max(y1, my1) + 3) >> 3); for (let j = by0; j <= by1; j++) for (let i = bx0; i <= bx1; i++) this.act[j * BX + i] = 1; }
     return total * CELL * CELL;

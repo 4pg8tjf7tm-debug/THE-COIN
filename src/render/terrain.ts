@@ -7,16 +7,11 @@ import type { Coil } from '../core/detector';
 import type { Tier } from '../core/pacer';
 import { bakePass, bakeShared, grainU, tiled } from './bake';
 import { COMMON, SAND_GLSL } from './glsl';
-export class Terrain {
-  readonly ground: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>; readonly sky: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; stale = true; private a: THREE.WebGLRenderTarget | null = null; private b: THREE.WebGLRenderTarget | null = null; private tier: Tier = 1; private u: Record<string, THREE.IUniform>;
-  constructor(private gl: THREE.WebGLRenderer, cb: number, ca: number) {
-    this.u = { uGrain: grainU, uGrainScale: { value: 1 / .075 }, tA: { value: null }, tB: { value: null }, uCoil: { value: new THREE.Vector3(0, 0, 1) }, uYaw: { value: new THREE.Vector2(1, 0) }, uStem: { value: new THREE.Vector3() } };
-    const g = new THREE.PlaneGeometry(400, 400); g.rotateX(-Math.PI / 2);
-    this.ground = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, defines: { DETAIL: 1 }, uniforms: this.u, vertexShader: `out vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-      fragmentShader: `${COMMON}${SAND_GLSL} in vec3 vW; out vec4 o; uniform sampler2D tA, tB, uGrain; uniform float uGrainScale; uniform vec3 uCoil, uStem; uniform vec2 uYaw;
+/** Material de arena en un punto del suelo: relieve, granos, luz y sombra del detector. Lo comparten el modo clásico y el de realidad aumentada. */
+export const surfaceGLSL = (cb: number, ca: number) => /* glsl */`uniform sampler2D tA, tB, uGrain; uniform float uGrainScale; uniform vec3 uCoil, uStem; uniform vec2 uYaw;
         float seg(vec2 p, vec2 a, vec2 b){ vec2 d = b - a; float t = clamp(dot(p - a, d) / max(1e-5, dot(d, d)), 0., 1.); return length(p - a - d * t); }
-        void main(){ vec2 p = vW.xz; vec3 e = cameraPosition - vW; float dist = length(e); vec3 v = e / dist; vec4 A = texture(tA, p / 3.2), B = texture(tB, p / 23.);
-          float gf = 1. - smoothstep(1.2, 5., dist), k = .55 + .9 * B.a; vec2 gr = (A.xy * 2. - 1.) * k + (B.xy * 2. - 1.) * .55; vec4 g = vec4(0., 0., .46, .5);
+        vec3 surface(vec2 p, vec3 v, float dist, out vec4 g, out vec4 A){ A = texture(tA, p / 3.2); vec4 B = texture(tB, p / 23.);
+          float gf = 1. - smoothstep(1.2, 5., dist), k = .55 + .9 * B.a; vec2 gr = (A.xy * 2. - 1.) * k + (B.xy * 2. - 1.) * .55; g = vec4(0., 0., .46, .5);
           #if DETAIL > 0
             if (gf > .01) { vec2 q = p + (A.xy - .5) * .05; vec4 s = texture(uGrain, q * uGrainScale); s.xy = s.xy * 2. - 1.;
               #if DETAIL > 1
@@ -34,7 +29,16 @@ export class Terrain {
           #else
             float spk = 0.;
           #endif
-          vec3 col = sandLight(base, n, g.z, sh, ao, tone, v, g.w, spk) * .80; float fg = dist / 34.; fg *= sqrt(fg); vec3 fog = .65 * mix(vec3(.80,.66,.48), vec3(1., .82, .58), max(0., -v.x * SUN.x - v.z * SUN.z)); o = vec4(outc(mix(fog, col, exp(-fg))), 1.); }` }));
+          return sandLight(base, n, g.z, sh, ao, tone, v, g.w, spk) * .80; }`;
+export class Terrain {
+  readonly ground: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>; readonly sky: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; stale = true; private a: THREE.WebGLRenderTarget | null = null; private b: THREE.WebGLRenderTarget | null = null; private tier: Tier = 1; /** texturas y sombra, compartidas con la arena del modo de realidad aumentada */ readonly u: Record<string, THREE.IUniform>;
+  constructor(private gl: THREE.WebGLRenderer, cb: number, ca: number) {
+    const SURFACE = surfaceGLSL(cb, ca); this.u = { uGrain: grainU, uGrainScale: { value: 1 / .075 }, tA: { value: null }, tB: { value: null }, uCoil: { value: new THREE.Vector3(0, 0, 1) }, uYaw: { value: new THREE.Vector2(1, 0) }, uStem: { value: new THREE.Vector3() } };
+    const g = new THREE.PlaneGeometry(400, 400); g.rotateX(-Math.PI / 2);
+    this.ground = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, defines: { DETAIL: 1 }, uniforms: this.u, vertexShader: `out vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `${COMMON}${SAND_GLSL} in vec3 vW; out vec4 o;
+        ${SURFACE}
+        void main(){ vec3 e = cameraPosition - vW; float dist = length(e); vec3 v = e / dist; vec4 g, A; vec3 col = surface(vW.xz, v, dist, g, A); float fg = dist / 34.; fg *= sqrt(fg); vec3 fog = .65 * mix(vec3(.80,.66,.48), vec3(1., .82, .58), max(0., -v.x * SUN.x - v.z * SUN.z)); o = vec4(outc(mix(fog, col, exp(-fg))), 1.); }` }));
     this.ground.frustumCulled = false; this.ground.renderOrder = 5;
     // El cielo se dibuja el último, solo donde no hay nada delante
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.BackSide, depthWrite: false, uniforms: { tB: this.u.tB! }, vertexShader: `out vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); gl_Position = p.xyww; }`, fragmentShader: `${COMMON} in vec3 vD; out vec4 o; uniform sampler2D tB; void main(){ vec3 d = normalize(vD); float y = max(0., d.y); vec3 c = mix(.62 * vec3(.80,.66,.48), vec3(.19,.36,.39), smoothstep(0., .42, y)); c = mix(c, vec3(.05,.17,.20), smoothstep(.35, 1., y)); float s = max(0., dot(d, SUN)); float s2 = s * s; s2 *= s2; s2 *= s2; c += vec3(1.,.75,.45) * (s2 * .25 + pow(s2, 50.) * 6.); c *= .96 + .08 * textureLod(tB, d.xz / (y + .15) * .12, 2.).a * smoothstep(.02, .2, y); o = vec4(outc(c * 1.05), 1.); }` })); this.sky.frustumCulled = false; this.sky.renderOrder = 9;

@@ -10,5 +10,6 @@ export class Haptics {
   beep(s: number, on = false, wait = 0) { const f = () => this.go(Haptics.pulse(s, on), 30); if (wait < 4) f(); else { const id = setTimeout(() => { this.due.delete(id); f(); }, wait); this.due.add(id); } } private due = new Set<ReturnType<typeof setTimeout>>();
   lock() { this.hush(); this.go([45, 45, 45, 45, 130]); this.last += 320; } private hush() { this.due.forEach(clearTimeout); this.due.clear(); } tap() { this.go(7, 30); }
   /** el dedo roza metal bajo la arena */ metal() { this.go([10, 30, 16]); } ready() { this.go([12, 40, 12]); } lift() { this.go(24); }
+  /** la tapa del cofre: traqueteo de la bisagra, golpe de la cerradura y del tope */ hinge(v: number) { if (v > .06) this.go(Math.round(5 + v * 7), 70); } lid(k: 'lock' | 'shut' | 'open') { this.go(k === 'lock' ? [18, 40, 34] : k === 'shut' ? 46 : [30, 30, 14]); }
   reveal(r: number) { this.go(r >= 5 ? [30, 50, 40, 50, 70, 60, 120] : r >= 3 ? [24, 50, 34, 50, 60] : [20, 50, 30]); } stop() { this.hush(); this.thumb?.stop(); try { if (!native) navigator.vibrate?.(0); } catch { /* nada */ } }
 }

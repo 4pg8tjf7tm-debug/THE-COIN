@@ -3,6 +3,7 @@
  * la masa que mueve el dedo de verdad, no una muestra que se repite.
  */
 import { clamp } from '../core/geo';
+import type { Voice } from '../data/rigs';
 type AC = AudioContext;
 export type UiSound = 'tap' | 'tab' | 'step' | 'open' | 'close' | 'on' | 'off' | 'ok' | 'go' | 'miss' | 'note' | 'back';
 const UI_RANK: Record<UiSound, number> = { note: 0, tap: 1, back: 1, step: 2, tab: 3, close: 4, open: 5, miss: 6, ok: 7, on: 8, off: 8, go: 9 };
@@ -28,12 +29,22 @@ export class GameAudio {
   /** Lo que tarda el sonido en salir por el altavoz (s): la vibración espera lo mismo para ir a la par. */ get latency() { const c = this.ctx as (AC & { outputLatency?: number }) | null; return c ? Math.min(.2, c.outputLatency || c.baseLatency || 0) : 0; }
   /**
    * Pitido programado en un instante exacto. Con más señal sube el tono, gana cuerpo y se acorta el ataque; justo encima cambia
-   * de timbre: dos notas agudas alternas, imposibles de confundir con la aproximación. No varía con la moneda.
+   * de timbre: dos notas agudas alternas, imposibles de confundir con la aproximación. No varía con la moneda;
+   * el detector equipado solo cambia el timbre.
    */
   beep(at: number, s: number, on = false, alt = false) {
-    if (!this.ctx) return; const c = this.ctx, t = Math.max(at, c.currentTime + .001), k = clamp(s, 0, 1), f = on ? (alt ? 1568 : 1175) : 420 + 560 * Math.pow(k, .8), d = on ? .1 : .05 + .045 * k, o = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(), g2 = c.createGain(); o.type = on ? 'square' : 'triangle'; o2.type = 'sine';
-    o.frequency.setValueAtTime(f * (on ? 1 : .985), t); if (!on) o.frequency.linearRampToValueAtTime(f, t + .02); o2.frequency.value = f * 2.01; lp.type = 'lowpass'; lp.frequency.value = on ? 3400 : 1500 + k * 2600; g2.gain.value = on ? .2 : .12 + k * .26; this.env(g, t, .005, on ? .15 : .11 + .2 * k, d); o.connect(lp); o2.connect(g2).connect(lp); lp.connect(g).connect(this.fx); o.start(t); o2.start(t); o.stop(t + d + .1); o2.stop(t + d + .1); o.onended = () => { g.disconnect(); lp.disconnect(); };
+    if (!this.ctx) return; const c = this.ctx, V = this.voice, t = Math.max(at, c.currentTime + .001), k = clamp(s, 0, 1), f = (on ? (alt ? 1568 : 1175) : 420 + 560 * Math.pow(k, .8)) * V.pitch, d = (on ? .1 : .05 + .045 * k) * (.7 + .3 * V.soft), lp = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), part = (m: number, a: number, cents = 0) => { const q = c.createOscillator(), w = c.createGain(); q.frequency.value = f * m; q.detune.value = cents; w.gain.value = a; q.connect(w).connect(lp); q.start(t); q.stop(t + d + .1); };
+    o.type = on ? 'square' : 'triangle'; o.frequency.setValueAtTime(f * (on ? 1 : .985), t); if (!on) o.frequency.linearRampToValueAtTime(f, t + .02); part(2.01, (on ? .2 : .12 + k * .26) * V.h2 / .18); if (V.h3 > .01) part(3.01, V.h3 * (on ? 1 : .6 + k), 4); lp.type = 'lowpass'; lp.frequency.value = on ? 3400 : 1500 + k * 2600; this.env(g, t, .005 * V.soft, on ? .15 : .11 + .2 * k, d); o.connect(lp); lp.connect(g).connect(this.fx); o.start(t); o.stop(t + d + .1); o.onended = () => { g.disconnect(); lp.disconnect(); };
   }
+  /** Timbre del detector equipado. Cambia el color del sonido, no lo que cuenta. */ voice: Voice = { pitch: 1, h2: .18, h3: .06, soft: 1 };
+  /** Muestra del timbre al elegir un detector: cuatro pitidos acercándose y el de encima. */ sample(v: Voice) { if (!this.ctx) return; const old = this.voice, t = this.ctx.currentTime + .03; this.voice = v; [.15, .4, .68, .95].forEach((s, i) => this.beep(t + i * .17, s)); this.beep(t + .7, 1, true); this.beep(t + .82, 1, true, true); this.voice = old; }
+  // ---- cofre
+  private hingeAt = 0; private hingeN = 0;
+  /** Bisagra que chirría: pequeños tirones de metal cuya altura sigue la velocidad de la tapa. */
+  hinge(v: number) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, k = clamp(Math.abs(v) / 2.4, 0, 1); if (k < .03 || t - this.hingeAt < .034 + (1 - k) * .09) return; this.hingeAt = t; this.hingeN = (this.hingeN + 1) % 7; const f = 250 + k * 330 + this.hingeN * 13 + Math.random() * 46, o = c.createOscillator(), b = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * (1.07 + .1 * Math.random()), t + .07); b.type = 'bandpass'; b.frequency.value = f * 3.1; b.Q.value = 7; this.env(g, t, .008, .13 + .1 * k, .085); o.connect(b).connect(g).connect(this.fx); o.start(t); o.stop(t + .14); o.onended = () => g.disconnect(); if (Math.random() < .3) this.tone(120 + k * 40, t, .004, .05, .07, 'triangle', .1); }
+  /** Cerradura que salta, tapa que cae o que llega arriba. */
+  lid(k: 'lock' | 'shut' | 'open') { if (!this.ctx) return; const t = this.ctx.currentTime + .002, thump = (d: number, f: number, pk: number) => { this.tone(f, t + d, .002, pk, .2, 'sine', .2, f * .55); this.wood(t + d, .42, pk * .9); }; if (k === 'lock') { this.click(3100, .06, .02); this.tone(1480, t, .001, .08, .09, 'square', .15); this.tone(2210, t + .05, .001, .09, .3, 'triangle', .35); thump(.055, 150, .2); this.clink(t + .06, 1240, .1); } else if (k === 'shut') { thump(0, 92, .34); this.clink(t + .02, 960, .07); this.swish(t, 1500, 500, .2, .08); } else { thump(0, 120, .2); this.swish(t, 2600, 800, .5, .16); } }
+  /** Las monedas de un cofre asentándose. */ hoard(n: number) { if (!this.ctx) return; const t = this.ctx.currentTime + .05; for (let i = 0; i < Math.min(26, n * 2); i++) this.clink(t + Math.random() ** 1.7 * 1.1, 1700 + Math.random() * 1900, .02 + Math.random() * .035); }
   lock() { if (!this.ctx) return; const t = this.ctx.currentTime; this.tone(784, t, .005, .16, .16, 'triangle', .2); this.tone(1175, t + .09, .005, .17, .3, 'triangle', .3); }
   power(on: boolean) { if (!this.ctx) return; const t = this.ctx.currentTime; this.tone(on ? 330 : 520, t, .01, .09, .16, 'sine', .1, on ? 560 : 300); }
   lost() { if (!this.ctx) return; const t = this.ctx.currentTime; this.tone(300, t, .01, .09, .18, 'sine', .1, 210); this.tone(240, t + .16, .01, .08, .24, 'sine', .1, 170); }

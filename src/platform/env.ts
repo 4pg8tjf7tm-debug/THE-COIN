@@ -17,6 +17,7 @@ export const env = {
   standalone: typeof window !== 'undefined' && (matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true), native: !!native,
   /** Posición simulada: solo existe en el servidor de desarrollo, para las pruebas automáticas. La versión compilada no la lleva. */
   forceTest: import.meta.env.DEV && q.get('modo') === 'prueba', debug: q.has('depurar'),
+  /** Modo de pruebas: otra partida, con ubicación simulada y atajos. Nunca toca la de verdad. */ trial: q.has('ensayo'),
 };
 /** Un teléfono de verdad, en su propia pestaña y con conexión segura: solo así hay GPS y sensores para salir a buscar. */
 export const isPhone = () => env.native || (env.touch && env.secure && !env.framed && 'geolocation' in navigator);

@@ -1,0 +1,1322 @@
+{
+"anillo-isabel": [
+41.65647,
+-4.72049,
+"Palacio de los Vivero",
+"Valladolid"
+],
+"brujula-colon": [
+41.65346,
+-4.71802,
+"Casa Museo Colón",
+"Valladolid"
+],
+"tintero-cervantes": [
+41.64826,
+-4.72706,
+"Museo Casa de Cervantes, Valladolid",
+"Valladolid"
+],
+"reloj-zorrilla": [
+41.65639,
+-4.72364,
+"Casa Museo José Zorrilla",
+"Valladolid"
+],
+"gubia-fernandez": [
+41.65382,
+-4.72641,
+"Iglesia Vera Cruz",
+"Valladolid"
+],
+"timbre-delibes": [
+41.6522,
+-4.73043,
+"Campo Grande",
+"Valladolid"
+],
+"compas-tordesillas": [
+41.49979,
+-5.00106,
+"Casas del Tratado de Tordesillas",
+"Tordesillas"
+],
+"medallon-juana": [
+41.49977,
+-4.99857,
+"Real Monasterio de Santa Clara",
+"Tordesillas"
+],
+"balanza-medina": [
+41.30857,
+-4.91501,
+"Plaza Mayor de la Hispanidad",
+"Medina del Campo"
+],
+"punzon-arfe": [
+41.8831,
+-5.04268,
+"Iglesia de Santa María de Mediavilla",
+"Medina de Rioseco"
+],
+"llave-simancas": [
+41.59138,
+-4.8293,
+"Archivo General de Simancas",
+"Simancas"
+],
+"corona-huelgas": [
+42.33652,
+-3.72013,
+"Monasterio de las Huelgas",
+"Burgos"
+],
+"papamoscas": [
+42.34081,
+-3.70447,
+"Catedral de Burgos",
+"Burgos"
+],
+"broche-kristina": [
+42.05807,
+-3.51876,
+"Colegiata de San Cosme y San Damián",
+"Covarrubias"
+],
+"caliz-silos": [
+41.96223,
+-3.41877,
+"Monasterio de Santo Domingo de Silos",
+"Santo Domingo de Silos"
+],
+"caliz-urraca": [
+42.60144,
+-5.57063,
+"Hotel Real Colegiata San Isidoro",
+"León"
+],
+"casco-legio": [
+42.59942,
+-5.56715,
+"Catedral de León",
+"León"
+],
+"chocolatera-astorga": [
+42.45866,
+-6.04992,
+"Museo del Chocolate",
+"Astorga"
+],
+"batea-medulas": [
+42.4588,
+-6.7647,
+"fijo",
+"Borrenes"
+],
+"espada-ponferrada": [
+42.55439,
+-6.60117,
+"Castillo de los Templarios",
+"Ponferrada"
+],
+"lampara-bierzo": [
+42.76839,
+-6.61898,
+"Pozo Julia",
+"Fabero"
+],
+"tipo-nebrija": [
+40.96133,
+-5.66693,
+"Universidad de Salamanca",
+"Salamanca"
+],
+"boton-charro": [
+40.96461,
+-5.66368,
+"Plaza Mayor",
+"Salamanca"
+],
+"pajarita-unamuno": [
+40.96124,
+-5.6675,
+"Casa-Museo Unamuno",
+"Salamanca"
+],
+"candelero-luis": [
+40.96148,
+-5.66793,
+"Patio de Escuelas Menores",
+"Salamanca"
+],
+"relicario-teresa": [
+40.82631,
+-5.51532,
+"Basílica de Santa Teresa",
+"Alba de Tormes"
+],
+"campanilla-encarnacion": [
+40.66259,
+-4.69917,
+"Museo Monasterio de la Encarnación",
+"Ávila"
+],
+"sonajero-isabel": [
+41.08682,
+-4.99543,
+"Monasterio de Nuestra Señora de Gracia",
+"Madrigal de las Altas Torres"
+],
+"letra-acueducto": [
+40.94985,
+-4.11306,
+"Acueducto De Segovia",
+"Segovia"
+],
+"espada-segovia": [
+40.93558,
+-4.11389,
+"María Luisa de la Iglesia San Miguel",
+"Segovia"
+],
+"cuno-ingenio": [
+40.95428,
+-4.12844,
+"Museo Real Casa de Moneda de Segovia",
+"Segovia"
+],
+"surtidor-granja": [
+40.89615,
+-4.00371,
+"Jardines de la Granja de San Ildefonso",
+"Real Sitio de San Ildefonso"
+],
+"medallon-teodosio": [
+41.21525,
+-4.52532,
+"Castillo de Coca",
+"Coca"
+],
+"fibula-numancia": [
+41.8096,
+-2.4443,
+"fijo",
+"Garray"
+],
+"tambor-almanzor": [
+41.69902,
+-2.81726,
+"Castillo y Pueblo de Calatanazor",
+"Calatañazor"
+],
+"medalla-cacho": [
+41.85456,
+-1.92007,
+"Plaza Mayor",
+"Ágreda"
+],
+"sello-estudio": [
+42.01097,
+-4.53658,
+"Catedral de Palencia",
+"Palencia"
+],
+"guantelete-manrique": [
+42.15284,
+-4.69394,
+"Iglesia de Santa Eulalia",
+"Paredes de Nava"
+],
+"galleta-aguilar": [
+42.79249,
+-4.26036,
+"Plaza de España de Aguilar del Campo",
+"Aguilar de Campoo"
+],
+"freno-olmeda": [
+42.48161,
+-4.73659,
+"La Olmeda - Villa Romana",
+"Pedrosa de la Vega"
+],
+"torques-arrabalde": [
+42.107,
+-5.9,
+"fijo",
+"Arrabalde"
+],
+"lobera": [
+37.38613,
+-5.99177,
+"Catedral de Sevilla",
+"Sevilla"
+],
+"llaves-sevilla": [
+37.38652,
+-5.9933,
+"Puerta del Perdon y Patio de los Naranjos",
+"Sevilla"
+],
+"campana-victoria": [
+37.38242,
+-5.99642,
+"Torre del Oro",
+"Sevilla"
+],
+"cuadrante-vespucio": [
+37.38472,
+-5.99278,
+"Archivo General de Indias",
+"Sevilla"
+],
+"giraldillo": [
+37.3755,
+-5.96739,
+"Giralda I",
+"Sevilla"
+],
+"navaja-figaro": [
+37.38508,
+-5.98969,
+"Barrio de Santa Cruz",
+"Sevilla"
+],
+"medalla-expo": [
+37.39862,
+-6.00722,
+"Isla de La Cartuja",
+"Sevilla"
+],
+"carambolo": [
+37.3935,
+-6.0385,
+"fijo",
+"Camas"
+],
+"casco-italica": [
+37.4442,
+-6.04446,
+"Conjunto Arqueológico de Itálica",
+"Santiponce"
+],
+"cervatillo": [
+37.887,
+-4.866,
+"fijo",
+"Córdoba"
+],
+"bisturi-abulcasis": [
+37.88172,
+-4.77325,
+"Safestay Cordoba Mezquita Catedral",
+"Córdoba"
+],
+"estilo-seneca": [
+37.88066,
+-4.78394,
+"Puerta de Almodóvar",
+"Córdoba"
+],
+"estribo-gran-capitan": [
+37.5922,
+-4.6375,
+"Castillo de Montilla",
+"Montilla"
+],
+"espada-boabdil": [
+37.18335,
+-3.62439,
+"La Alhambra",
+"Granada"
+],
+"aldabon-alhambra": [
+37.18112,
+-3.59269,
+"Mirador de San Nicolas",
+"Granada"
+],
+"llave-granada": [
+37.16618,
+-3.59982,
+"Paseo del Violón",
+"Granada"
+],
+"diapason-falla": [
+37.17353,
+-3.58923,
+"Casa Museo Manuel de Falla Granada",
+"Granada"
+],
+"pluma-lorca": [
+37.22059,
+-3.78471,
+"Museo Casa Natal Federico García Lorca",
+"Fuente Vaqueros"
+],
+"pendientes-baza": [
+37.496,
+-2.745,
+"fijo",
+"Baza"
+],
+"oleo-picasso": [
+36.7233,
+-4.41701,
+"Plaza Merced",
+"Málaga"
+],
+"lucerna-efebo": [
+37.01517,
+-4.55691,
+"Alcazaba de Antequera",
+"Antequera"
+],
+"linterna-nerja": [
+36.76186,
+-3.84508,
+"Cueva de Nerja Restaurante",
+"Nerja"
+],
+"sello-pepa": [
+36.53293,
+-6.29973,
+"Iglesia del Oratorio de San Felipe Neri",
+"Cádiz"
+],
+"pebetero-gadir": [
+36.52802,
+-6.31522,
+"Castillo de San Sebastian",
+"Cádiz"
+],
+"manometro-peral": [
+36.499,
+-6.185,
+"fijo",
+"San Fernando"
+],
+"venencia-jerez": [
+36.68097,
+-6.14012,
+"Alcázar de Jerez",
+"Jerez de la Frontera"
+],
+"casco-jerez": [
+36.6806,
+-6.12714,
+"La Cartuja De Jerez",
+"Jerez de la Frontera"
+],
+"reloj-magallanes": [
+36.78902,
+-6.35211,
+"Botavara Bajo de Guia",
+"Sanlúcar de Barrameda"
+],
+"clavijero-paco": [
+36.13119,
+-5.44715,
+"Plaza Alta",
+"Algeciras"
+],
+"daga-guzman": [
+36.01147,
+-5.60343,
+"Castillo de Guzman el Bueno",
+"Tarifa"
+],
+"catalejo-trafalgar": [
+36.1826,
+-6.0344,
+"fijo",
+"Barbate"
+],
+"casco-huelva": [
+37.25249,
+-6.95952,
+"Muelle del tinto",
+"Huelva"
+],
+"silbato-recre": [
+37.25715,
+-6.95152,
+"Plaza de las Monjas",
+"Huelva"
+],
+"farol-santa-maria": [
+37.21121,
+-6.92777,
+"Muelle de las Carabelas",
+"Palos de la Frontera"
+],
+"nobel-juan-ramon": [
+37.27629,
+-6.83702,
+"Casa Museo Zenobia y Juan Ramon Jimenez",
+"Moguer"
+],
+"exvoto-ibero": [
+38.386,
+-3.529,
+"fijo",
+"Santa Elena"
+],
+"cadena-navas": [
+38.28611,
+-3.58718,
+"Navas de Tolosa",
+"La Carolina"
+],
+"rey-linares": [
+38.09749,
+-3.63653,
+"Paseo Virgen de Linarejos",
+"Linares"
+],
+"lagarto-jaen": [
+37.77187,
+-3.79687,
+"La Magdalena, barrio histórico de Jaén",
+"Jaén"
+],
+"diadema-argar": [
+37.247,
+-1.917,
+"fijo",
+"Antas"
+],
+"espuela-western": [
+37.04142,
+-2.39963,
+"Desierto De Tabernas",
+"Tabernas"
+],
+"geiger-palomares": [
+37.23232,
+-1.79613,
+"AKUA Palomares",
+"Cuevas del Almanzora"
+],
+"espada-millares": [
+36.965,
+-2.522,
+"fijo",
+"Santa Fe de Mondújar"
+],
+"copa-2010": [
+40.4195,
+-3.7225,
+"fijo",
+"Madrid"
+],
+"copa-2026": [
+40.41927,
+-3.69312,
+"Plaza de Cibeles",
+"Madrid"
+],
+"toison": [
+40.41794,
+-3.71426,
+"Palacio Real de Madrid",
+"Madrid"
+],
+"microscopio-cajal": [
+40.4106,
+-3.693,
+"fijo",
+"Madrid"
+],
+"engranaje-sol": [
+40.41701,
+-3.70344,
+"Puerta del Sol",
+"Madrid"
+],
+"navaja-candelas": [
+40.41302,
+-3.71153,
+"Plaza de la Paja",
+"Madrid"
+],
+"baston-valle": [
+40.42226,
+-3.69229,
+"Gran Café Gijón",
+"Madrid"
+],
+"buril-goya": [
+40.42112,
+-3.72094,
+"Museo Del Prado",
+"Madrid"
+],
+"telefono-granvia": [
+40.42038,
+-3.70197,
+"Edificio de la Compañía Telefónica",
+"Madrid"
+],
+"copa-europa-56": [
+40.4205,
+-3.70519,
+"Estadio Santiago Bernabeu",
+"Madrid"
+],
+"pluma-clara": [
+40.41632,
+-3.69666,
+"Congreso de los Diputados",
+"Madrid"
+],
+"sable-daoiz": [
+40.42678,
+-3.70409,
+"Plaza Dos de Mayo",
+"Madrid"
+],
+"farol-metro": [
+40.43229,
+-3.69769,
+"Estación Museo de Chamberí",
+"Madrid"
+],
+"armilar-escorial": [
+40.58778,
+-4.12714,
+"Monasterio San Lorenzo de El Escorial",
+"San Lorenzo de El Escorial"
+],
+"reloj-escorial": [
+40.59022,
+-4.14789,
+"La Lonja del Monasterio",
+"San Lorenzo de El Escorial"
+],
+"rotor-cierva": [
+40.29414,
+-3.72383,
+"Base Aérea de Getafe",
+"Getafe"
+],
+"pila-aranjuez": [
+40.03611,
+-3.60806,
+"Palacio Real de Aranjuez",
+"Aranjuez"
+],
+"corona-recesvinto": [
+39.81,
+-4.15,
+"fijo",
+"Guadamur"
+],
+"espada-toledo": [
+39.86253,
+-4.02515,
+"Puerta de Bisagra",
+"Toledo"
+],
+"azafea": [
+39.86032,
+-4.01761,
+"Puente de Alcántara (Toledo)",
+"Toledo"
+],
+"damasquinado": [
+39.8595,
+-4.02152,
+"Zocodover Plaza En Toledo, Spain",
+"Toledo"
+],
+"candil-traductores": [
+39.85939,
+-4.02132,
+"Lumina Catedral de Toledo",
+"Toledo"
+],
+"espuelas-cid-consuegra": [
+39.4563,
+-3.60782,
+"Molinos de Viento de Consuegra",
+"Consuegra"
+],
+"yelmo-mambrino": [
+39.40959,
+-3.12142,
+"Molinos de Viento de Campo de Criptana",
+"Campo de Criptana"
+],
+"frasco-almaden": [
+38.77539,
+-4.843,
+"Parque Minero de Almadén",
+"Almadén"
+],
+"cruz-calatrava": [
+38.7338,
+-3.84324,
+"Sacro Convento Y Castillo de Calatrava la Nueva",
+"Aldea del Rey"
+],
+"navaja-albacete": [
+38.9932,
+-1.85586,
+"Pasaje de Lodares",
+"Albacete"
+],
+"sable-almansa": [
+38.874,
+-1.10532,
+"cartonajes del castillo almansa",
+"Almansa"
+],
+"plomada-vandelvira": [
+38.66657,
+-2.49156,
+"Plaza Mayor de Alcaraz",
+"Alcaraz"
+],
+"espejo-segobriga": [
+39.9095,
+-2.79551,
+"Parque Arqueológico de Segóbriga",
+"Saelices"
+],
+"llave-cuenca": [
+40.07779,
+-2.12857,
+"Casas Colgadas",
+"Cuenca"
+],
+"venera-ucles": [
+39.98005,
+-2.8632,
+"Monasterio de Uclés",
+"Uclés"
+],
+"espuela-doncel": [
+41.0681,
+-2.64113,
+"Catedral de Sigüenza",
+"Sigüenza"
+],
+"joya-eboli": [
+40.41795,
+-2.92287,
+"Palacio Ducal de Pastrana",
+"Pastrana"
+],
+"altimetro-guadalajara": [
+40.643,
+-3.162,
+"fijo",
+"Guadalajara"
+],
+"casco-merida": [
+38.91521,
+-6.33851,
+"Teatro Romano de Mérida",
+"Mérida"
+],
+"espada-cortes": [
+38.96692,
+-5.95641,
+"Castillo de Medellín",
+"Medellín"
+],
+"bocado-cancho": [
+38.701,
+-5.686,
+"fijo",
+"Zalamea de la Serena"
+],
+"gola-balboa": [
+38.31902,
+-6.77066,
+"Castillo de Jerez de los Caballeros",
+"Jerez de los Caballeros"
+],
+"morrion-pizarro": [
+39.45486,
+-5.88833,
+"Encierros plaza mayor Trujillo",
+"Trujillo"
+],
+"reloj-yuste": [
+40.10648,
+-5.72431,
+"Monasterio De Yuste Cuacos De Yuste",
+"Cuacos de Yuste"
+],
+"arqueta-guadalupe": [
+39.45109,
+-5.32812,
+"Hospedería Del Real Monasterio De Santa María De Guadalupe",
+"Guadalupe"
+],
+"botafumeiro": [
+42.88058,
+-8.54464,
+"Catedral de Santiago de Compostela",
+"Santiago de Compostela"
+],
+"alabarda-pita": [
+43.37098,
+-8.3959,
+"Praza de María Pita",
+"A Coruña"
+],
+"lente-hercules": [
+43.386,
+-8.40648,
+"Torre de Hércules",
+"A Coruña"
+],
+"sextante-ferrol": [
+43.47755,
+-8.24204,
+"Arsenal de Ferrol",
+"Ferrol"
+],
+"casco-leiro": [
+42.66,
+-8.8,
+"fijo",
+"Rianxo"
+],
+"torques-burela": [
+43.65849,
+-7.35552,
+"Porto de Burela",
+"Burela"
+],
+"clavo-lugo": [
+43.00887,
+-7.55926,
+"Muralla Romana de Lugo",
+"Lugo"
+],
+"gafas-cunqueiro": [
+43.4281,
+-7.36278,
+"Catedral de Mondoñedo",
+"Mondoñedo"
+],
+"caldas": [
+42.60262,
+-8.64261,
+"Relais Termal - Balneario Acuña",
+"Caldas de Reis"
+],
+"campana-pinta": [
+42.12152,
+-8.84912,
+"Praia da Ribeira",
+"Baiona"
+],
+"cruz-victoria": [
+43.36287,
+-5.84483,
+"Viviendas Oviedo Catedral",
+"Oviedo"
+],
+"cruz-angeles": [
+43.36234,
+-5.84432,
+"Plaza de Alfonso II el Casto",
+"Oviedo"
+],
+"espada-pelayo": [
+43.30761,
+-5.05183,
+"Santuario de Covadonga",
+"Cangas de Onís"
+],
+"diadema-mones": [
+43.348,
+-5.362,
+"fijo",
+"Piloña"
+],
+"medalla-jovellanos": [
+43.54589,
+-5.66255,
+"Museo Casa Natal de Jovellanos",
+"Gijón"
+],
+"nobel-ochoa": [
+43.5451,
+-6.53313,
+"Puerto De Luarca Asturias.",
+"Valdés"
+],
+"pica-mieres": [
+43.25253,
+-5.77213,
+"Plaza de Requejo",
+"Mieres"
+],
+"farol-altamira": [
+43.37769,
+-4.12297,
+"Museo de Altamira",
+"Santillana del Mar"
+],
+"hierro-seve": [
+43.44082,
+-3.76868,
+"Posada de Pedreña",
+"Marina de Cudeyo"
+],
+"reloj-machichaco": [
+43.4617,
+-3.80406,
+"Paseo de Pereda y",
+"Santander"
+],
+"tirador-capricho": [
+43.38369,
+-4.2925,
+"El Capricho de Gaudí",
+"Comillas"
+],
+"silbato-athletic": [
+43.25785,
+-2.92895,
+"San Mames",
+"Bilbao"
+],
+"remache-puente": [
+43.3236,
+-3.01628,
+"Puente Bizkaia",
+"Portugalete"
+],
+"reloj-gernika": [
+43.30811,
+-2.68503,
+"Fundación Museo de la Paz de Gernika",
+"Gernika-Lumo"
+],
+"tijeras-balenciaga": [
+43.30202,
+-2.20504,
+"Cristóbal Balenciaga Museoa",
+"Getaria"
+],
+"concha-oro": [
+43.32319,
+-1.98536,
+"Playa La Concha",
+"Donostia / San Sebastián"
+],
+"plato-eibar": [
+43.18376,
+-2.47316,
+"Untzaga Plaza",
+"Eibar"
+],
+"baston-jourdan": [
+42.84634,
+-2.67356,
+"Plaza de la Virgen Blanca / Andre Maria Zuriaren Plaza",
+"Vitoria-Gasteiz"
+],
+"petaca-hemingway": [
+42.81581,
+-1.64,
+"Plaza de Toros Monumental de Pamplona",
+"Pamplona"
+],
+"corona-olite": [
+42.48179,
+-1.64979,
+"Castillo-Palacio Real de Olite",
+"Olite"
+],
+"olifante-roldan": [
+43.00912,
+-1.31989,
+"Colegiata de Roncesvalles",
+"Orreaga/Roncesvalles"
+],
+"caldero-zugarramurdi": [
+43.26865,
+-1.54747,
+"Cueva de las brujas",
+"Zugarramurdi"
+],
+"medalla-estella": [
+42.66937,
+-2.02948,
+"Palacio de los Reyes de Navarra",
+"Estella-Lizarra"
+],
+"catavinos-haro": [
+42.58501,
+-2.84647,
+"Barrio De La Estación",
+"Haro"
+],
+"broche-glosas": [
+42.32607,
+-2.86616,
+"Monasterio de Suso",
+"San Millán de la Cogolla"
+],
+"gallo-calzada": [
+42.44157,
+-2.95412,
+"Catedral de Santo Domingo de la Calzada",
+"Santo Domingo de la Calzada"
+],
+"condecoracion-espartero": [
+42.4647,
+-2.4458,
+"Monumento al General Espartero",
+"Logroño"
+],
+"cuchara-calahorra": [
+42.30158,
+-1.9614,
+"Plaza del Raso",
+"Calahorra"
+],
+"botafuego-agustina": [
+41.65031,
+-0.88855,
+"Puerta del Carmen",
+"Zaragoza"
+],
+"botorrita": [
+41.51,
+-1.033,
+"fijo",
+"Botorrita"
+],
+"lanceta-servet": [
+41.71506,
+-0.00864,
+"Casa Natal de Miguel Servet",
+"Villanueva de Sigena"
+],
+"campana-huesca": [
+42.14217,
+-0.40881,
+"Museo de Huesca",
+"Huesca"
+],
+"sello-caspe": [
+41.23611,
+-0.03756,
+"Colegiata Parroquia Santa María la Mayor del Pilar",
+"Caspe"
+],
+"megafono-bunuel": [
+40.93926,
+-0.22846,
+"Centro Buñuel Calanda",
+"Calanda"
+],
+"llave-albarracin": [
+40.4082,
+-1.44344,
+"Murallas de Albarracín",
+"Albarracín"
+],
+"grial-pena": [
+42.508,
+-0.6665,
+"Monasterio de San Juan de la Peña",
+"Santa Cruz de la Serós"
+],
+"antorcha-92": [
+41.36479,
+2.15566,
+"Estadi Olímpic Lluís Companys",
+"Barcelona"
+],
+"flecha-rebollo": [
+41.36326,
+2.15183,
+"Anella Olímpica",
+"Barcelona"
+],
+"portilla-ictineo": [
+41.38102,
+2.1815,
+"Moll de la Fusta",
+"Barcelona"
+],
+"tirador-gaudi": [
+41.39521,
+2.16191,
+"La Pedrera-Casa Milà",
+"Barcelona"
+],
+"raspall-sagrada": [
+41.38162,
+2.17862,
+"Barcelona La Sagrada Familia",
+"Barcelona"
+],
+"lanzadera": [
+41.38543,
+2.16526,
+"Camper el Raval Barcelona",
+"Barcelona"
+],
+"mono-badalona": [
+41.44717,
+2.25097,
+"Fàbrica de l'anís del Mono",
+"Badalona"
+],
+"daga-loyola": [
+41.59279,
+1.83639,
+"Monestir de Montserrat",
+"Monistrol de Montserrat"
+],
+"pez-sitges": [
+41.23496,
+1.81257,
+"Museu del Cau Ferrat",
+"Sitges"
+],
+"sable-prim": [
+41.15614,
+1.1069,
+"Plaça de Prim",
+"Reus"
+],
+"lanza-jordi": [
+41.37515,
+1.16095,
+"Portal de Sant Jordi",
+"Montblanc"
+],
+"strigilo-empuries": [
+42.12624,
+3.12151,
+"Ruines d' Empúries",
+"L'Escala"
+],
+"falcata-ullastret": [
+42.006,
+3.079,
+"fijo",
+"Ullastret"
+],
+"candado-ripoll": [
+42.1992,
+2.18868,
+"La Farga Palau",
+"Ripoll"
+],
+"metronomo-granados": [
+41.61985,
+0.62831,
+"Auditori Enric Granados",
+"Lleida"
+],
+"cruz-boi": [
+42.51744,
+0.84871,
+"Sant Climent de Taüll",
+"La Vall de Boí"
+],
+"santo-caliz": [
+39.46667,
+-0.375,
+"Catedral De Valencia",
+"Valencia"
+],
+"cimera-dragon": [
+39.47863,
+-0.37594,
+"Torres De Serranos Apartments",
+"Valencia"
+],
+"caja-sorolla": [
+39.46436,
+-0.32302,
+"Playa de la Malvarrosa",
+"Valencia"
+],
+"gancho-aguas": [
+39.47633,
+-0.37528,
+"Plaza De La Virgen Valencia",
+"Valencia"
+],
+"falarica-sagunto": [
+39.67823,
+-0.27797,
+"Castillo de Sagunto",
+"Sagunto"
+],
+"guerrer-moixent": [
+38.813,
+-0.801,
+"fijo",
+"Moixent"
+],
+"trompa-bunol": [
+39.41927,
+-0.79078,
+"El Castillo de Buñol",
+"Buñol"
+],
+"cuenco-villena": [
+38.63195,
+-0.86083,
+"Castillo de la Atalaya",
+"Villena"
+],
+"rodete-elche": [
+38.247,
+-0.699,
+"fijo",
+"Elche/Elx"
+],
+"farol-stanbrook": [
+38.33726,
+-0.49064,
+"Puerto De Alicante",
+"Alacant / Alicante"
+],
+"tartana-paya": [
+38.62762,
+-0.57482,
+"Fundacion Museo Valenciano del Juguete",
+"Ibi"
+],
+"cencerro-miguel": [
+38.08916,
+-0.94221,
+"Casa Museo de Miguel Hernandez",
+"Orihuela"
+],
+"octante-jorge": [
+38.38701,
+-0.76553,
+"Casa Museo Modernista",
+"Novelda"
+],
+"tiara-luna": [
+40.36428,
+0.40269,
+"Castillo Peñiscola",
+"Peñíscola"
+],
+"cruz-caravaca": [
+38.10776,
+-1.85851,
+"Basilica Shrine of Vera Cruz",
+"Caravaca de la Cruz"
+],
+"lingote-cartagena": [
+37.59915,
+-0.98537,
+"Museo del Teatro Romano de Cartagena",
+"Cartagena"
+],
+"helice-peral": [
+37.60563,
+-0.9924,
+"Museo Naval de Cartagena",
+"Cartagena"
+],
+"gubia-salzillo": [
+37.98678,
+-1.13827,
+"Museo Salzillo",
+"Murcia"
+],
+"toro-costitx": [
+39.662,
+2.956,
+"fijo",
+"Costitx"
+],
+"glande-honda": [
+39.57025,
+2.64133,
+"Es Baluard Museu dArt Contemporani de Palma",
+"Palma"
+],
+"compas-cresques": [
+39.57033,
+2.65143,
+"Carrer Argenteria Palma",
+"Palma"
+],
+"llave-chopin": [
+39.70986,
+2.62187,
+"Real Cartuja de Valldemossa",
+"Valldemossa"
+],
+"mortero-orfila": [
+39.88745,
+4.25991,
+"Plaça de s'Esplanada",
+"Maó"
+],
+"imhotep-menorca": [
+39.9026,
+4.11393,
+"Torre d'en Galmés",
+"Alaior"
+],
+"barometro-humboldt": [
+28.41514,
+-16.53483,
+"Mirador de Humboldt La Orotava.",
+"La Orotava"
+],
+"sable-nelson": [
+28.46696,
+-16.2468,
+"Castillo de San Cristobal",
+"Santa Cruz de Tenerife"
+],
+"juguete-manrique": [
+29.00186,
+-13.54713,
+"Fundación César Manrique",
+"Teguise"
+],
+"llave-galdos": [
+28.10396,
+-15.4158,
+"Biblioteca de la Casa-Museo Pérez Galdós",
+"Las Palmas de Gran Canaria"
+],
+"idolo-tara": [
+28.14339,
+-15.65563,
+"Parque Arq. Cueva Pintada de Galdar",
+"Gáldar"
+],
+"planisferio-idrisi": [
+35.88861,
+-5.31889,
+"Murallas Reales de Ceuta",
+"Ceuta"
+],
+"canon-caminante": [
+35.294,
+-2.934,
+"Melilla la Vieja",
+"Melilla"
+],
+"farola-melilla": [
+35.29412,
+-2.94052,
+"Melilla Plaza España",
+"Melilla"
+]
+}

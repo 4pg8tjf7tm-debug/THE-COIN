@@ -1,17 +1,25 @@
-/** Proyección local ENU (metros) centrada en la Plaza Mayor. Misma fórmula que tools/build_map.py. */
+/** Proyección local ENU (metros) alrededor de un punto. Vale para cualquier lugar: el origen se mueve con el jugador o con el mapa. */
 export interface LatLon { lat: number; lon: number; }
 export interface XY { x: number; y: number; }
-export const ORIGIN: LatLon = { lat: 41.6523, lon: -4.7245 };
-const R = Math.PI / 180, L = ORIGIN.lat * R;
-export const M_LAT = 111132.92 - 559.82 * Math.cos(2 * L) + 1.175 * Math.cos(4 * L);
-export const M_LON = 111412.84 * Math.cos(L) - 93.5 * Math.cos(3 * L);
-export const toXY = (p: LatLon): XY => ({ x: (p.lon - ORIGIN.lon) * M_LON, y: (p.lat - ORIGIN.lat) * M_LAT });
-export const toLL = (p: XY): LatLon => ({ lat: ORIGIN.lat + p.y / M_LAT, lon: ORIGIN.lon + p.x / M_LON });
+const R = Math.PI / 180;
+export const metersLat = (lat: number) => 111132.92 - 559.82 * Math.cos(2 * lat * R) + 1.175 * Math.cos(4 * lat * R);
+export const metersLon = (lat: number) => 111412.84 * Math.cos(lat * R) - 93.5 * Math.cos(3 * lat * R);
+export class Frame {
+  lat = 0; lon = 0; mLat = 1; mLon = 1; version = 0;
+  constructor(o: LatLon) { this.set(o); }
+  set(o: LatLon) { this.lat = o.lat; this.lon = o.lon; this.mLat = metersLat(o.lat); this.mLon = metersLon(o.lat); this.version++; }
+  xy(p: LatLon): XY { return { x: (p.lon - this.lon) * this.mLon, y: (p.lat - this.lat) * this.mLat }; }
+  ll(p: XY): LatLon { return { lat: this.lat + p.y / this.mLat, lon: this.lon + p.x / this.mLon }; }
+}
+/** Plaza Mayor de Valladolid: donde empieza el mapa si aún no se sabe dónde está el jugador. */
+export const HOME: LatLon = { lat: 41.6523, lon: -4.7245 };
+/** Marco del jugador: todo lo que se mide a pie (GPS, tesoros cercanos, detector) va en metros respecto a él. */
+export const HERE = new Frame(HOME);
+export const toXY = (p: LatLon): XY => HERE.xy(p);
+export const toLL = (p: XY): LatLon => HERE.ll(p);
 export const dist = (a: XY, b: XY) => Math.hypot(a.x - b.x, a.y - b.y);
-/** Área jugable. Para ampliar: añadir otra región con su paquete de mapa y de puntos seguros. */
-export interface Region { id: string; name: string; map: string; labels: string; safe: string; streets: string; bounds: [number, number, number, number]; start: XY; }
-export const VALLADOLID: Region = { id: 'valladolid', name: 'Valladolid', map: 'data/valladolid.bin', labels: 'data/labels.json', safe: 'data/safe', streets: 'data/streets', bounds: [-8500, -8500, 4500, 6000], start: { x: -60, y: -560 } };
-export const inside = (r: Region, p: XY) => p.x >= r.bounds[0] && p.y >= r.bounds[1] && p.x <= r.bounds[2] && p.y <= r.bounds[3];
+/** Metros entre dos puntos geográficos (distancias de juego: hasta decenas de kilómetros). */
+export const distLL = (a: LatLon, b: LatLon) => { const m = (a.lat + b.lat) / 2; return Math.hypot((a.lon - b.lon) * metersLon(m), (a.lat - b.lat) * metersLat(m)); };
 export const wrapPi = (a: number) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 export const clamp = (v: number, a: number, b: number) => v < a ? a : v > b ? b : v;
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

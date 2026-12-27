@@ -9,16 +9,19 @@ export const RARITY = [
 ] as const;
 export const TOTAL = 1_000_000_000;
 export interface Weighted { rarity: Rarity; /** frecuencia relativa dentro de su rareza (1 = normal) */ f?: number; }
+/** Lo que se multiplica el peso de una moneda cuando el jugador está en su zona de origen. */ export const HOME_BONUS = 3;
 export class Lottery {
   readonly w: Uint32Array; private readonly cum: Float64Array;
-  constructor(items: readonly Weighted[]) {
-    const sums = new Array(7).fill(0); for (const c of items) sums[c.rarity] += c.f ?? 1;
-    let used = 0; RARITY.forEach((r, i) => { if (sums[i]) used += r.budget; });
-    this.w = new Uint32Array(items.length); let tot = 0;
-    items.forEach((c, i) => { const v = Math.max(1, Math.floor(TOTAL * RARITY[c.rarity]!.budget / used * (c.f ?? 1) / sums[c.rarity])); this.w[i] = v; tot += v; });
-    let k = this.w.indexOf(Math.max(...this.w)); if (k < 0) k = 0; if (items.length) this.w[k]! += TOTAL - tot;   // el resto de redondeo va a la más común
-    this.cum = new Float64Array(items.length); let a = 0; for (let i = 0; i < items.length; i++) { a += this.w[i]!; this.cum[i] = a; }
+  /** De pesos cualesquiera a enteros que suman exactamente TOTAL. */
+  constructor(readonly raw: Float64Array) {
+    let sum = 0; for (const v of raw) sum += v; this.w = new Uint32Array(raw.length); let tot = 0, top = 0; for (let i = 0; i < raw.length; i++) { const v = Math.max(1, Math.floor(TOTAL * raw[i]! / sum)); this.w[i] = v; tot += v; if (raw[i]! > raw[top]!) top = i; }
+    if (raw.length) this.w[top]! += TOTAL - tot;   // el resto de redondeo va a la más común
+    this.cum = new Float64Array(raw.length); let a = 0; for (let i = 0; i < raw.length; i++) { a += this.w[i]!; this.cum[i] = a; }
   }
+  /** Reparto de partida: cada rareza tiene su parte fija y dentro de ella mandan las frecuencias. */
+  static of(items: readonly Weighted[]): Lottery { const sums = new Array(7).fill(0); for (const c of items) sums[c.rarity] += c.f ?? 1; return new Lottery(Float64Array.from(items, c => RARITY[c.rarity]!.budget * (c.f ?? 1) / sums[c.rarity])); }
+  /** El mismo sorteo con algunas monedas en casa: su peso se multiplica y después se vuelve a repartir el 100 % entre todas. */
+  boost(on: ArrayLike<number | boolean>, k = HOME_BONUS): Lottery { return new Lottery(this.raw.map((v, i) => on[i] ? v * k : v)); }
   pick(u: number): number { const t = Math.min(TOTAL - 1, Math.floor(u * TOTAL)); let lo = 0, hi = this.cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (this.cum[m]! > t) hi = m; else lo = m + 1; } return lo; }
   p(i: number) { return this.w[i]! / TOTAL; }
   oneIn(i: number) { return TOTAL / this.w[i]!; }

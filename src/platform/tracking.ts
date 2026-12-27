@@ -3,8 +3,9 @@
  * declaran con honestidad qué son: `metric` solo es verdadero si el sistema mide de verdad (ARCore / WebXR).
  */
 import { Matrix4, Quaternion, Vector3 } from 'three';
+import { LAGS, LensCal } from '../ar/ground';
 import { PlanarVO, type FlowState } from '../core/flow';
-import type { Engine } from '../render/engine';
+import { CameraFeed } from './camera';
 import { native } from './env';
 import { yawOf, type Orientation } from './orientation';
 import type { VoIn, VoOut } from './voWorker';
@@ -12,7 +13,7 @@ import VoWorker from './voWorker?worker';
 const UP = new Vector3(0, 1, 0);
 export type TrackState = 'starting' | 'ok' | 'lost';
 export interface Tracker {
-  readonly kind: 'arcore' | 'webxr' | 'camara' | 'giro' | 'prueba'; readonly label: string; readonly metric: boolean; /** hasta dónde puede colocarse un objetivo (m) */ readonly reach: number;
+  readonly kind: 'arcore' | 'webxr' | 'camara' | 'giro' | 'dedo' | 'prueba'; readonly label: string; readonly metric: boolean; /** hasta dónde puede colocarse un objetivo (m) */ readonly reach: number;
   state: TrackState; reason: string; x: number; y: number; z: number; readonly q: Quaternion; start(): Promise<void>; stop(): void; update(dt: number): void; onEnd?: () => void; /** a oscuras: la cámara no sirve y se sigue con la orientación y el GPS hasta que vuelva la luz */ blind?: boolean;
 }
 const base = () => ({ state: 'starting' as TrackState, reason: '', x: 0, y: 1.25, z: 0, q: new Quaternion() });
@@ -31,22 +32,22 @@ export class GyroTracker implements Tracker {
  * El análisis corre en un hilo aparte, con un solo fotograma en vuelo: si el móvil va justo se analizan menos, nunca se acumulan.
  */
 export class CameraTracker implements Tracker {
-  readonly kind = 'camara'; readonly label = 'Cámara (aproximado)'; readonly metric = false; blind = false; get reach() { return this.blind ? TURN : 2; } private darkT = 0; private litT = 0; state; reason; x; y; z; q; vo: PlanarVO | null = null; private pos = { x: 0, y: 1.25, z: 0 }; private v = document.createElement('video'); private st: MediaStream | null = null; private hist: { t: number; q: Quaternion }[] = []; private hi = 0; private last = -1; private m = new Matrix4(); private okT = 0; private lostT = 0; private lastFrame = 0; private lastRun = 0; private wk: Worker | null = null; private fly = 0; private cv: HTMLCanvasElement | null = null; private g: CanvasRenderingContext2D | null = null; /** ms de análisis por imagen */ ms = 0; frames = 0; /** imágenes analizadas por segundo, según el nivel gráfico */ rate = 30;
-  constructor(private o: Orientation) { ({ state: this.state, reason: this.reason, x: this.x, y: this.y, z: this.z, q: this.q } = base()); this.v.playsInline = true; this.v.muted = true; this.reason = REASON.start!; }
-  static available() { return !!navigator.mediaDevices?.getUserMedia; }
+  readonly kind = 'camara'; readonly label = 'Cámara (aproximado)'; readonly metric = false; blind = false; get reach() { return this.blind ? TURN : 2; } private darkT = 0; private litT = 0; state; reason; x; y; z; q; vo: PlanarVO | null = null; private pos = { x: 0, y: 1.25, z: 0, vx: 0, vy: 0, vz: 0, t: 0 }; private hist: { t: number; q: Quaternion }[] = []; private hi = 0; private last = -1; private m = new Matrix4(); private okT = 0; private lostT = 0; private lastRun = 0; private wk: Worker | null = null; private fly = 0; private flyT = 0; private cv: HTMLCanvasElement | null = null; private g: CanvasRenderingContext2D | null = null; /** ms de análisis por imagen */ ms = 0; frames = 0; /** imágenes analizadas por segundo, según el nivel gráfico */ rate = 30; /** muestras del calibrado del objetivo */ cal = 0;
+  /** La postura es la del fotograma que se está viendo, no la de ahora: en realidad aumentada la arena y la imagen van a la par. */ synced = false; private shown = -1; private gone = 0; private live = new Quaternion(); onLens?: () => void;
+  constructor(private o: Orientation, readonly feed = new CameraFeed()) { ({ state: this.state, reason: this.reason, x: this.x, y: this.y, z: this.z, q: this.q } = base()); this.reason = REASON.start!; }
+  static available() { return CameraFeed.available(); }
   get threaded() { return !!this.wk; }
-  async start() {
-    this.o.start(); this.st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30, max: 30 } } }); this.v.srcObject = this.st; this.st.getVideoTracks()[0]?.addEventListener('ended', () => { this.state = 'lost'; this.reason = REASON.camera!; this.onEnd?.(); }); await this.v.play(); this.lastFrame = performance.now(); this.hire();
-  }
+  async start() { this.o.start(); this.feed.onEnd = () => { this.state = 'lost'; this.reason = REASON.camera!; this.onEnd?.(); }; await this.feed.start(); this.hire(); }
   private hire() {
     if (typeof OffscreenCanvas === 'undefined' || typeof createImageBitmap === 'undefined') return;
     try { const w = new VoWorker(); w.onmessage = (e: MessageEvent<VoOut>) => { this.fly = 0; if (e.data.err) { this.fire(); return; } this.accept(e.data.s, e.data, e.data.ms, e.data.luma); }; w.onerror = () => this.fire(); this.wk = w; } catch { this.wk = null; }
   }
   private fire() { this.wk?.terminate(); this.wk = null; this.fly = 0; }
   onEnd?: () => void;
-  /** Al salir del modo detector la cámara se apaga de verdad. */ stop() { this.st?.getTracks().forEach(t => t.stop()); this.st = null; this.v.srcObject = null; this.vo?.reset(); this.fire(); this.state = 'starting'; this.blind = false; this.darkT = this.litT = 0; }
-  private accept(s: FlowState, p: { x: number; y: number; z: number }, ms: number, luma: number) {
-    if (!this.st) return; const now = performance.now(), dt = Math.min(.2, (now - this.lastRun) / 1000); this.lastRun = now; this.frames++; this.ms += (ms - this.ms) * .1; this.pos.x = p.x; this.pos.y = p.y; this.pos.z = p.z;
+  /** Al salir del modo detector la cámara se apaga de verdad. */ stop() { this.feed.stop(); this.vo?.reset(); this.fire(); this.state = 'starting'; this.blind = false; this.darkT = this.litT = 0; }
+  private accept(s: FlowState, p: { x: number; y: number; z: number; vx: number; vy: number; vz: number; k: number; lag: number; cal: number }, ms: number, luma: number) {
+    if (!this.feed.live) return; const now = performance.now(), dt = Math.min(.2, (now - this.lastRun) / 1000), P = this.pos; this.lastRun = now; this.frames++; this.ms += (ms - this.ms) * .1; P.x = p.x; P.y = p.y; P.z = p.z; const v = s === 'ok' ? 1 : 0; P.vx = p.vx * v; P.vy = p.vy * v; P.vz = p.vz * v; P.t = this.flyT;
+    if (p.cal > 60 && !this.o.tiltOnly) { const L = this.feed.lens, moved = Math.abs(L.k - p.k) > .004 || Math.abs(L.lag - p.lag) > 3; L.k = p.k; L.lag = p.lag; if (moved && p.cal > 200 && p.cal - this.cal > 200) { this.cal = p.cal; this.onLens?.(); } }
     if (this.light(s, luma, dt)) return;
     if (s === 'ok') { this.okT += dt; this.lostT = 0; if (this.state !== 'ok' && this.okT > .25) { this.state = 'ok'; this.reason = ''; } } else if (s === 'up') { this.okT = 0; this.reason = ''; } else { this.lostT += dt; this.okT = 0; if (this.lostT > .35) { this.state = 'lost'; this.reason = REASON[s]!; } }
   }
@@ -55,37 +56,27 @@ export class CameraTracker implements Tracker {
     if (this.blind) { this.litT = luma > LIT || s === 'ok' ? this.litT + dt : 0; if (this.litT > 1) { this.blind = false; this.darkT = this.lostT = 0; this.okT = 1; this.state = 'ok'; } return this.blind; }
     if (s === 'up') return false; const dim = s === 'dark' || (s !== 'ok' && luma < DIM); this.darkT = dim ? this.darkT + dt : 0; if (this.darkT > (s === 'dark' ? .8 : 1.5)) { this.blind = true; this.litT = this.okT = 0; this.state = 'ok'; this.reason = ''; } return dim;
   }
-  private sent = 0;
+  /** Orientación que tenía el móvil en un instante pasado. */
+  back(at: number, out: Quaternion) { let a: { t: number; q: Quaternion } | null = null, b: { t: number; q: Quaternion } | null = null; for (const e of this.hist) { if (e.t <= at && (!a || e.t > a.t)) a = e; if (e.t > at && (!b || e.t < b.t)) b = e; } if (a && b) return out.slerpQuaternions(a.q, b.q, (at - a.t) / Math.max(1, b.t - a.t)); return out.copy((a ?? b)?.q ?? this.live); }
+  private sent = 0; private tq = new Quaternion();
   update(dt: number) {
-    if (!this.o.has) return; this.o.pose(this.q); const now = performance.now(); if (this.hist.length < 32) this.hist.push({ t: now, q: this.q.clone() }); else { const h = this.hist[this.hi]!; h.t = now; h.q.copy(this.q); } this.hi = (this.hi + 1) % 32; if (!this.st) return;
+    if (!this.o.has) return; const F = this.feed; F.poll(); this.o.pose(this.live); const now = performance.now(); if (this.hist.length < 40) this.hist.push({ t: now, q: this.live.clone() }); else { const h = this.hist[this.hi]!; h.t = now; h.q.copy(this.live); } this.hi = (this.hi + 1) % 40; if (!F.live) { if (!this.synced) this.q.copy(this.live); return; }
     if (this.fly && now - this.fly > 1200) this.fire();   // el hilo no contesta: se sigue en el principal
-    if (this.v.readyState >= 2 && this.v.currentTime !== this.last && !this.fly && now - this.sent > 1000 / (this.blind ? 12 : this.rate) - 6) {
-      this.sent = now; this.last = this.v.currentTime; this.lastFrame = now; const vw = this.v.videoWidth, vh = this.v.videoHeight, port = vh >= vw, W = port ? 120 : 160, H = port ? 160 : 120, k = Math.min(vw / W, vh / H), sx = (vw - W * k) / 2, sy = (vh - H * k) / 2;
-      // la imagen llega con unos 45 ms de retraso: se empareja con la orientación de entonces
-      const at = now - 45; let h = this.hist[0]!, b = Infinity; for (const e of this.hist) { const d = Math.abs(e.t - at); if (d < b) { b = d; h = e; } } const e = this.m.makeRotationFromQuaternion(h.q).elements, R = [e[0], e[1], e[2], e[4], e[5], e[6], e[8], e[9], e[10]] as number[];
-      if (this.wk) { this.fly = now; const wk = this.wk; createImageBitmap(this.v, sx, sy, W * k, H * k, { resizeWidth: W, resizeHeight: H, resizeQuality: 'low' }).then(img => { if (this.wk === wk) wk.postMessage({ img, W, H, R, t: now / 1000 } satisfies VoIn, [img]); else img.close(); }, () => { if (this.wk === wk) this.fire(); }); }
+    if (F.ready && F.seq !== this.last && !this.fly && now - this.sent > 1000 / (this.blind ? 12 : this.rate) - 6) {
+      this.sent = now; this.last = F.seq; const vw = F.vw, vh = F.vh, port = vh >= vw, W = port ? 120 : 160, H = port ? 160 : 120, k = Math.min(vw / W, vh / H), sx = (vw - W * k) / 2, sy = (vh - H * k) / 2, at = this.flyT = F.at;
+      // la imagen llega con retraso: se empareja con la orientación de entonces
+      const e = this.m.makeRotationFromQuaternion(this.back(at, this.tq)).elements, R = [e[0], e[1], e[2], e[4], e[5], e[6], e[8], e[9], e[10]] as number[], T = new Float32Array(LAGS.length * 4); LAGS.forEach((l, i) => { const q = this.back(F.seen - l, this.tq); T[i * 4] = q.x; T[i * 4 + 1] = q.y; T[i * 4 + 2] = q.z; T[i * 4 + 3] = q.w; });
+      const long = Math.max(vw, vh) / k, L = F.lens;
+      if (this.wk) { this.fly = now; const wk = this.wk; createImageBitmap(F.video, sx, sy, W * k, H * k, { resizeWidth: W, resizeHeight: H, resizeQuality: 'low' }).then(img => { if (this.wk === wk) wk.postMessage({ img, W, H, R, t: at / 1000, turns: T, long, k: L.k, lag: L.lag } satisfies VoIn, [img]); else img.close(); }, () => { if (this.wk === wk) this.fire(); }); }
       else {
-        if (!this.cv) { this.cv = document.createElement('canvas'); this.g = this.cv.getContext('2d', { willReadFrequently: true }); } if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; } if (!this.vo || this.vo.W !== W) { this.vo = new PlanarVO(W, H); this.vo.pos = { ...this.pos }; }
-        this.g!.drawImage(this.v, sx, sy, W * k, H * k, 0, 0, W, H); const d = this.g!.getImageData(0, 0, W, H).data, a = new Float32Array(W * H); for (let i = 0; i < a.length; i++) a[i] = d[i * 4]! * .3 + d[i * 4 + 1]! * .59 + d[i * 4 + 2]! * .11; const s = this.vo.process(a, R, now / 1000); this.accept(s, this.vo.pos, performance.now() - now, this.vo.luma);
+        if (!this.cv) { this.cv = document.createElement('canvas'); this.g = this.cv.getContext('2d', { willReadFrequently: true }); } if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; } if (!this.vo || this.vo.W !== W) { this.vo = new PlanarVO(W, H); this.vo.pos = { x: this.pos.x, y: this.pos.y, z: this.pos.z }; this.vo.cal = new LensCal(L.k, L.lag); this.vo.long = long; this.vo.lens(L.k * long); }
+        this.g!.drawImage(F.video, sx, sy, W * k, H * k, 0, 0, W, H); const d = this.g!.getImageData(0, 0, W, H).data, a = new Float32Array(W * H); for (let i = 0; i < a.length; i++) a[i] = d[i * 4]! * .3 + d[i * 4 + 1]! * .59 + d[i * 4 + 2]! * .11; const o = this.vo, s = o.process(a, R, at / 1000, T), v = o.speed; this.accept(s, { ...o.pos, vx: v.x, vy: v.y, vz: v.z, k: o.cal!.k, lag: o.cal!.lag, cal: o.cal!.n }, performance.now() - now, o.luma);
       }
-    } else if (now - this.lastFrame > 1500 && !this.blind) { this.state = 'lost'; this.reason = REASON.camera!; }
-    const p = this.pos, a = 1 - Math.exp(-dt * 18); this.x += (p.x - this.x) * a; this.y += (p.y - this.y) * a; this.z += (p.z - this.z) * a;
+    } else if (now - F.seen > 1500 && !this.blind) { this.state = 'lost'; this.reason = REASON.camera!; }
+    const p = this.pos, tgt = this.synced ? F.at : now - F.lens.lag, lead = p.t ? Math.max(0, Math.min(.12, (tgt - p.t) / 1000)) : 0, a = 1 - Math.exp(-(this.gone += dt) * (this.synced ? 34 : 18));
+    if (!this.synced) this.q.copy(this.live); else { if (this.shown === F.seq && this.frames) return; this.shown = F.seq; this.back(F.at, this.q); } this.gone = 0;
+    this.x += (p.x + p.vx * lead - this.x) * a; this.y += (p.y + p.vy * lead - this.y) * a; this.z += (p.z + p.vz * lead - this.z) * a;
   }
-}
-/** WebXR (Chrome en Android con ARCore): seguimiento métrico real dentro del navegador. */
-export class WebXRTracker implements Tracker {
-  readonly kind = 'webxr'; readonly label = 'Realidad aumentada (WebXR)'; readonly metric = true; readonly reach = 3.2; state; reason; x; y; z; q; private s: XRSession | null = null; private lostT = 0; onEnd?: () => void; private stopping = false;
-  constructor(private e: Engine, private root: HTMLElement) { ({ state: this.state, reason: this.reason, x: this.x, y: this.y, z: this.z, q: this.q } = base()); this.reason = REASON.start!; }
-  static async available() { try { return !!(await navigator.xr?.isSessionSupported('immersive-ar')); } catch { return false; } }
-  async start() {
-    this.stopping = false; const s = await navigator.xr!.requestSession('immersive-ar', { requiredFeatures: ['local-floor'], optionalFeatures: ['dom-overlay'], domOverlay: { root: this.root } } as XRSessionInit); this.s = s; const gl = this.e.gl; this.e.stop(); gl.xr.enabled = true; gl.xr.setReferenceSpaceType('local-floor'); await gl.xr.setSession(s);
-    s.addEventListener('end', () => { gl.setAnimationLoop(null); gl.xr.enabled = false; this.s = null; this.state = 'lost'; this.reason = REASON.gone!; this.e.resize(); this.e.start(); if (!this.stopping) this.onEnd?.(); }); gl.setAnimationLoop((t, f) => { if (f) this.read(f); this.e.tick(t); });
-  }
-  private read(f: XRFrame) {
-    const rs = this.e.gl.xr.getReferenceSpace(), p = rs && f.getViewerPose(rs); if (!p || (p as any).emulatedPosition) { this.lostT++; if (this.lostT > 12) { this.state = 'lost'; this.reason = REASON.limited!; } return; }
-    this.lostT = 0; const a = p.transform.position, o = p.transform.orientation; this.x = a.x; this.y = a.y; this.z = a.z; this.q.set(o.x, o.y, o.z, o.w); this.state = 'ok'; this.reason = '';
-  }
-  stop() { this.stopping = true; void this.s?.end().catch(() => {}); } update() {}
 }
 /** Aplicación Android: ARCore corre en nativo y envía la pose. */
 export class NativeTracker implements Tracker {
@@ -102,10 +93,18 @@ export class NativeTracker implements Tracker {
     if (this.state === 'ok' && performance.now() - this.last > 900) { this.state = 'lost'; this.reason = REASON.limited!; }
   }
 }
+/** Móviles sin sensores de movimiento: el detector se orienta arrastrando el dedo y la posición la da el GPS. */
+export class TouchTracker implements Tracker {
+  readonly kind = 'dedo'; readonly label = 'Con el dedo'; readonly metric = false; readonly reach = TURN; state; reason; x; y; z; q; pitch = -.85; yaw = 0; private t = new Quaternion();
+  constructor() { ({ state: this.state, reason: this.reason, x: this.x, y: this.y, z: this.z, q: this.q } = base()); }
+  async start() { this.state = 'ok'; } stop() {} look(dx: number, dy: number) { this.yaw -= dx; this.pitch = Math.max(-1.45, Math.min(1.2, this.pitch - dy)); }
+  update(dt: number) { aim(this.t, this.yaw, this.pitch); this.q.slerp(this.t, 1 - Math.exp(-dt * 26)); }
+}
+const aim = (o: Quaternion, yaw: number, pitch: number) => { const cy = Math.cos(yaw / 2), sy = Math.sin(yaw / 2), cp = Math.cos(pitch / 2), sp = Math.sin(pitch / 2); return o.set(cy * sp, sy * cp, -sy * sp, cy * cp); };
 /** Escritorio: la orientación y el paso los pone el ratón y el teclado. */
 export class SimTracker implements Tracker {
   readonly kind = 'prueba'; readonly label = 'Simulado'; readonly metric = false; readonly reach = 9; state; reason; x; y; z; q; pitch = -.42; yaw = 0; roll = 0; forced: string | null = null;
   constructor() { ({ state: this.state, reason: this.reason, x: this.x, y: this.y, z: this.z, q: this.q } = base()); }
   async start() { this.state = 'ok'; } stop() {} look(dx: number, dy: number) { this.yaw -= dx; this.pitch = Math.max(-1.45, Math.min(1.2, this.pitch - dy)); }
-  private t = new Quaternion(); update(dt: number) { this.state = this.forced ? 'lost' : 'ok'; this.reason = this.forced ? REASON[this.forced] ?? '' : ''; const cy = Math.cos(this.yaw / 2), sy = Math.sin(this.yaw / 2), cp = Math.cos(this.pitch / 2), sp = Math.sin(this.pitch / 2); const t = this.t.set(cy * sp, sy * cp, -sy * sp, cy * cp); this.q.slerp(t, 1 - Math.exp(-dt * 26)); }
+  private t = new Quaternion(); update(dt: number) { this.state = this.forced ? 'lost' : 'ok'; this.reason = this.forced ? REASON[this.forced] ?? '' : ''; this.q.slerp(aim(this.t, this.yaw, this.pitch), 1 - Math.exp(-dt * 26)); }
 }

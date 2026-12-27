@@ -1,8 +1,57 @@
-# Pruebas y límites (versión 1.3.0, 26-12-2026)
+# Pruebas y límites (versión 2.0.0, 27-12-2026)
 
 **Comprobado** quiere decir ejecutado y con el resultado esperado. **Emulado**: comprobado en Chromium con ubicación, sensores o cámara simulados, no en la calle. **Pendiente**: sin verificar.
 
-Ningún teléfono Android físico. En iPhone (iOS 26.3), el autor del juego hizo dos pruebas de vibración con una página aparte: con el pulgar apoyado, quieto o moviéndose, se nota. El juego completo aún no se ha probado en un iPhone.
+**Ningún teléfono ha ejecutado esta versión todavía.** En iPhone (iOS 26.3), el autor del juego hizo dos pruebas de vibración con una página aparte. La 2.0.0 es solo web: el APK publicado sigue siendo el 1.3.0.
+
+## Realidad aumentada (experimental)
+
+| Qué | Estado | Detalle |
+|---|---|---|
+| Cámara, giro y reconocimiento del suelo | Emulado | Con dos panorámicas reales de 360° (un canal con puente y un centro comercial). La arena cubre el pavimento y deja libres agua, barcas, columnas, fachadas, escaparates, barandillas y cielo |
+| Giro completo y media vuelta de golpe | Emulado | Lo ya visto sigue cubierto al instante; lo no visto enseña la imagen real hasta reconocerlo |
+| Una persona que cruza | Emulado | No se cubre, y el suelo de detrás se conserva |
+| Mirar al cielo | Emulado | El detector queda en reposo y no hay arena |
+| Cambio entre modos | Emulado | Ida y vuelta dos veces, misma partida; la cámara se apaga al volver al mapa |
+| WebXR con profundidad | Emulado | Con un emulador y un suelo, un cajón y un escalón sintéticos: cubre el suelo y nada más. También con ruido de medida, rampa de 8°, bordillo de 13 cm y banco |
+| WebXR sin profundidad ni imagen | Emulado | Pasa solo a la cámara |
+| Móviles reales, sol fuerte, lluvia, calle con gente | Pendiente | No se puede asegurar la calidad ni los FPS |
+
+Límites conocidos:
+
+- **iPhone.** Safari no ofrece WebXR. Allí no hay medida de profundidad: se supone un suelo llano y el móvil a 1,25 m de altura, así que la escala es aproximada y un bordillo bajo del mismo material puede no distinguirse.
+- La cámara solo mide bien el desplazamiento sobre suelos con textura. Si pierde el suelo mientras caminas, retira la arena y vuelve a reconocerlo.
+- Un suelo visto a través de un hueco, por ejemplo la planta de abajo tras una barandilla de cristal, puede cubrirse por error.
+- El reconocedor tarda un poco en arrancar y gasta batería. Se analizan pocas imágenes por segundo; entre medias la arena se mueve con el giro del móvil.
+
+## Sensores
+
+| Caso | Estado | Qué hace |
+|---|---|---|
+| Permiso concedido, denegado o sin pedir | Emulado | Pregunta una vez, con un toque. Si se deniega, dice cómo permitirlo y deja jugar con el dedo |
+| Concedido, pero sin datos o con datos vacíos | Emulado | Lo explica y ofrece el dedo. Ya no aparece «Reintentar» sin fin |
+| Datos que tardan en llegar | Emulado | Espera hasta 5 s y entra |
+| Sin giroscopio | Emulado | Usa la inclinación; el giro, con el dedo |
+| Navegador sin sensores | Emulado | Lo dice y ofrece el dedo |
+| Minimizar, bloquear, volver y girar la pantalla | Emulado | Un solo oyente por sensor, cámara apagada al salir y nada que volver a aceptar |
+
+Causa más probable del «Reintentar» en móviles sencillos (no se ha podido repetir en uno real): el juego daba por rotos los sensores si tardaban más de lo previsto o si el navegador respondía con lecturas vacías al principio.
+
+## El resto de la 2.0.0
+
+| Qué | Estado | Detalle |
+|---|---|---|
+| Mapa de España | Comprobado | Valladolid, Madrid, Toledo, Las Palmas y otras ciudades en el modo de pruebas; lo ya visitado funciona sin conexión |
+| Tesoros históricos | Comprobado | Las 287 zonas tienen un punto público. Buscar, excavar y guardar de principio a fin en Valladolid, Toledo y Madrid |
+| Excavación a tamaño real | Comprobado | De una moneda a una espada de 1,12 m, con el dedo, en 8 a 10 pasadas |
+| Probabilidades | Comprobado | En España los euros pasan del 42,9 % al 37,7 %, con la zona incluida. Las monedas de la zona pesan el triple antes de normalizar. La suma es exacta y las rarezas se mantienen |
+| Cofres | Comprobado | Los seis escalones, espera de 24 h, uno a la vez, sin duplicar al recargar ni al cambiar el reloj. Abrir y recoger de principio a fin |
+| Subastas | Comprobado | De una a cinco ofertas en 48 h, rechazar, vender un ejemplar concreto, retirar y volver a sacar |
+| Tienda | Comprobado | Comprar cobra una vez y equipa; se conserva al recargar |
+| Modo de pruebas | Comprobado | Partida aparte: nada llega a la real |
+| Actualizar desde la 1.3.0 | Comprobado | Monedas, distancia, ajustes y escondites se conservan. Queda una copia de la partida anterior |
+| Pantallas | Emulado | 320×568, 390×844, 844×390 y 820×1180 |
+| Rendimiento | Emulado | El código gasta entre 0,1 y 1,7 ms por fotograma en mapa, detector y excavación. No hay tarjeta gráfica en el equipo de pruebas: **los 60 FPS no están medidos** |
 
 ## Novedades de la 1.3.0
 

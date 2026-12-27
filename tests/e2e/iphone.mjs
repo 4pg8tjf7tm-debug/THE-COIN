@@ -10,7 +10,7 @@ await run('iphone', async ({ p, log, shot }) => {
     addEventListener('touchend', e => { if (tr && e.target === tr.s) { if (!e.defaultPrevented && performance.now() - tr.t < 500) G.push({ t: performance.now(), k: 'clic' }); tr = null; } });
     let user = -1e9; addEventListener('click', e => { if (e.isTrusted && !e.target.matches?.('label')) user = performance.now(); }, true); addEventListener('click', e => { if (!e.isTrusted && e.target.matches?.('label') && performance.now() - user < 1000) G.push({ t: performance.now(), k: 'programa' }); }, true);
     const b = app.audio.beep.bind(app.audio); app.audio.beep = (at, s, on, alt) => { L.push({ t: performance.now() + (at - app.audio.clock) * 1000 + app.audio.latency * 1000, on }); b(at, s, on, alt); };
-    const t = app.field.near(app.player, 2500, {}, () => undefined, Date.now())[0]; window.T = t; app.field.near = q => Math.hypot(q.x - t.x, q.y - t.y) < 95 ? [t] : []; app.sim.teleport({ x: t.x, y: t.y - 4 }); app.gps.reset();
+    const t = coins()[0]; window.T = t; app.scan = q => Math.hypot(q.x - t.x, q.y - t.y) < 95 ? [t] : []; app.sim.teleport({ x: t.x, y: t.y - 4 }); app.gps.reset();
   });
   await p.addStyleTag({ content: '#debug{display:none!important}' });
   const bad = [], ok = (n, v, d = '') => { log(`${v ? 'bien' : 'MAL'}: ${n}`, d); if (!v) bad.push(n); };

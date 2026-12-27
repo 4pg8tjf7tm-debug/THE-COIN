@@ -9,7 +9,7 @@ import { clamp, type XY } from './geo';
 export interface Fix { x: number; y: number; acc: number; t: number; speed?: number | null; }
 export type GpsQuality = 'none' | 'poor' | 'ok' | 'good' | 'lost';
 export class GpsFilter {
-  private X = [0, 0, 0, 0]; private P = [0, 0, 0]; private has = false; private last = 0; private lastFix = 0;
+  private X = [0, 0, 0, 0]; private P = [0, 0, 0]; has = false; private last = 0; private lastFix = 0;
   private rejected = 0; private anchor: XY | null = null; private go = 0; private hist: { x: number; y: number; t: number }[] = [];
   acc = Infinity; moving = false; rejectedTotal = 0;
   push(f: Fix): boolean {

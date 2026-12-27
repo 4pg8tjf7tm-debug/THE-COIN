@@ -13,36 +13,36 @@
  * de los hallazgos, así que cuenta igual con la aplicación cerrada.
  */
 import { hash32, hashStr, mulberry } from './rng';
-import { dist, type Region, type XY } from './geo';
-export type Place = 0 | 1 | 2 | 3 | 4;        // parque, plaza, calle peatonal, senda, acera
-export const PLACE_NAME = ['un parque', 'una plaza', 'una calle peatonal', 'un paseo', 'una acera'] as const;
-export interface Treasure { id: string; x: number; y: number; coin: string; seed: number; place: Place; own?: boolean; note?: string; }
-export interface SafeIndex { cell: number; x0: number; y0: number; unit: number; cells: Record<string, [number, number]>; n: number; }
-type Grid = { x0: number; y0: number; unit: number };
-const unpack = (d: Uint32Array, g: Grid, i: number): XY & { place: Place } => { const lo = d[i * 2]!, hi = d[i * 2 + 1]!; return { x: g.x0 + (lo & 0x1ffff) * g.unit, y: g.y0 + (((lo >>> 17) | (hi << 15)) & 0x1ffff) * g.unit, place: ((hi >>> 2) & 7) as Place }; };
-const pair = async <T>(u: string) => { const get = async (e: string) => { const r = await fetch(u + e); if (!r.ok) throw new Error(u + e); return r; }; const [i, b] = await Promise.all([get('.json').then(r => r.json() as Promise<T>), get('.bin').then(r => r.arrayBuffer())]); return [i, new Uint32Array(b)] as const; };
-export interface StreetIndex extends Grid { /** identidad estable de cada calle */ id: number[]; /** puntos de cada una, ordenados de punta a punta */ n: number[]; /** metros con acera útil */ len: number[]; }
-/** Puntos de acera de cada calle con nombre, con un índice por celdas para saber cuáles pasan cerca. */
+import { dist, type XY } from './geo';
+export type Place = 0 | 1 | 2 | 3 | 4 | 5;        // parque, plaza, calle peatonal, senda, acera, playa
+export const PLACE_NAME = ['un parque', 'una plaza', 'una calle peatonal', 'un paseo', 'una acera', 'una playa'] as const;
+export interface Treasure { id: string; x: number; y: number; coin: string; seed: number; place: Place; own?: boolean; note?: string; /** pieza que no es una moneda suelta */ kind?: 'tesoro' | 'cofre'; }
+type Pt = XY & { place: Place };
+/** Puntos en enteros de tesela y su paso a metros desde la esquina de la tesela. */
+export interface Grid { xy: Int32Array; kind: Uint8Array; sx: number; sy: number; }
+const at = (g: Grid, i: number): Pt => ({ x: g.xy[i * 2]! * g.sx, y: g.xy[i * 2 + 1]! * g.sy, place: g.kind[i]! as Place });
+/** Aceras de cada calle con nombre, con un índice por celdas para saber cuáles pasan cerca. */
 export class StreetPoints {
   readonly start: number[] = []; private near = new Map<number, number[]>(); static CELL = 200;
-  constructor(readonly ix: StreetIndex, private readonly d: Uint32Array) {
-    let o = 0; ix.n.forEach((n, s) => { this.start.push(o); let last = NaN; for (let i = 0; i < n; i++) { const q = this.at(o + i), k = this.key(q); if (k === last) continue; last = k; const l = this.near.get(k); if (!l) this.near.set(k, [s]); else if (l[l.length - 1] !== s) l.push(s); } o += n; });
+  constructor(readonly g: Grid, readonly id: ArrayLike<number>, readonly n: ArrayLike<number>, readonly len: ArrayLike<number>) {
+    let o = 0; for (let s = 0; s < n.length; s++) { this.start.push(o); let last = NaN; for (let i = 0; i < n[s]!; i++) { const k = this.key(at(g, o + i)); if (k === last) continue; last = k; const l = this.near.get(k); if (!l) this.near.set(k, [s]); else if (l[l.length - 1] !== s) l.push(s); } o += n[s]!; }
   }
-  static async load(region: Region, base = '') { const [i, d] = await pair<StreetIndex>(base + region.streets); return new StreetPoints(i, d); }
-  at(i: number) { return unpack(this.d, this.ix, i); }
-  private key(p: XY) { return Math.floor((p.x - this.ix.x0) / StreetPoints.CELL) * 1000 + Math.floor((p.y - this.ix.y0) / StreetPoints.CELL); }
+  at(i: number) { return at(this.g, i); }
+  private key(p: XY) { return Math.floor(p.x / StreetPoints.CELL) * 1000 + Math.floor(p.y / StreetPoints.CELL); }
   around(p: XY, radius: number): Set<number> { const out = new Set<number>(), r = Math.ceil(radius / StreetPoints.CELL), k = this.key(p); for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) for (const s of this.near.get(k + dx * 1000 + dy) ?? []) out.add(s); return out; }
 }
+/** Puntos de parques, plazas, paseos y playas, agrupados en celdas de unos 200 m. */
 export class SafePoints {
-  constructor(readonly ix: SafeIndex, private readonly d: Uint32Array) {}
-  static async load(region: Region, base = ''): Promise<SafePoints> { const [i, d] = await pair<SafeIndex>(base + region.safe); return new SafePoints(i, d); }
-  at(i: number) { return unpack(this.d, this.ix, i); }
-  cellOf(p: XY) { return Math.floor((p.x - this.ix.x0) / this.ix.cell) * 1000 + Math.floor((p.y - this.ix.y0) / this.ix.cell); }
-  cell(k: number): [number, number] | undefined { return this.ix.cells[k]; }
+  private cells = new Map<number, [number, number]>();
+  constructor(readonly g: Grid, id: ArrayLike<number>, n: ArrayLike<number>, readonly cw = 200, readonly ch = 200, cols = 20) { let o = 0; for (let i = 0; i < id.length; i++) { this.cells.set(id[i]! % cols * 1000 + Math.floor(id[i]! / cols), [o, n[i]!]); o += n[i]!; } }
+  get count() { return this.g.kind.length; } keys() { return [...this.cells.keys()]; }
+  at(i: number) { return at(this.g, i); }
+  cellOf(p: XY) { return Math.floor(p.x / this.cw) * 1000 + Math.floor(p.y / this.ch); }
+  cell(k: number): [number, number] | undefined { return this.cells.get(k); }
   /** Punto seguro más cercano. */
-  nearest(p: XY, max = 40): (XY & { place: Place; d: number }) | null {
-    let best: (XY & { place: Place; d: number }) | null = null; const c = this.cellOf(p);
-    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const s = this.cell(c + dx * 1000 + dy); if (s) for (let i = s[0]; i < s[0] + s[1]; i++) { const q = this.at(i), d = dist(p, q); if (d <= max && (!best || d < best.d)) best = { ...q, d }; } }
+  nearest(p: XY, max = 40): (Pt & { d: number }) | null {
+    let best: (Pt & { d: number }) | null = null; const c = this.cellOf(p), rx = Math.ceil(max / this.cw), ry = Math.ceil(max / this.ch);
+    for (let dx = -rx; dx <= rx; dx++) for (let dy = -ry; dy <= ry; dy++) { const s = this.cell(c + dx * 1000 + dy); if (s) for (let i = s[0]; i < s[0] + s[1]; i++) { const q = this.at(i), d = dist(p, q); if (d <= max && (!best || d < best.d)) best = { ...q, d }; } }
     return best;
   }
 }
@@ -55,10 +55,9 @@ export const STREET_M = 190, STREET2_M = 120;
 export const STRETCH_M = 600;
 /** Separación que se busca entre una moneda nueva y las que hubo antes en esa zona. */ const AWAY = 20;
 /** Cuándo se recogió un tesoro, o undefined si sigue enterrado. */ export type ClaimedAt = (id: string) => number | undefined;
-type Pt = XY & { place: Place };
 export class TreasureField {
   private cache = new Map<string, Treasure[]>(); /** Tesoro que el jugador tiene ahora bajo el detector: su zona no se repone mientras. */ hold: (id: string) => boolean = () => false;
-  constructor(readonly region: Region, readonly safe: SafePoints, readonly playerSeed: number, private readonly pick: (u: number) => string, readonly streets: StreetPoints | null = null) {}
+  constructor(readonly region: { id: string }, readonly safe: SafePoints, readonly playerSeed: number, private readonly pick: (u: number) => string, readonly streets: StreetPoints | null = null, /** delante de cada clave guardada, para distinguir teselas */ private readonly tag = '') {}
   private keep(key: string, l: Treasure[]) { this.cache.set(key, l); if (this.cache.size > 1600) this.cache.delete(this.cache.keys().next().value!); return l; }
   /** Punto al azar para una oleada nueva: separado de sus compañeras y, mientras haya sitio, lejos de donde estaban las anteriores. */
   private spot(draw: () => Pt, peers: Treasure[], gap: number, old: Treasure[], wide = draw): Pt | null {
@@ -68,14 +67,14 @@ export class TreasureField {
   private inCell(c: number, wave: number) { return wave < 0 ? [] : [...this.gen(c, wave), ...this.extra(c, wave)]; }
   /** Reparto a lo largo de la calle: se divide en tramos iguales y cada uno esconde una moneda en un punto al azar. */
   street(s: number, wave: number): Treasure[] {
-    const S = this.streets!, id = S.ix.id[s]!, key = `s${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x5ca1e)), m = S.ix.n[s]!, n = Math.max(1, Math.round(S.ix.len[s]! / STREET_M + (rng() - .5) * .8)), out: Treasure[] = [], old = this.onStreet(s, wave - 1);
-    for (let k = 0; k < n; k++) { const draw = () => S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))), any = () => S.at(S.start[s]! + Math.floor(rng() * m)); let q: Pt | null = S.at(S.start[s]!); if (wave) q = this.spot(draw, out, 14, old, S.ix.len[s]! < STRETCH_M ? any : draw); else for (let t = 0; t < 8; t++) { q = draw(); if (out.every(o => dist(o, q!) > 30)) break; } if (q && out.every(o => dist(o, q!) > 14)) out.push({ id: `${this.region.id}:s${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k) }); }
+    const S = this.streets!, id = S.id[s]!, key = `s${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x5ca1e)), m = S.n[s]!, n = Math.max(1, Math.round(S.len[s]! / STREET_M + (rng() - .5) * .8)), out: Treasure[] = [], old = this.onStreet(s, wave - 1);
+    for (let k = 0; k < n; k++) { const draw = () => S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))), any = () => S.at(S.start[s]! + Math.floor(rng() * m)); let q: Pt | null = S.at(S.start[s]!); if (wave) q = this.spot(draw, out, 14, old, S.len[s]! < STRETCH_M ? any : draw); else for (let t = 0; t < 8; t++) { q = draw(); if (out.every(o => dist(o, q!) > 30)) break; } if (q && out.every(o => dist(o, q!) > 14)) out.push({ id: `${this.region.id}:s${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k) }); }
     return this.keep(key, out);
   }
   /** Segunda ronda: tramos de 120 m y siempre a más de 22 m de las monedas de la primera, para que cada una se busque por separado. */
   second(s: number, wave: number): Treasure[] {
-    const S = this.streets!, id = S.ix.id[s]!, key = `t${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x2d0ab1e)), m = S.ix.n[s]!, n = Math.max(1, Math.round(S.ix.len[s]! / STREET2_M)), first = this.street(s, wave), old = this.onStreet(s, wave - 1), out: Treasure[] = [];
-    for (let k = 0; k < n; k++) { const draw = () => S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))), any = () => S.at(S.start[s]! + Math.floor(rng() * m)); let q: Pt | null = null; if (wave) q = this.spot(draw, [...first, ...out], 22, old, S.ix.len[s]! < STRETCH_M ? any : draw); else for (let t = 0; t < 10 && !q; t++) { const p = draw(); if (first.every(o => dist(o, p) > 22) && out.every(o => dist(o, p) > 26)) q = p; } if (q) out.push({ id: `${this.region.id}:t${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k + 500) }); }
+    const S = this.streets!, id = S.id[s]!, key = `t${id}:${wave}`, c = this.cache.get(key); if (c) return c; const rng = mulberry(hash32(this.playerSeed, hashStr(this.region.id), id, wave ^ 0x2d0ab1e)), m = S.n[s]!, n = Math.max(1, Math.round(S.len[s]! / STREET2_M)), first = this.street(s, wave), old = this.onStreet(s, wave - 1), out: Treasure[] = [];
+    for (let k = 0; k < n; k++) { const draw = () => S.at(S.start[s]! + Math.min(m - 1, Math.floor((k + rng()) * m / n))), any = () => S.at(S.start[s]! + Math.floor(rng() * m)); let q: Pt | null = null; if (wave) q = this.spot(draw, [...first, ...out], 22, old, S.len[s]! < STRETCH_M ? any : draw); else for (let t = 0; t < 10 && !q; t++) { const p = draw(); if (first.every(o => dist(o, p) > 22) && out.every(o => dist(o, p) > 26)) q = p; } if (q) out.push({ id: `${this.region.id}:t${id.toString(36)}:${wave}:${k}`, x: q.x, y: q.y, place: q.place, coin: this.pick(rng()), seed: hash32(this.playerSeed, id, wave, k + 500) }); }
     return this.keep(key, out);
   }
   private extra(cell: number, wave: number): Treasure[] {
@@ -97,21 +96,21 @@ export class TreasureField {
   }
   /** Tesoros vivos de una zona. Si le toca, la pasa a la oleada siguiente. `keys[0]` es su clave en la partida; las demás, las que usaban versiones anteriores. */
   private zone(keys: string[], list: (wave: number) => Treasure[], st: Record<string, CellState>, at: ClaimedAt, now: number): Treasure[] {
-    const w = Math.max(0, ...keys.map(k => st[k]?.w ?? 0)), l = list(w), live: Treasure[] = [], got: number[] = []; for (const t of l) { const c = at(t.id); if (c === undefined) live.push(t); else got.push(c); }
+    const w = Math.max(0, ...keys.map(k => st[this.tag + k]?.w ?? 0)), l = list(w), live: Treasure[] = [], got: number[] = []; for (const t of l) { const c = at(t.id); if (c === undefined) live.push(t); else got.push(c); }
     const need = majority(l.length); if (!l.length || got.length < need) return live; const since = now - got.sort((a, b) => a - b)[need - 1]!;
     // una fecha futura es un reloj que se ha corregido: no puede dejar la zona vacía para siempre
-    if ((since < REFILL_MS && since > -60e3) || live.some(t => this.hold(t.id))) return live; st[keys[0]!] = { w: w + 1 }; return list(w + 1).filter(t => at(t.id) === undefined);
+    if ((since < REFILL_MS && since > -60e3) || live.some(t => this.hold(t.id))) return live; st[this.tag + keys[0]!] = { w: w + 1 }; return list(w + 1).filter(t => at(t.id) === undefined);
   }
   /** Parques, plazas y paseos de una celda de 200 m. */
   cell(c: number, st: Record<string, CellState>, at: ClaimedAt, now: number) { return this.zone([String(c), `x${c}`], w => this.inCell(c, w), st, at, now); }
   /** Una calle, tramo a tramo. */
   along(s: number, st: Record<string, CellState>, at: ClaimedAt, now: number): Treasure[] {
-    const S = this.streets!, id = S.ix.id[s]!.toString(36), len = S.ix.len[s]!, n = Math.max(1, Math.round(len / STRETCH_M)), old = [`s${id}`, `t${id}`]; if (n === 1) return this.zone(old, w => this.onStreet(s, w), st, at, now);
+    const S = this.streets!, id = S.id[s]!.toString(36), len = S.len[s]!, n = Math.max(1, Math.round(len / STRETCH_M)), old = [`s${id}`, `t${id}`]; if (n === 1) return this.zone(old, w => this.onStreet(s, w), st, at, now);
     const out: Treasure[] = []; for (let j = 0; j < n; j++) out.push(...this.zone([`s${id}.${j}`, ...old], w => { const cut = (l: Treasure[], slots: number) => l.filter(t => Math.min(n - 1, Math.floor((+t.id.slice(t.id.lastIndexOf(':') + 1) + .5) / slots * n)) === j); const a = this.street(s, w), b = this.second(s, w); return [...cut(a, Math.max(1, Math.round(len / STREET_M))), ...cut(b, Math.max(1, Math.round(len / STREET2_M)))]; }, st, at, now)); return out;
   }
   near(p: XY, radius: number, st: Record<string, CellState>, at: ClaimedAt, now: number): Treasure[] {
-    const out: Treasure[] = [], c = this.safe.ix.cell, r = Math.ceil(radius / c), k = this.safe.cellOf(p), add = (l: Treasure[]) => { for (const t of l) if (dist(p, t) <= radius) out.push(t); };
-    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) add(this.cell(k + dx * 1000 + dy, st, at, now));
+    const out: Treasure[] = [], rx = Math.ceil(radius / this.safe.cw), ry = Math.ceil(radius / this.safe.ch), k = this.safe.cellOf(p), add = (l: Treasure[]) => { for (const t of l) if (dist(p, t) <= radius) out.push(t); };
+    for (let dx = -rx; dx <= rx; dx++) for (let dy = -ry; dy <= ry; dy++) add(this.cell(k + dx * 1000 + dy, st, at, now));
     if (this.streets) for (const s of this.streets.around(p, radius)) add(this.along(s, st, at, now));
     return out;
   }

@@ -11,8 +11,8 @@ export class Tutorial {
   constructor(private app: App, private done: () => void) { this.free = app.d.tutorial; this.el = h('div.tut.pop', { role: 'status' }); app.hud.root.insertBefore(this.el, app.hud.veil); app.hud.root.classList.add('withtut'); if (app.mode !== 'map') void app.toMap(); this.go(0); }
   private go(n: number) {
     this.step = n; const drag = this.app.tracker?.kind === 'prueba', S: [string, string, string?][] = [
-      ['Tu mapa', 'Valladolid de verdad, para orientarte. Las monedas nunca aparecen aquí: hay que buscarlas.', 'Siguiente'],
-      ['Tu detector', 'Vamos a sacar tu primera moneda sin salir de casa. Toca el botón Detector.'],
+      ['Tu mapa', 'Las calles de verdad, para orientarte. Las monedas no salen aquí: hay que buscarlas.', 'Siguiente'],
+      ['Tu detector', 'Vamos a sacar tu primera moneda sin salir de casa. Toca Explorar.'],
       ['Apunta al suelo', drag ? 'Aquí se hace con el dedo: arrastra hacia arriba hasta ver el cielo y el detector se apaga. Luego vuelve al suelo.' : 'Levanta el móvil hacia el cielo: se apaga. Bájalo al suelo y se enciende.'],
       ['Escucha', drag ? 'Arrastra despacio a los lados. Pitidos separados: lejos. Seguidos: cerca. En pantalla no verás dónde está.' : 'Barre despacio a los lados. Pitidos separados: lejos. Seguidos: cerca. ' + (this.app.haptics.thumb ? 'Deja el pulgar apoyado en la pantalla para notar la vibración.' : 'La vibración va a la par.')],
       ['La tienes', 'Dos notas agudas que se alternan: está justo bajo la bobina. Toca Excavar.'],
